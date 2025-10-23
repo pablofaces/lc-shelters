@@ -8,31 +8,16 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Plus, Search, Calendar, MapPin } from "lucide-react"
 import { useTenant } from "@/hooks/useTenant"
+import { useProjects } from "@/hooks/useProjects"
+import { LoadingSpinner } from "@/components/ui/loading-spinner"
+import { ErrorState } from "@/components/ui/error-state"
 
 export default function Projects() {
   const navigate = useNavigate()
   const { currentTenant } = useTenant()
   const [searchQuery, setSearchQuery] = useState("")
-
-  // Mock data - replace with actual data from ProjectRepository
-  const projects = [
-    {
-      id: "1",
-      name: "Main Street Bus Shelter",
-      bus_stop_id: "BS-001",
-      status: "DRAFT",
-      created_at: "2025-01-15",
-      location: "Valletta"
-    },
-    {
-      id: "2",
-      name: "Harbor Road Shelter",
-      bus_stop_id: "BS-002",
-      status: "SURVEY_RECEIVED",
-      created_at: "2025-01-10",
-      location: "Sliema"
-    },
-  ]
+  
+  const { data: projects, isLoading, error, refetch } = useProjects()
 
   const getStatusColor = (status: string) => {
     const colors: Record<string, string> = {
@@ -44,10 +29,32 @@ export default function Projects() {
     return colors[status] || "bg-gray-200 text-gray-800"
   }
 
-  const filteredProjects = projects.filter(project =>
-    project.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    project.bus_stop_id.toLowerCase().includes(searchQuery.toLowerCase())
-  )
+  const filteredProjects = projects?.filter(project =>
+    project.bus_stop_id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    searchQuery === ""
+  ) || []
+
+  if (isLoading) {
+    return (
+      <PageLayout>
+        <div className="flex items-center justify-center min-h-[400px]">
+          <LoadingSpinner size="lg" />
+        </div>
+      </PageLayout>
+    )
+  }
+
+  if (error) {
+    return (
+      <PageLayout>
+        <ErrorState
+          title="Failed to load projects"
+          description={error.message}
+          onRetry={() => refetch()}
+        />
+      </PageLayout>
+    )
+  }
 
   return (
     <PageLayout>
@@ -87,21 +94,19 @@ export default function Projects() {
             >
               <CardHeader>
                 <div className="flex items-start justify-between">
-                  <CardTitle className="text-lg">{project.name}</CardTitle>
+                  <CardTitle className="text-lg">
+                    Bus Stop {project.bus_stop_id}
+                  </CardTitle>
                   <Badge className={getStatusColor(project.status)}>
                     {project.status.replace(/_/g, " ")}
                   </Badge>
                 </div>
-                <CardDescription className="flex items-center gap-2 mt-2">
-                  <MapPin className="h-3 w-3" />
-                  {project.location}
-                </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
-                    <span className="font-medium">Bus Stop:</span>
-                    {project.bus_stop_id}
+                    <span className="font-medium">ID:</span>
+                    {project.id.slice(0, 8)}...
                   </div>
                   <div className="flex items-center gap-2">
                     <Calendar className="h-3 w-3" />

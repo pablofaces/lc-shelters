@@ -7,41 +7,15 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Select } from "@/components/ui/select"
 import { Search, FileText, Download, Eye } from "lucide-react"
+import { useAllDocuments } from "@/hooks/useDocuments"
+import { LoadingSpinner } from "@/components/ui/loading-spinner"
+import { ErrorState } from "@/components/ui/error-state"
 
 export default function Documents() {
   const [searchQuery, setSearchQuery] = useState("")
   const [categoryFilter, setCategoryFilter] = useState("all")
-
-  // Mock data - replace with actual data from DocumentRepository
-  const documents = [
-    {
-      id: "1",
-      name: "Site Survey - Main Street.pdf",
-      category: "survey",
-      project_name: "Main Street Bus Shelter",
-      uploaded_at: "2025-01-20",
-      file_size: "2.4 MB",
-      status: "clean"
-    },
-    {
-      id: "2",
-      name: "Location Photos.zip",
-      category: "photos",
-      project_name: "Main Street Bus Shelter",
-      uploaded_at: "2025-01-20",
-      file_size: "15.8 MB",
-      status: "clean"
-    },
-    {
-      id: "3",
-      name: "Technical Pack - Harbor Road.pdf",
-      category: "technical_pack",
-      project_name: "Harbor Road Shelter",
-      uploaded_at: "2025-01-18",
-      file_size: "5.2 MB",
-      status: "clean"
-    }
-  ]
+  
+  const { data: documents, isLoading, error, refetch } = useAllDocuments()
 
   const categoryOptions = [
     { value: "all", label: "All Categories" },
@@ -51,12 +25,39 @@ export default function Documents() {
     { value: "certification", label: "Certification" },
   ]
 
-  const filteredDocuments = documents.filter(doc => {
-    const matchesSearch = doc.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      doc.project_name.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredDocuments = documents?.filter(doc => {
+    const matchesSearch = doc.file_name.toLowerCase().includes(searchQuery.toLowerCase())
     const matchesCategory = categoryFilter === "all" || doc.category === categoryFilter
     return matchesSearch && matchesCategory
-  })
+  }) || []
+
+  const formatFileSize = (bytes: number) => {
+    if (bytes < 1024) return bytes + " B"
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB"
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB"
+  }
+
+  if (isLoading) {
+    return (
+      <PageLayout>
+        <div className="flex items-center justify-center min-h-[400px]">
+          <LoadingSpinner size="lg" />
+        </div>
+      </PageLayout>
+    )
+  }
+
+  if (error) {
+    return (
+      <PageLayout>
+        <ErrorState
+          title="Failed to load documents"
+          description={error.message}
+          onRetry={() => refetch()}
+        />
+      </PageLayout>
+    )
+  }
 
   return (
     <PageLayout>
@@ -103,15 +104,15 @@ export default function Documents() {
                   <div className="flex items-center gap-4">
                     <FileText className="h-5 w-5 text-muted-foreground" />
                     <div>
-                      <p className="font-medium">{doc.name}</p>
+                      <p className="font-medium">{doc.file_name}</p>
                       <div className="flex items-center gap-2 mt-1">
-                        <p className="text-sm text-muted-foreground">{doc.project_name}</p>
+                        <p className="text-sm text-muted-foreground">Project {doc.project_id.slice(0, 8)}</p>
                         <span className="text-muted-foreground">•</span>
                         <Badge variant="outline" className="text-xs capitalize">
                           {doc.category.replace(/_/g, " ")}
                         </Badge>
                         <span className="text-muted-foreground">•</span>
-                        <p className="text-sm text-muted-foreground">{doc.file_size}</p>
+                        <p className="text-sm text-muted-foreground">{formatFileSize(doc.file_size_bytes)}</p>
                       </div>
                     </div>
                   </div>

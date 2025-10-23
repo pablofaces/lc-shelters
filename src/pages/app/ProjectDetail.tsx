@@ -6,34 +6,41 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Separator } from "@/components/ui/separator"
-import { ArrowLeft, FileText, Clock, User, MapPin } from "lucide-react"
+import { ArrowLeft, FileText, Clock } from "lucide-react"
+import { useProject, useProjectTimeline } from "@/hooks/useProjects"
+import { useProjectDocuments } from "@/hooks/useDocuments"
+import { LoadingSpinner } from "@/components/ui/loading-spinner"
+import { ErrorState } from "@/components/ui/error-state"
 
 export default function ProjectDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
+  
+  const { data: project, isLoading, error } = useProject(id)
+  const { data: timeline } = useProjectTimeline(id)
+  const { data: documents } = useProjectDocuments(id)
 
-  // Mock data - replace with actual data from ProjectRepository
-  const project = {
-    id,
-    name: "Main Street Bus Shelter",
-    bus_stop_id: "BS-001",
-    status: "SURVEY_RECEIVED",
-    created_at: "2025-01-15",
-    location: "Valletta",
-    eligibility: {
-      lighting: true,
-      shelter_required: true,
-      traffic_flow: "high"
-    },
-    timeline: [
-      { date: "2025-01-15", status: "DRAFT", notes: "Project created" },
-      { date: "2025-01-18", status: "ELIGIBILITY_SUBMITTED", notes: "Eligibility submitted for review" },
-      { date: "2025-01-20", status: "SURVEY_RECEIVED", notes: "Survey documents received" }
-    ],
-    documents: [
-      { id: "1", name: "Site Survey.pdf", category: "survey", uploaded_at: "2025-01-20" },
-      { id: "2", name: "Location Photos.zip", category: "photos", uploaded_at: "2025-01-20" }
-    ]
+  if (isLoading) {
+    return (
+      <PageLayout>
+        <div className="flex items-center justify-center min-h-[400px]">
+          <LoadingSpinner size="lg" />
+        </div>
+      </PageLayout>
+    )
+  }
+
+  if (error || !project) {
+    return (
+      <PageLayout>
+        <ErrorState
+          title="Failed to load project"
+          description={error?.message || "Project not found"}
+          onRetry={() => navigate("/app/projects")}
+          retryLabel="Back to Projects"
+        />
+      </PageLayout>
+    )
   }
 
   return (
@@ -45,7 +52,7 @@ export default function ProjectDetail() {
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div className="flex-1">
-            <h1 className="text-3xl font-bold">{project.name}</h1>
+            <h1 className="text-3xl font-bold">Project {project.id.slice(0, 8)}</h1>
             <p className="text-muted-foreground mt-1">
               Bus Stop: {project.bus_stop_id}
             </p>
@@ -71,11 +78,8 @@ export default function ProjectDetail() {
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-sm text-muted-foreground">Location</p>
-                    <p className="font-medium flex items-center gap-2">
-                      <MapPin className="h-4 w-4" />
-                      {project.location}
-                    </p>
+                    <p className="text-sm text-muted-foreground">Status</p>
+                    <p className="font-medium">{project.status}</p>
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Created</p>
@@ -86,23 +90,14 @@ export default function ProjectDetail() {
                   </div>
                 </div>
                 <Separator />
-                <div>
-                  <h4 className="font-semibold mb-2">Eligibility Data</h4>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Lighting Available:</span>
-                      <span>{project.eligibility.lighting ? "Yes" : "No"}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Shelter Required:</span>
-                      <span>{project.eligibility.shelter_required ? "Yes" : "No"}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Traffic Flow:</span>
-                      <span className="capitalize">{project.eligibility.traffic_flow}</span>
-                    </div>
+                {project.eligibility && (
+                  <div>
+                    <h4 className="font-semibold mb-2">Eligibility Data</h4>
+                    <pre className="text-sm bg-muted p-3 rounded-md overflow-auto">
+                      {JSON.stringify(project.eligibility, null, 2)}
+                    </pre>
                   </div>
-                </div>
+                )}
               </CardContent>
             </Card>
 
@@ -128,20 +123,24 @@ export default function ProjectDetail() {
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="space-y-3">
-                  {project.documents.map((doc) => (
-                    <div key={doc.id} className="flex items-center justify-between p-3 border rounded-lg">
-                      <div className="flex items-center gap-3">
-                        <FileText className="h-4 w-4 text-muted-foreground" />
-                        <div>
-                          <p className="font-medium">{doc.name}</p>
-                          <p className="text-sm text-muted-foreground capitalize">{doc.category}</p>
+                {documents && documents.length > 0 ? (
+                  <div className="space-y-3">
+                    {documents.map((doc) => (
+                      <div key={doc.id} className="flex items-center justify-between p-3 border rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <FileText className="h-4 w-4 text-muted-foreground" />
+                          <div>
+                            <p className="font-medium">{doc.file_name}</p>
+                            <p className="text-sm text-muted-foreground capitalize">{doc.category}</p>
+                          </div>
                         </div>
+                        <Button variant="ghost" size="sm">Download</Button>
                       </div>
-                      <Button variant="ghost" size="sm">Download</Button>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-center text-muted-foreground py-8">No documents uploaded yet</p>
+                )}
               </CardContent>
             </Card>
           </TabsContent>
@@ -152,25 +151,31 @@ export default function ProjectDetail() {
                 <CardTitle>Project Timeline</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  {project.timeline.map((entry, index) => (
-                    <div key={index} className="flex gap-4">
-                      <div className="flex flex-col items-center">
-                        <div className="h-3 w-3 rounded-full bg-black" />
-                        {index < project.timeline.length - 1 && (
-                          <div className="w-px h-12 bg-gray-200" />
-                        )}
+                {timeline && timeline.length > 0 ? (
+                  <div className="space-y-4">
+                    {timeline.map((entry, index) => (
+                      <div key={entry.id} className="flex gap-4">
+                        <div className="flex flex-col items-center">
+                          <div className="h-3 w-3 rounded-full bg-black" />
+                          {index < timeline.length - 1 && (
+                            <div className="w-px h-12 bg-gray-200" />
+                          )}
+                        </div>
+                        <div className="flex-1 pb-8">
+                          <p className="font-medium">{entry.status_to.replace(/_/g, " ")}</p>
+                          {entry.notes && (
+                            <p className="text-sm text-muted-foreground">{entry.notes}</p>
+                          )}
+                          <p className="text-xs text-muted-foreground mt-1">
+                            {new Date(entry.created_at).toLocaleDateString()}
+                          </p>
+                        </div>
                       </div>
-                      <div className="flex-1 pb-8">
-                        <p className="font-medium">{entry.status.replace(/_/g, " ")}</p>
-                        <p className="text-sm text-muted-foreground">{entry.notes}</p>
-                        <p className="text-xs text-muted-foreground mt-1">
-                          {new Date(entry.date).toLocaleDateString()}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-center text-muted-foreground py-8">No timeline entries yet</p>
+                )}
               </CardContent>
             </Card>
           </TabsContent>
