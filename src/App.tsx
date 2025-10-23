@@ -8,6 +8,9 @@ import { TenantProvider } from "@/domain/contexts/TenantContext";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import Index from "./pages/Index";
 import Login from "./pages/Login";
+import SignUp from "./pages/SignUp";
+import ResetPassword from "./pages/ResetPassword";
+import NoAccess from "./pages/NoAccess";
 import FAQs from "./pages/FAQs";
 import Downloads from "./pages/Downloads";
 import Privacy from "./pages/Privacy";
@@ -32,6 +35,9 @@ const App = () => (
               {/* Public Routes */}
               <Route path="/" element={<Index />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<SignUp />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
+              <Route path="/no-access" element={<ProtectedRoute><NoAccess /></ProtectedRoute>} />
               <Route path="/faqs" element={<FAQs />} />
               <Route path="/downloads" element={<Downloads />} />
               <Route path="/privacy" element={<Privacy />} />

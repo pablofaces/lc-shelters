@@ -17,9 +17,9 @@ const Index = () => {
           Streamline bus shelter applications across Malta councils
         </p>
         <div className="flex gap-4 justify-center">
-          <Button onClick={() => navigate("/login")}>Get Started</Button>
-          <Button variant="secondary" onClick={() => navigate("/faqs")}>
-            Learn More
+          <Button onClick={() => navigate("/signup")}>Get Started</Button>
+          <Button variant="secondary" onClick={() => navigate("/login")}>
+            Sign In
           </Button>
         </div>
       </section>

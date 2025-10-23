@@ -102,6 +102,10 @@ export default function Login() {
                     <Mail className="h-4 w-4" />
                     <AlertDescription>
                       We've sent you a magic link! Check your email and click the link to sign in.
+                      <br />
+                      <span className="text-xs text-muted-foreground mt-2 block">
+                        The link will expire in 1 hour. If you don't see the email, check your spam folder.
+                      </span>
                     </AlertDescription>
                   </Alert>
                 ) : (
