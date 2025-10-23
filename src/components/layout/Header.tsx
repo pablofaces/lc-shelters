@@ -5,6 +5,7 @@ import { Menu } from "lucide-react"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { useAuth } from "@/hooks/useAuth"
 import { TenantSelector } from "@/components/auth/TenantSelector"
+import { NotificationCenter } from "@/components/notifications/NotificationCenter"
 
 export function Header() {
   const { user, signOut } = useAuth()
@@ -53,6 +54,7 @@ export function Header() {
                 {user.email}
               </span>
               <TenantSelector />
+              <NotificationCenter />
               <Button variant="secondary" onClick={handleSignOut}>
                 Logout
               </Button>

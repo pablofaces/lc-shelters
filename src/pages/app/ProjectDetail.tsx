@@ -18,6 +18,7 @@ import { StatusTransitionDialog } from "@/components/project/StatusTransitionDia
 import { DocumentUploadDialog } from "@/components/project/DocumentUploadDialog"
 import { ActivityTimeline } from "@/components/project/ActivityTimeline"
 import { CommentsSection } from "@/components/project/CommentsSection"
+import { ProjectReminders } from "@/components/project/ProjectReminders"
 import { useToast } from "@/hooks/use-toast"
 import { ProjectStatus, DocumentCategory } from "@/domain/entities/types"
 
@@ -155,6 +156,9 @@ export default function ProjectDetail() {
           </TabsList>
 
           <TabsContent value="overview" className="space-y-6">
+            {/* Reminders */}
+            <ProjectReminders project={project} />
+
             {/* Project Details */}
             <Card>
               <CardHeader>
