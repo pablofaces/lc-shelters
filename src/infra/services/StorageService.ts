@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { Result } from '../entities';
+import { Result } from '../../domain/entities';
 
 export class StorageService {
   private supabase = createClient(

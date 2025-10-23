@@ -129,7 +129,7 @@ export class DocumentRepository implements IDocumentRepository {
       // Get current document
       const currentDocResult = await this.getById(documentId);
       if (!currentDocResult.success) {
-        return { success: false, error: currentDocResult.error };
+        return { success: false, error: new Error('Document not found') };
       }
 
       const currentDoc = currentDocResult.data;
@@ -147,7 +147,7 @@ export class DocumentRepository implements IDocumentRepository {
 
       const versionResult = await this.createVersion(documentId, versionData);
       if (!versionResult.success) {
-        return { success: false, error: versionResult.error };
+        return { success: false, error: new Error('Failed to create version') };
       }
 
       // Update document with new file info
@@ -163,7 +163,7 @@ export class DocumentRepository implements IDocumentRepository {
 
       const updateResult = await this.update(documentId, updates);
       if (!updateResult.success) {
-        return { success: false, error: updateResult.error };
+        return { success: false, error: new Error('Failed to update document') };
       }
 
       return updateResult;
@@ -177,7 +177,7 @@ export class DocumentRepository implements IDocumentRepository {
       // Get the version to revert to
       const versionsResult = await this.getVersions(documentId);
       if (!versionsResult.success) {
-        return { success: false, error: versionsResult.error };
+        return { success: false, error: new Error('Failed to get versions') };
       }
 
       const targetVersion = versionsResult.data.find(v => v.version_number === versionNumber);
@@ -188,7 +188,7 @@ export class DocumentRepository implements IDocumentRepository {
       // Create a new version record for current state
       const currentDocResult = await this.getById(documentId);
       if (!currentDocResult.success) {
-        return { success: false, error: currentDocResult.error };
+        return { success: false, error: new Error('Document not found') };
       }
 
       const currentDoc = currentDocResult.data;
@@ -223,7 +223,7 @@ export class DocumentRepository implements IDocumentRepository {
       // Get all versions
       const versionsResult = await this.getVersions(documentId);
       if (!versionsResult.success) {
-        return { success: false, error: versionsResult.error };
+        return { success: false, error: new Error('Failed to get versions') };
       }
 
       const versions = versionsResult.data.sort((a, b) => b.version_number - a.version_number);

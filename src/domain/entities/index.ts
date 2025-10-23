@@ -1,5 +1,24 @@
 import { TenantType, Role, ProjectStatus, DocumentCategory, UploadStatus, VirusScanStatus, ActionType, EntityType, NotificationType, DeliveryStatus, JobType, AccessLevel } from './types';
 
+// Export Result type
+export type { Result } from './types';
+
+// Export all enum types
+export type {
+  TenantType,
+  Role,
+  ProjectStatus,
+  DocumentCategory,
+  UploadStatus,
+  VirusScanStatus,
+  ActionType,
+  EntityType,
+  NotificationType,
+  DeliveryStatus,
+  JobType,
+  AccessLevel
+} from './types';
+
 // Base entity interface
 export interface BaseEntity {
   id: string;

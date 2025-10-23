@@ -1,4 +1,4 @@
-import { Result } from '../entities';
+import { Result } from '../../domain/entities';
 
 export interface EmailMessage {
   to: string;
@@ -26,72 +26,58 @@ export class EmailService {
     }
   }
 
-  static async logNotification(message: EmailMessage): Promise<Result<void>> {
-    try {
-      // In a real implementation, call NotificationRepository
-      console.log('Logging notification:', message);
-      return { success: true, data: undefined };
-    } catch (error) {
-      return { success: false, error: error as Error };
-    }
-  }
-
-  static retryFailedEmail(notificationId: string): Promise<Result<void>> {
-    // In a real implementation, retry logic
-    console.log('Retrying failed email:', notificationId);
-    return Promise.resolve({ success: true, data: undefined });
-  }
-
-  static getEmailTemplate(templateName: string, variables: Record<string, string>): string {
-    // In a real implementation, load from template files
-    const templates: Record<string, string> = {
-      'invitation': `Subject: [Faces Portal] You're invited to your council workspace
-
-Hello,
-
-You have been invited to access the Faces Bus Shelter Portal for {{tenant_name}}.
-
-Open this link to set up your access:
-{{invite_url}}
-
-This invitation expires on {{expires_at}}.
-
-If you didn't expect this email, you can ignore it.
-
-—
-Faces Support
-notifications@faces.com.mt`,
-
-      'survey-received': `Subject: [Faces Portal] Survey Received – {{bus_stop_ref}}
-
-Hello,
-
-A survey has been uploaded for bus stop {{bus_stop_ref}}.
-
-View project: {{project_url}}
-
-—
-Faces Support`,
-
-      'welcome': `Subject: [Faces Portal] Welcome to the Bus Shelter Portal
-
-Hello,
-
-Welcome to the Faces Bus Shelter Application Portal. Your account has been created.
-
-You can now log in and start managing your council's bus shelter applications.
-
-—
-Faces Support`
+  static async sendMagicLink(email: string, redirectUrl: string): Promise<Result<void>> {
+    const message: EmailMessage = {
+      to: email,
+      subject: 'Your magic link to sign in',
+      body: `Click here to sign in: ${redirectUrl}`,
     };
 
-    let template = templates[templateName] || 'Template not found';
-    
-    // Replace variables
-    Object.entries(variables).forEach(([key, value]) => {
-      template = template.replace(new RegExp(`{{${key}}}`, 'g'), value);
-    });
+    return this.sendEmail(message);
+  }
 
-    return template;
+  static async sendStatusChangeNotification(recipientEmail: string, projectId: string, statusFrom: string, statusTo: string): Promise<Result<void>> {
+    const message: EmailMessage = {
+      to: recipientEmail,
+      subject: `Project status changed: ${statusFrom} â†’ ${statusTo}`,
+      body: `Your project status has been updated. View details: ${process.env.VITE_APP_URL}/app/projects/${projectId}`,
+      projectId,
+    };
+
+    return this.sendEmail(message);
+  }
+
+  static async sendInvitation(recipientEmail: string, tenantName: string, inviteToken: string): Promise<Result<void>> {
+    const message: EmailMessage = {
+      to: recipientEmail,
+      subject: `Invitation to join ${tenantName}`,
+      body: `You have been invited to join ${tenantName}. Accept invitation: ${process.env.VITE_APP_URL}/invite/${inviteToken}`,
+    };
+
+    return this.sendEmail(message);
+  }
+
+  static getEmailTemplate(templateName: string, variables: Record<string, string>): { subject: string; body: string } {
+    const templates: Record<string, { subject: string; body: string }> = {
+      'status-change': {
+        subject: `Project Status Update: ${variables.new_status}`,
+        body: `Hello,\n\nYour project for ${variables.bus_stop_ref} has been updated.\n\nOld Status: ${variables.old_status}\nNew Status: ${variables.new_status}\n\nView project: ${variables.project_url}\n\nBest regards,\nFaces Bus Shelter Portal`
+      },
+      'overdue-reminder': {
+        subject: `Action Required: Overdue Project`,
+        body: `Hello ${variables.recipient_name},\n\nThe project for ${variables.bus_stop_ref} has been in ${variables.status} status for ${variables.days_overdue} days and requires your attention.\n\nView project: ${variables.project_url}\n\nBest regards,\nFaces Bus Shelter Portal`
+      },
+      'invitation': {
+        subject: `Invitation to join ${variables.tenant_name}`,
+        body: `Hello,\n\nYou have been invited to join ${variables.tenant_name} on the Faces Bus Shelter Portal.\n\nAccept invitation: ${variables.invite_url}\n\nThis invitation expires in 7 days.\n\nBest regards,\nFaces Bus Shelter Portal`
+      }
+    };
+
+    return templates[templateName] || templates['status-change'];
+  }
+
+  private static async logNotification(message: EmailMessage): Promise<void> {
+    // In a real implementation, this would call NotificationRepository
+    console.log('Logging notification:', message);
   }
 }

@@ -73,12 +73,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     if (password) {
       const result = await AuthService.signInWithPassword(email, password);
       if (!result.success) {
-        throw new Error(result.error.message);
+        throw new Error(result.success === false ? result.error.message : 'Sign in failed');
       }
     } else {
       const result = await AuthService.signInWithMagicLink(email);
       if (!result.success) {
-        throw new Error(result.error.message);
+        throw new Error(result.success === false ? result.error.message : 'Magic link failed');
       }
     }
   };
@@ -86,14 +86,14 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const signOut = async () => {
     const result = await AuthService.signOut();
     if (!result.success) {
-      throw new Error(result.error.message);
+      throw new Error(result.success === false ? result.error.message : 'Sign out failed');
     }
   };
 
   const resetPassword = async (email: string) => {
     const result = await AuthService.resetPassword(email);
     if (!result.success) {
-      throw new Error(result.error.message);
+      throw new Error(result.success === false ? result.error.message : 'Password reset failed');
     }
   };
 

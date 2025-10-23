@@ -1,4 +1,4 @@
-import { Result } from '../entities';
+import { Result } from '../../domain/entities';
 
 export interface FileMetadata {
   width?: number;
@@ -22,8 +22,8 @@ export class MetadataService {
       const metadata: FileMetadata = {
         width: 1920,
         height: 1080,
-        createdDate: imageFile.lastModified.toISOString(),
-        modifiedDate: imageFile.lastModified.toISOString(),
+        createdDate: new Date(imageFile.lastModified).toISOString(),
+        modifiedDate: new Date(imageFile.lastModified).toISOString(),
         cameraModel: 'Mock Camera',
         software: 'Mock Software',
       };
@@ -42,8 +42,8 @@ export class MetadataService {
         pageCount: 5,
         author: 'Mock Author',
         title: pdfFile.name.replace('.pdf', ''),
-        createdDate: pdfFile.lastModified.toISOString(),
-        modifiedDate: pdfFile.lastModified.toISOString(),
+        createdDate: new Date(pdfFile.lastModified).toISOString(),
+        modifiedDate: new Date(pdfFile.lastModified).toISOString(),
         software: 'Mock PDF Software',
       };
 
@@ -63,8 +63,8 @@ export class MetadataService {
       return {
         success: true,
         data: {
-          createdDate: file.lastModified.toISOString(),
-          modifiedDate: file.lastModified.toISOString(),
+          createdDate: new Date(file.lastModified).toISOString(),
+          modifiedDate: new Date(file.lastModified).toISOString(),
         }
       };
     }

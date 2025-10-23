@@ -74,13 +74,12 @@ export const TenantProvider: React.FC<TenantProviderProps> = ({ children }) => {
 
   const switchTenant = async (tenantId: string) => {
     const result = await AuthService.switchTenant(tenantId);
-    if (result.success) {
-      const tenant = availableTenants.find(t => t.tenant_id === tenantId);
-      if (tenant) {
-        setCurrentTenant(tenant);
-      }
-    } else {
-      throw new Error(result.error.message);
+    if (!result.success) {
+      throw new Error(result.success === false ? result.error.message : 'Switch tenant failed');
+    }
+    const tenant = availableTenants.find(t => t.tenant_id === tenantId);
+    if (tenant) {
+      setCurrentTenant(tenant);
     }
   };
 

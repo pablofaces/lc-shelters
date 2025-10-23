@@ -1,4 +1,4 @@
-import { Result } from '../entities';
+import { Result } from '../../domain/entities';
 
 export interface ScanResult {
   status: 'clean' | 'infected' | 'failed';
@@ -25,11 +25,7 @@ export class VirusScanService {
     } catch (error) {
       return {
         success: false,
-        error: error as Error,
-        data: {
-          status: 'failed',
-          scanTime: Date.now(),
-        }
+        error: error as Error
       };
     }
   }

@@ -84,10 +84,19 @@ export class NotificationRepository implements INotificationRepository {
   async retryFailedJob(jobId: string): Promise<Result<void>> {
     try {
       // In a real implementation, this would trigger the email retry logic
+      // Use a RPC function or increment in a transaction
+      const { data: currentJob, error: fetchError } = await this.supabase
+        .from('failed_jobs')
+        .select('retry_count')
+        .eq('id', jobId)
+        .single();
+
+      if (fetchError) throw fetchError;
+
       const { error } = await this.supabase
         .from('failed_jobs')
         .update({ 
-          retry_count: this.supabase.raw('retry_count + 1'),
+          retry_count: (currentJob.retry_count || 0) + 1,
           next_retry_at: new Date(Date.now() + 3600000).toISOString() // 1 hour later
         })
         .eq('id', jobId);
