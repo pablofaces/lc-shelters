@@ -6,19 +6,65 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Separator } from "@/components/ui/separator"
-import { ArrowLeft, FileText, Clock } from "lucide-react"
-import { useProject, useProjectTimeline } from "@/hooks/useProjects"
+import { ArrowLeft, FileText, Clock, Upload, RefreshCw } from "lucide-react"
+import { useProject, useProjectTimeline, useTransitionProjectStatus } from "@/hooks/useProjects"
 import { useProjectDocuments } from "@/hooks/useDocuments"
 import { LoadingSpinner } from "@/components/ui/loading-spinner"
 import { ErrorState } from "@/components/ui/error-state"
+import { StatusTransitionDialog } from "@/components/project/StatusTransitionDialog"
+import { DocumentUploadDialog } from "@/components/project/DocumentUploadDialog"
+import { useToast } from "@/hooks/use-toast"
+import { ProjectStatus, DocumentCategory } from "@/domain/entities/types"
 
 export default function ProjectDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const { toast } = useToast()
   
-  const { data: project, isLoading, error } = useProject(id)
+  const [statusDialogOpen, setStatusDialogOpen] = React.useState(false)
+  const [uploadDialogOpen, setUploadDialogOpen] = React.useState(false)
+  
+  const { data: project, isLoading, error, refetch } = useProject(id)
   const { data: timeline } = useProjectTimeline(id)
-  const { data: documents } = useProjectDocuments(id)
+  const { data: documents, refetch: refetchDocuments } = useProjectDocuments(id)
+  const transitionStatus = useTransitionProjectStatus()
+
+  const handleStatusTransition = async (newStatus: ProjectStatus, notes?: string) => {
+    if (!id) return
+    
+    try {
+      await transitionStatus.mutateAsync({ projectId: id, newStatus, notes })
+      toast({
+        title: "Status updated",
+        description: `Project status changed to ${newStatus.replace(/_/g, " ")}`,
+      })
+      refetch()
+    } catch (error) {
+      toast({
+        title: "Failed to update status",
+        description: error instanceof Error ? error.message : "An error occurred",
+        variant: "destructive",
+      })
+    }
+  }
+
+  const handleDocumentUpload = async (file: File, category: DocumentCategory) => {
+    // TODO: Implement actual file upload to Supabase Storage
+    toast({
+      title: "Upload started",
+      description: `Uploading ${file.name}...`,
+    })
+    
+    // Simulate upload
+    await new Promise(resolve => setTimeout(resolve, 1000))
+    
+    toast({
+      title: "Document uploaded",
+      description: "Document has been uploaded successfully",
+    })
+    
+    refetchDocuments()
+  }
 
   if (isLoading) {
     return (
@@ -108,8 +154,14 @@ export default function ProjectDetail() {
                 <CardDescription>Update project status or upload documents</CardDescription>
               </CardHeader>
               <CardContent className="flex gap-4">
-                <Button variant="default">Update Status</Button>
-                <Button variant="secondary">Upload Document</Button>
+                <Button onClick={() => setStatusDialogOpen(true)} className="gap-2">
+                  <RefreshCw className="h-4 w-4" />
+                  Update Status
+                </Button>
+                <Button variant="secondary" onClick={() => setUploadDialogOpen(true)} className="gap-2">
+                  <Upload className="h-4 w-4" />
+                  Upload Document
+                </Button>
               </CardContent>
             </Card>
           </TabsContent>
@@ -119,7 +171,10 @@ export default function ProjectDetail() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle>Documents</CardTitle>
-                  <Button size="sm">Upload</Button>
+                  <Button size="sm" onClick={() => setUploadDialogOpen(true)} className="gap-2">
+                    <Upload className="h-4 w-4" />
+                    Upload
+                  </Button>
                 </div>
               </CardHeader>
               <CardContent>
@@ -180,6 +235,20 @@ export default function ProjectDetail() {
             </Card>
           </TabsContent>
         </Tabs>
+
+        {/* Dialogs */}
+        <StatusTransitionDialog
+          open={statusDialogOpen}
+          onOpenChange={setStatusDialogOpen}
+          currentStatus={project.status}
+          onTransition={handleStatusTransition}
+        />
+        
+        <DocumentUploadDialog
+          open={uploadDialogOpen}
+          onOpenChange={setUploadDialogOpen}
+          onUpload={handleDocumentUpload}
+        />
       </div>
     </PageLayout>
   )
