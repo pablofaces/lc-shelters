@@ -42,27 +42,32 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     // Listen for auth changes
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      // Only synchronous state updates here to avoid deadlock
       setSession(session);
       setUser(session?.user ?? null);
       setLoading(false);
 
-      // Handle redirects after auth
+      // Defer any navigation/async operations with setTimeout to prevent deadlock
       if (event === 'SIGNED_IN' && session) {
-        const urlParams = new URLSearchParams(window.location.search);
-        const next = urlParams.get('next');
-        if (next) {
-          window.location.href = next;
-        } else {
-          window.location.href = '/app/dashboard';
-        }
+        setTimeout(() => {
+          const urlParams = new URLSearchParams(window.location.search);
+          const next = urlParams.get('next');
+          if (next) {
+            window.location.href = next;
+          } else {
+            window.location.href = '/app/dashboard';
+          }
+        }, 0);
       }
 
       if (event === 'SIGNED_OUT') {
-        // Clear tenant context
-        localStorage.removeItem('currentTenantId');
-        localStorage.removeItem('currentTenantRole');
-        window.location.href = '/login';
+        setTimeout(() => {
+          // Clear tenant context
+          localStorage.removeItem('currentTenantId');
+          localStorage.removeItem('currentTenantRole');
+          window.location.href = '/login';
+        }, 0);
       }
     });
 
