@@ -70,7 +70,7 @@ export function FloatingActionButton() {
             {actions.map((action, i) => (
               <Button 
                 key={i} 
-                variant="outline"
+                variant="secondary"
                 className="w-full justify-start"
                 onClick={() => {
                   setOpen(false);

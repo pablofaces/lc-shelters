@@ -9,9 +9,9 @@ interface ShowErrorProps {
 
 export function ShowError({ message, title = "Error" }: ShowErrorProps) {
   return (
-    <Alert variant="destructive" className="w-full">
+    <Alert variant="default" className="w-full border-gray-100">
       <AlertCircle className="h-4 w-4" />
-      <AlertTitle>{title}</AlertTitle>
+      <AlertTitle>Error: {title}</AlertTitle>
       <AlertDescription>{message}</AlertDescription>
     </Alert>
   );

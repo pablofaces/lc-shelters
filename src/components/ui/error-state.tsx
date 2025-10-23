@@ -35,7 +35,7 @@ export function ErrorState({
       </p>
       
       {onRetry && (
-        <Button onClick={onRetry} variant="outline" className="gap-2">
+        <Button onClick={onRetry} variant="secondary" className="gap-2">
           <RefreshCw className="h-4 w-4" />
           {retryLabel}
         </Button>

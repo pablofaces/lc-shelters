@@ -37,7 +37,7 @@ export const PremiumBadge: React.FC<PremiumBadgeProps> = ({
   return (
     <Badge 
       className={`${config.className} ${size === 'sm' ? 'text-xs px-1.5 py-0.5' : 'text-sm px-2 py-1'} ${className}`}
-      variant="secondary"
+      variant="default"
     >
       <IconComponent className={`${size === 'sm' ? 'h-2.5 w-2.5' : 'h-3 w-3'} mr-1`} />
       {config.label}
