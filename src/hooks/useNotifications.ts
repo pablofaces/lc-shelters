@@ -1,11 +1,39 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { supabase } from "@/integrations/supabase/client"
 import { useTenant } from "./useTenant"
 import { useAuth } from "./useAuth"
+import { useEffect } from "react"
 
 export function useNotifications() {
+  const queryClient = useQueryClient()
   const { currentTenant } = useTenant()
   const { user } = useAuth()
+
+  // Set up real-time subscription
+  useEffect(() => {
+    if (!currentTenant || !user) return
+
+    const channel = supabase
+      .channel('notifications-changes')
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'notification_log',
+          filter: `tenant_id=eq.${currentTenant.tenant_id}`
+        },
+        () => {
+          // Invalidate query to refetch notifications
+          queryClient.invalidateQueries({ queryKey: ["notifications", currentTenant.tenant_id, user.id] })
+        }
+      )
+      .subscribe()
+
+    return () => {
+      supabase.removeChannel(channel)
+    }
+  }, [currentTenant, user, queryClient])
 
   return useQuery({
     queryKey: ["notifications", currentTenant?.tenant_id, user?.id],
@@ -25,7 +53,6 @@ export function useNotifications() {
       return data
     },
     enabled: !!currentTenant && !!user,
-    refetchInterval: 30000, // Refetch every 30 seconds
   })
 }
 

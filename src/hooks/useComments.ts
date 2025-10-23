@@ -2,10 +2,37 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { supabase } from "@/integrations/supabase/client"
 import { useTenant } from "./useTenant"
 import { useAuth } from "./useAuth"
+import { useEffect } from "react"
 
 export function useProjectComments(projectId: string | undefined) {
+  const queryClient = useQueryClient()
   const { currentTenant } = useTenant()
   const { user } = useAuth()
+
+  // Set up real-time subscription for comments
+  useEffect(() => {
+    if (!currentTenant || !user || !projectId) return
+
+    const channel = supabase
+      .channel(`comments-${projectId}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'project_comments',
+          filter: `project_id=eq.${projectId}`
+        },
+        () => {
+          queryClient.invalidateQueries({ queryKey: ["comments", "project", projectId] })
+        }
+      )
+      .subscribe()
+
+    return () => {
+      supabase.removeChannel(channel)
+    }
+  }, [currentTenant, user, projectId, queryClient])
 
   return useQuery({
     queryKey: ["comments", "project", projectId, currentTenant?.tenant_id],
