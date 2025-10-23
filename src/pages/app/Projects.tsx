@@ -1,0 +1,126 @@
+import * as React from "react"
+import { useState } from "react"
+import { useNavigate } from "react-router-dom"
+import { PageLayout } from "@/components/layout/PageLayout"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Badge } from "@/components/ui/badge"
+import { Plus, Search, Calendar, MapPin } from "lucide-react"
+import { useTenant } from "@/hooks/useTenant"
+
+export default function Projects() {
+  const navigate = useNavigate()
+  const { currentTenant } = useTenant()
+  const [searchQuery, setSearchQuery] = useState("")
+
+  // Mock data - replace with actual data from ProjectRepository
+  const projects = [
+    {
+      id: "1",
+      name: "Main Street Bus Shelter",
+      bus_stop_id: "BS-001",
+      status: "DRAFT",
+      created_at: "2025-01-15",
+      location: "Valletta"
+    },
+    {
+      id: "2",
+      name: "Harbor Road Shelter",
+      bus_stop_id: "BS-002",
+      status: "SURVEY_RECEIVED",
+      created_at: "2025-01-10",
+      location: "Sliema"
+    },
+  ]
+
+  const getStatusColor = (status: string) => {
+    const colors: Record<string, string> = {
+      DRAFT: "bg-gray-200 text-gray-800",
+      ELIGIBILITY_SUBMITTED: "bg-gray-300 text-gray-900",
+      SURVEY_RECEIVED: "bg-gray-400 text-white",
+      COMPLETE: "bg-black text-white",
+    }
+    return colors[status] || "bg-gray-200 text-gray-800"
+  }
+
+  const filteredProjects = projects.filter(project =>
+    project.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    project.bus_stop_id.toLowerCase().includes(searchQuery.toLowerCase())
+  )
+
+  return (
+    <PageLayout>
+      <div className="space-y-6">
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold">Projects</h1>
+            <p className="text-muted-foreground mt-1">
+              Manage bus shelter projects for {currentTenant?.tenant_name}
+            </p>
+          </div>
+          <Button onClick={() => navigate("/app/projects/new")} className="gap-2">
+            <Plus className="h-4 w-4" />
+            New Project
+          </Button>
+        </div>
+
+        {/* Search */}
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input
+            placeholder="Search by project name or bus stop ID..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-10"
+          />
+        </div>
+
+        {/* Projects Grid */}
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filteredProjects.map((project) => (
+            <Card
+              key={project.id}
+              className="cursor-pointer hover:shadow-lg transition-shadow"
+              onClick={() => navigate(`/app/projects/${project.id}`)}
+            >
+              <CardHeader>
+                <div className="flex items-start justify-between">
+                  <CardTitle className="text-lg">{project.name}</CardTitle>
+                  <Badge className={getStatusColor(project.status)}>
+                    {project.status.replace(/_/g, " ")}
+                  </Badge>
+                </div>
+                <CardDescription className="flex items-center gap-2 mt-2">
+                  <MapPin className="h-3 w-3" />
+                  {project.location}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium">Bus Stop:</span>
+                    {project.bus_stop_id}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-3 w-3" />
+                    Created {new Date(project.created_at).toLocaleDateString()}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {filteredProjects.length === 0 && (
+          <Card className="p-12">
+            <div className="text-center">
+              <p className="text-muted-foreground">No projects found</p>
+            </div>
+          </Card>
+        )}
+      </div>
+    </PageLayout>
+  )
+}

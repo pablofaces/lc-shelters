@@ -22,7 +22,6 @@ export function Header() {
   const navLinks = [
     { label: "Downloads", href: "/downloads" },
     { label: "FAQs", href: "/faqs" },
-    { label: "Contact", href: "/contact" },
   ]
 
   return (

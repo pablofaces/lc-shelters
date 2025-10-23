@@ -1,13 +1,10 @@
 import * as React from "react"
 import { NavLink } from "react-router-dom"
 import { 
-  FolderOpen, 
-  TrendingUp, 
-  BarChart3, 
-  UserPlus, 
-  Building2, 
-  MapPin, 
-  Bell 
+  Folder, 
+  FileText, 
+  Users, 
+  Settings 
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -25,13 +22,10 @@ interface NavItem {
 
 export function Sidebar({ isAdmin = false, className }: SidebarProps) {
   const navItems: NavItem[] = [
-    { label: "Projects", href: "/app/projects", icon: FolderOpen },
-    { label: "Progress", href: "/app/progress", icon: TrendingUp },
-    { label: "Analytics", href: "/app/analytics", icon: BarChart3, adminOnly: true },
-    { label: "Invite", href: "/app/admin/invite", icon: UserPlus, adminOnly: true },
-    { label: "Tenants", href: "/app/admin/tenants", icon: Building2, adminOnly: true },
-    { label: "Bus Stops", href: "/app/admin/bus-stops", icon: MapPin, adminOnly: true },
-    { label: "Notification Log", href: "/app/admin/notifications", icon: Bell, adminOnly: true },
+    { label: "Projects", href: "/app/projects", icon: Folder },
+    { label: "Documents", href: "/app/documents", icon: FileText },
+    { label: "Users", href: "/app/admin/users", icon: Users, adminOnly: true },
+    { label: "Settings", href: "/app/admin/settings", icon: Settings, adminOnly: true },
   ]
 
   const visibleItems = navItems.filter(item => !item.adminOnly || isAdmin)
