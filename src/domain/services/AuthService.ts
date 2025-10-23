@@ -1,0 +1,127 @@
+import { supabase } from '../../infra/supabase/client';
+import { Result } from '../entities';
+
+export class AuthService {
+  static async signInWithMagicLink(email: string): Promise<Result<void>> {
+    try {
+      const { error } = await supabase.auth.signInWithOtp({
+        email,
+        options: {
+          emailRedirectTo: `${window.location.origin}/accept`,
+        },
+      });
+
+      if (error) throw error;
+      return { success: true, data: undefined };
+    } catch (error) {
+      return { success: false, error: error as Error };
+    }
+  }
+
+  static async signInWithPassword(email: string, password: string): Promise<Result<void>> {
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (error) throw error;
+      return { success: true, data: undefined };
+    } catch (error) {
+      return { success: false, error: error as Error };
+    }
+  }
+
+  static async signOut(): Promise<Result<void>> {
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      return { success: true, data: undefined };
+    } catch (error) {
+      return { success: false, error: error as Error };
+    }
+  }
+
+  static async getCurrentUser() {
+    try {
+      const { data: { user }, error } = await supabase.auth.getUser();
+      if (error) throw error;
+      return { success: true, data: user };
+    } catch (error) {
+      return { success: false, error: error as Error };
+    }
+  }
+
+  static async getUserTenants(userId: string): Promise<Result<Array<{ tenant_id: string; role: string; tenant_name: string; tenant_type: string }>>> {
+    try {
+      const { data, error } = await supabase
+        .from('tenant_members')
+        .select(`
+          tenant_id,
+          role,
+          tenants!inner(name, type)
+        `)
+        .eq('user_id', userId)
+        .eq('active', true);
+
+      if (error) throw error;
+
+      const tenants = data.map(item => ({
+        tenant_id: item.tenant_id,
+        role: item.role,
+        tenant_name: item.tenants.name,
+        tenant_type: item.tenants.type,
+      }));
+
+      return { success: true, data: tenants };
+    } catch (error) {
+      return { success: false, error: error as Error };
+    }
+  }
+
+  static async switchTenant(tenantId: string): Promise<Result<void>> {
+    // In a real implementation, this might set a session variable or cookie
+    // For now, just validate the user has access
+    try {
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      if (userError || !user) throw new Error('Not authenticated');
+
+      const { data, error } = await supabase
+        .from('tenant_members')
+        .select('role')
+        .eq('user_id', user.id)
+        .eq('tenant_id', tenantId)
+        .eq('active', true)
+        .single();
+
+      if (error || !data) throw new Error('No access to this tenant');
+
+      // Store current tenant in localStorage
+      localStorage.setItem('currentTenantId', tenantId);
+      localStorage.setItem('currentTenantRole', data.role);
+
+      return { success: true, data: undefined };
+    } catch (error) {
+      return { success: false, error: error as Error };
+    }
+  }
+
+  static async resetPassword(email: string): Promise<Result<void>> {
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
+
+      if (error) throw error;
+      return { success: true, data: undefined };
+    } catch (error) {
+      return { success: false, error: error as Error };
+    }
+  }
+
+  static getCurrentTenant() {
+    const tenantId = localStorage.getItem('currentTenantId');
+    const role = localStorage.getItem('currentTenantRole');
+    return tenantId && role ? { tenantId, role } : null;
+  }
+}

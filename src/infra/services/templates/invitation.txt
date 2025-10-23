@@ -1,0 +1,18 @@
+Subject: [Faces Portal] You're invited to your council workspace
+
+Hello {{recipient_name}},
+
+You have been invited to access the Faces Bus Shelter Portal for {{tenant_name}}.
+
+Your role: {{role}}
+
+Open this link to set up your access:
+{{invite_url}}
+
+This invitation expires on {{expires_at}}.
+
+If you didn't expect this email, you can ignore it.
+
+—
+Faces Support
+notifications@faces.com.mt
