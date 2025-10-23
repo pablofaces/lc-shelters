@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 import { supabase } from '../../infra/supabase/client';
 import { AuthService } from '../../domain/services/AuthService';
 import type { User, Session } from '@supabase/supabase-js';
@@ -30,6 +30,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const redirectedRef = useRef(false);
 
   useEffect(() => {
     // Get initial session
@@ -43,6 +44,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
+      // Debug auth events
+      try { console.debug('[Auth] event:', event, 'path:', window.location.pathname); } catch {}
       // Only synchronous state updates here to avoid deadlock
       setSession(session);
       setUser(session?.user ?? null);
@@ -51,12 +54,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       // Defer any navigation/async operations with setTimeout to prevent deadlock
       if (event === 'SIGNED_IN' && session) {
         setTimeout(() => {
+          if (redirectedRef.current) return;
           const urlParams = new URLSearchParams(window.location.search);
           const next = urlParams.get('next');
-          if (next) {
-            window.location.href = next;
-          } else {
-            window.location.href = '/app/dashboard';
+          const target = next || '/app/dashboard';
+          if (window.location.pathname !== target) {
+            redirectedRef.current = true;
+            window.location.href = target;
           }
         }, 0);
       }
