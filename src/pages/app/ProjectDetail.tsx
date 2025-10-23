@@ -6,9 +6,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Separator } from "@/components/ui/separator"
-import { ArrowLeft, FileText, Clock, Upload, RefreshCw } from "lucide-react"
+import { ArrowLeft, FileText, Clock, Upload, RefreshCw, Download } from "lucide-react"
 import { useProject, useProjectTimeline, useTransitionProjectStatus } from "@/hooks/useProjects"
 import { useProjectDocuments } from "@/hooks/useDocuments"
+import { useDocumentUpload, useDocumentDownload } from "@/hooks/useDocumentUpload"
 import { LoadingSpinner } from "@/components/ui/loading-spinner"
 import { ErrorState } from "@/components/ui/error-state"
 import { StatusTransitionDialog } from "@/components/project/StatusTransitionDialog"
@@ -28,6 +29,8 @@ export default function ProjectDetail() {
   const { data: timeline } = useProjectTimeline(id)
   const { data: documents, refetch: refetchDocuments } = useProjectDocuments(id)
   const transitionStatus = useTransitionProjectStatus()
+  const uploadDocument = useDocumentUpload()
+  const downloadDocument = useDocumentDownload()
 
   const handleStatusTransition = async (newStatus: ProjectStatus, notes?: string) => {
     if (!id) return
@@ -49,21 +52,49 @@ export default function ProjectDetail() {
   }
 
   const handleDocumentUpload = async (file: File, category: DocumentCategory) => {
-    // TODO: Implement actual file upload to Supabase Storage
-    toast({
-      title: "Upload started",
-      description: `Uploading ${file.name}...`,
-    })
+    if (!id) return
     
-    // Simulate upload
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
-    toast({
-      title: "Document uploaded",
-      description: "Document has been uploaded successfully",
-    })
-    
-    refetchDocuments()
+    try {
+      await uploadDocument.mutateAsync({ file, projectId: id, category })
+      toast({
+        title: "Document uploaded",
+        description: "Document has been uploaded successfully",
+      })
+    } catch (error) {
+      toast({
+        title: "Upload failed",
+        description: error instanceof Error ? error.message : "Failed to upload document",
+        variant: "destructive",
+      })
+      throw error
+    }
+  }
+
+  const handleDocumentDownload = async (filePath: string, fileName: string) => {
+    try {
+      const blob = await downloadDocument.mutateAsync(filePath)
+      
+      // Create download link
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement("a")
+      link.href = url
+      link.download = fileName
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      window.URL.revokeObjectURL(url)
+      
+      toast({
+        title: "Download started",
+        description: `Downloading ${fileName}`,
+      })
+    } catch (error) {
+      toast({
+        title: "Download failed",
+        description: error instanceof Error ? error.message : "Failed to download file",
+        variant: "destructive",
+      })
+    }
   }
 
   if (isLoading) {
@@ -189,7 +220,16 @@ export default function ProjectDetail() {
                             <p className="text-sm text-muted-foreground capitalize">{doc.category}</p>
                           </div>
                         </div>
-                        <Button variant="ghost" size="sm">Download</Button>
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          className="gap-2"
+                          onClick={() => handleDocumentDownload(doc.file_path, doc.file_name)}
+                          disabled={downloadDocument.isPending}
+                        >
+                          <Download className="h-4 w-4" />
+                          Download
+                        </Button>
                       </div>
                     ))}
                   </div>
@@ -248,6 +288,7 @@ export default function ProjectDetail() {
           open={uploadDialogOpen}
           onOpenChange={setUploadDialogOpen}
           onUpload={handleDocumentUpload}
+          loading={uploadDocument.isPending}
         />
       </div>
     </PageLayout>

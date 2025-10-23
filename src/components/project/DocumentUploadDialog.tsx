@@ -19,12 +19,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select-radix"
-import { Upload } from "lucide-react"
+import { Upload, AlertCircle } from "lucide-react"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 
 interface DocumentUploadDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   onUpload: (file: File, category: DocumentCategory) => Promise<void>
+  loading?: boolean
 }
 
 const DOCUMENT_CATEGORIES: { value: DocumentCategory; label: string }[] = [
@@ -44,11 +46,14 @@ export function DocumentUploadDialog({
   open,
   onOpenChange,
   onUpload,
+  loading: externalLoading = false,
 }: DocumentUploadDialogProps) {
   const [file, setFile] = useState<File | null>(null)
   const [category, setCategory] = useState<DocumentCategory | "">("")
-  const [loading, setLoading] = useState(false)
+  const [internalLoading, setInternalLoading] = useState(false)
   const [error, setError] = useState("")
+
+  const loading = externalLoading || internalLoading
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0]
@@ -70,7 +75,7 @@ export function DocumentUploadDialog({
       return
     }
 
-    setLoading(true)
+    setInternalLoading(true)
     setError("")
     
     try {
@@ -81,12 +86,23 @@ export function DocumentUploadDialog({
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to upload document")
     } finally {
-      setLoading(false)
+      setInternalLoading(false)
+    }
+  }
+
+  const handleOpenChange = (newOpen: boolean) => {
+    if (!loading) {
+      onOpenChange(newOpen)
+      if (!newOpen) {
+        setFile(null)
+        setCategory("")
+        setError("")
+      }
     }
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Upload Document</DialogTitle>
@@ -134,12 +150,15 @@ export function DocumentUploadDialog({
           </div>
 
           {error && (
-            <p className="text-sm text-red-600">{error}</p>
+            <Alert variant="default">
+              <AlertCircle className="h-4 w-4" />
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
           )}
         </div>
 
         <DialogFooter>
-          <Button variant="secondary" onClick={() => onOpenChange(false)}>
+          <Button variant="secondary" onClick={() => handleOpenChange(false)} disabled={loading}>
             Cancel
           </Button>
           <Button onClick={handleSubmit} disabled={!file || !category || loading} className="gap-2">
