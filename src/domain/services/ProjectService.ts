@@ -22,13 +22,13 @@ export class ProjectService {
       // Validate bus stop exists and belongs to tenant
       const busStopResult = await this.busStopRepo.getById(busStopId);
       if (!busStopResult.success) {
-        return { success: false, error: busStopResult.error };
+        return { success: false, error: new Error('Bus stop not found') };
       }
 
       // Check if active project already exists for this bus stop
       const existingProjects = await this.projectRepo.getByTenant({ busStopId });
       if (!existingProjects.success) {
-        return { success: false, error: existingProjects.error };
+        return { success: false, error: new Error('Failed to check existing projects') };
       }
 
       const activeProject = existingProjects.data.find(p => !p.completed_at);
@@ -43,6 +43,7 @@ export class ProjectService {
         status: 'DRAFT' as ProjectStatus,
         eligibility: eligibilityData,
         created_by: this.context.userId,
+        version: 1,
       };
 
       const result = await this.projectRepo.create(projectData);
@@ -67,7 +68,7 @@ export class ProjectService {
       // Get current project
       const projectResult = await this.projectRepo.getById(projectId);
       if (!projectResult.success) {
-        return { success: false, error: projectResult.error };
+        return { success: false, error: new Error('Project not found') };
       }
 
       const project = projectResult.data;
@@ -113,24 +114,27 @@ export class ProjectService {
       // Validate project exists
       const projectResult = await this.projectRepo.getById(projectId);
       if (!projectResult.success) {
-        return { success: false, error: projectResult.error };
+        return { success: false, error: new Error('Project not found') };
       }
 
       // Create document record
       const documentData = {
         tenant_id: this.context.tenantId,
         project_id: projectId,
-        category,
+        category: category as any,
         file_name: file.name,
         file_path: `pending/${Date.now()}_${file.name}`, // Will be updated after upload
         file_size_bytes: file.size,
         mime_type: file.type,
         uploaded_by: this.context.userId,
+        version_number: 1,
+        upload_status: 'processing' as const,
+        virus_scan_status: 'pending' as const,
       };
 
       const docResult = await this.documentRepo.create(documentData);
       if (!docResult.success) {
-        return { success: false, error: docResult.error };
+        return { success: false, error: new Error('Failed to create document record') };
       }
 
       // Log activity
@@ -159,7 +163,7 @@ export class ProjectService {
     try {
       const projectResult = await this.projectRepo.getById(projectId);
       if (!projectResult.success) {
-        return { success: false, error: projectResult.error };
+        return { success: false, error: new Error('Project not found') };
       }
 
       const project = projectResult.data;
@@ -180,7 +184,7 @@ export class ProjectService {
     try {
       const logsResult = await this.projectRepo.getTimeline(projectId);
       if (!logsResult.success) {
-        return { success: false, error: logsResult.error };
+        return logsResult;
       }
 
       // Format timeline data
@@ -201,7 +205,7 @@ export class ProjectService {
     try {
       const result = await this.projectRepo.update(projectId, { architect_id: architectId }, 0);
       if (!result.success) {
-        return result;
+        return { success: false, error: new Error('Failed to assign architect') };
       }
 
       await this.activityRepo.logActivity('updated', 'project', projectId, {

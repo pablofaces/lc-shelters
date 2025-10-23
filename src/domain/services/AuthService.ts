@@ -69,8 +69,8 @@ export class AuthService {
       const tenants = data.map(item => ({
         tenant_id: item.tenant_id,
         role: item.role,
-        tenant_name: item.tenants.name,
-        tenant_type: item.tenants.type,
+        tenant_name: (item.tenants as any).name,
+        tenant_type: (item.tenants as any).type,
       }));
 
       return { success: true, data: tenants };

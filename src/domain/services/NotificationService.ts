@@ -23,8 +23,8 @@ export class NotificationService {
 
         await EmailService.sendEmail({
           to: recipient.email,
-          subject: `Project Status Changed - ${variables.bus_stop_ref}`,
-          body: template,
+          subject: template.subject,
+          body: template.body,
           projectId: project.id,
         });
       }
@@ -51,8 +51,8 @@ export class NotificationService {
 
         await EmailService.sendEmail({
           to: recipient.email,
-          subject: `Survey Received – ${variables.bus_stop_ref}`,
-          body: template,
+          subject: template.subject,
+          body: template.body,
           projectId: project.id,
         });
       }
@@ -81,8 +81,8 @@ export class NotificationService {
 
         await EmailService.sendEmail({
           to: recipient.email,
-          subject: `Document Uploaded – ${variables.bus_stop_ref}`,
-          body: template,
+          subject: template.subject,
+          body: template.body,
           projectId: project.id,
         });
       }
@@ -99,7 +99,8 @@ export class NotificationService {
         bus_stop_ref: project.eligibility?.bus_stop_name || 'Unknown',
         project_url: `${window.location.origin}/app/projects/${project.id}`,
         status: project.status,
-        days_overdue: Math.floor((Date.now() - new Date(project.updated_at).getTime()) / (1000 * 60 * 60 * 24)),
+        days_overdue: Math.floor((Date.now() - new Date(project.updated_at).getTime()) / (1000 * 60 * 60 * 24)).toString(),
+        recipient_name: '',
       };
 
       for (const recipient of recipients) {
@@ -110,8 +111,8 @@ export class NotificationService {
 
         await EmailService.sendEmail({
           to: recipient.email,
-          subject: `Overdue Project – ${variables.bus_stop_ref}`,
-          body: template,
+          subject: template.subject,
+          body: template.body,
           projectId: project.id,
         });
       }
@@ -126,17 +127,15 @@ export class NotificationService {
         tenant_name: tenantName,
         invite_url: `${window.location.origin}/accept/${inviteId}`,
         expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString(),
+        recipient_name: email.split('@')[0],
       };
 
-      const template = EmailService.getEmailTemplate('invitation', {
-        ...variables,
-        recipient_name: email.split('@')[0], // Simple name extraction
-      });
+      const template = EmailService.getEmailTemplate('invitation', variables);
 
       await EmailService.sendEmail({
         to: email,
-        subject: '[Faces Portal] You\'re invited to your council workspace',
-        body: template,
+        subject: template.subject,
+        body: template.body,
       });
     } catch (error) {
       console.error('Failed to send invitation notification:', error);
@@ -147,13 +146,13 @@ export class NotificationService {
     try {
       const template = EmailService.getEmailTemplate('password-reset', {
         reset_url: resetUrl,
-        expires_at: new Date(Date.now() + 60 * 60 * 1000).toLocaleDateString(), // 1 hour
+        expires_at: new Date(Date.now() + 60 * 60 * 1000).toLocaleDateString(),
       });
 
       await EmailService.sendEmail({
         to: email,
-        subject: '[Faces Portal] Reset your password',
-        body: template,
+        subject: template.subject,
+        body: template.body,
       });
     } catch (error) {
       console.error('Failed to send password reset notification:', error);
