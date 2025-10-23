@@ -742,6 +742,7 @@ export type Database = {
         Args: { p_email: string; p_role: string; p_tenant_id: string }
         Returns: string
       }
+      grant_master_admin: { Args: never; Returns: Json }
       log_activity: {
         Args: {
           p_action: string
