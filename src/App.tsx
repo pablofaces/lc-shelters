@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/domain/contexts/AuthContext";
 import { TenantProvider } from "@/domain/contexts/TenantContext";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
@@ -14,6 +14,7 @@ import NoAccess from "./pages/NoAccess";
 import FAQs from "./pages/FAQs";
 import Downloads from "./pages/Downloads";
 import Privacy from "./pages/Privacy";
+import Dashboard from "./pages/app/Dashboard";
 import Projects from "./pages/app/Projects";
 import ProjectDetail from "./pages/app/ProjectDetail";
 import Documents from "./pages/app/Documents";
@@ -43,6 +44,8 @@ const App = () => (
               <Route path="/privacy" element={<Privacy />} />
               
               {/* Protected App Routes */}
+              <Route path="/app" element={<Navigate to="/app/dashboard" replace />} />
+              <Route path="/app/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
               <Route path="/app/projects" element={<ProtectedRoute><Projects /></ProtectedRoute>} />
               <Route path="/app/projects/:id" element={<ProtectedRoute><ProjectDetail /></ProtectedRoute>} />
               <Route path="/app/documents" element={<ProtectedRoute><Documents /></ProtectedRoute>} />

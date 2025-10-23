@@ -54,7 +54,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         if (next) {
           window.location.href = next;
         } else {
-          window.location.href = '/app/projects';
+          window.location.href = '/app/dashboard';
         }
       }
 

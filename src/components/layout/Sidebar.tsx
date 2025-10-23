@@ -1,6 +1,7 @@
 import * as React from "react"
 import { NavLink } from "react-router-dom"
 import { 
+  Home,
   Folder, 
   FileText, 
   Users, 
@@ -22,6 +23,7 @@ interface NavItem {
 
 export function Sidebar({ isAdmin = false, className }: SidebarProps) {
   const navItems: NavItem[] = [
+    { label: "Dashboard", href: "/app/dashboard", icon: Home },
     { label: "Projects", href: "/app/projects", icon: Folder },
     { label: "Documents", href: "/app/documents", icon: FileText },
     { label: "Users", href: "/app/admin/users", icon: Users, adminOnly: true },

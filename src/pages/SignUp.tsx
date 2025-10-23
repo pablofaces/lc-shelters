@@ -27,7 +27,7 @@ export default function SignUp() {
   // Redirect if already logged in
   React.useEffect(() => {
     if (user) {
-      navigate("/app/projects")
+      navigate("/app/dashboard")
     }
   }, [user, navigate])
 
