@@ -3,15 +3,21 @@ import { Link, useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Menu } from "lucide-react"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { useAuth } from "@/hooks/useAuth"
+import { TenantSelector } from "@/components/auth/TenantSelector"
 
-interface HeaderProps {
-  user?: any
-  onSignOut?: () => void
-}
-
-export function Header({ user, onSignOut }: HeaderProps) {
+export function Header() {
+  const { user, signOut } = useAuth()
   const navigate = useNavigate()
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
+
+  const handleSignOut = async () => {
+    try {
+      await signOut()
+    } catch (error) {
+      console.error('Sign out failed:', error)
+    }
+  }
 
   const navLinks = [
     { label: "Downloads", href: "/downloads" },
@@ -47,7 +53,8 @@ export function Header({ user, onSignOut }: HeaderProps) {
               <span className="hidden md:inline text-sm text-gray-400">
                 {user.email}
               </span>
-              <Button variant="secondary" onClick={onSignOut}>
+              <TenantSelector />
+              <Button variant="secondary" onClick={handleSignOut}>
                 Logout
               </Button>
             </>
