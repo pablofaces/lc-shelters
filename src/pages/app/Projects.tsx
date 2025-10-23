@@ -6,18 +6,29 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
-import { Plus, Search, Calendar, MapPin } from "lucide-react"
+import { Plus, Search, Calendar, X, Filter } from "lucide-react"
 import { useTenant } from "@/hooks/useTenant"
 import { useProjects } from "@/hooks/useProjects"
 import { LoadingSpinner } from "@/components/ui/loading-spinner"
 import { ErrorState } from "@/components/ui/error-state"
+import { ProjectStatus } from "@/domain/entities/types"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select-radix"
 
 export default function Projects() {
   const navigate = useNavigate()
   const { currentTenant } = useTenant()
   const [searchQuery, setSearchQuery] = useState("")
+  const [statusFilter, setStatusFilter] = useState<ProjectStatus | "all">("all")
   
-  const { data: projects, isLoading, error, refetch } = useProjects()
+  const { data: projects, isLoading, error, refetch } = useProjects(
+    statusFilter !== "all" ? { status: statusFilter } : undefined
+  )
 
   const getStatusColor = (status: string) => {
     const colors: Record<string, string> = {
@@ -29,10 +40,19 @@ export default function Projects() {
     return colors[status] || "bg-gray-200 text-gray-800"
   }
 
-  const filteredProjects = projects?.filter(project =>
-    project.bus_stop_id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    searchQuery === ""
-  ) || []
+  const filteredProjects = projects?.filter(project => {
+    const matchesSearch = searchQuery === "" || 
+      project.bus_stop_id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      project.id.toLowerCase().includes(searchQuery.toLowerCase())
+    return matchesSearch
+  }) || []
+
+  const handleClearFilters = () => {
+    setSearchQuery("")
+    setStatusFilter("all")
+  }
+
+  const hasActiveFilters = searchQuery !== "" || statusFilter !== "all"
 
   if (isLoading) {
     return (
@@ -73,15 +93,49 @@ export default function Projects() {
           </Button>
         </div>
 
-        {/* Search */}
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="Search by project name or bus stop ID..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10"
-          />
+        {/* Search and Filters */}
+        <div className="flex flex-col sm:flex-row gap-4">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Search by bus stop ID or project ID..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10"
+            />
+          </div>
+          
+          <div className="flex gap-2">
+            <Select value={statusFilter} onValueChange={(value) => setStatusFilter(value as ProjectStatus | "all")}>
+              <SelectTrigger className="w-[200px]">
+                <Filter className="h-4 w-4 mr-2" />
+                <SelectValue placeholder="Filter by status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Statuses</SelectItem>
+                <SelectItem value="DRAFT">Draft</SelectItem>
+                <SelectItem value="ELIGIBILITY_SUBMITTED">Eligibility Submitted</SelectItem>
+                <SelectItem value="SURVEY_SCHEDULED">Survey Scheduled</SelectItem>
+                <SelectItem value="SURVEY_RECEIVED">Survey Received</SelectItem>
+                <SelectItem value="TM_PRECHECK">TM Precheck</SelectItem>
+                <SelectItem value="IM_PRECHECK">IM Precheck</SelectItem>
+                <SelectItem value="ENEMALTA_PRECHECK">Enemalta Precheck</SelectItem>
+                <SelectItem value="DESIGN_IN_PROGRESS">Design in Progress</SelectItem>
+                <SelectItem value="DNO_APPLICATION">DNO Application</SelectItem>
+                <SelectItem value="DNO_APPROVAL">DNO Approval</SelectItem>
+                <SelectItem value="INSTALLATION">Installation</SelectItem>
+                <SelectItem value="COMPLETE">Complete</SelectItem>
+                <SelectItem value="ON_HOLD">On Hold</SelectItem>
+                <SelectItem value="CANCELLED">Cancelled</SelectItem>
+              </SelectContent>
+            </Select>
+
+            {hasActiveFilters && (
+              <Button variant="secondary" size="icon" onClick={handleClearFilters}>
+                <X className="h-4 w-4" />
+              </Button>
+            )}
+          </div>
         </div>
 
         {/* Projects Grid */}
