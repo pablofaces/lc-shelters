@@ -10,10 +10,14 @@ import { ArrowLeft, FileText, Clock, Upload, RefreshCw, Download } from "lucide-
 import { useProject, useProjectTimeline, useTransitionProjectStatus } from "@/hooks/useProjects"
 import { useProjectDocuments } from "@/hooks/useDocuments"
 import { useDocumentUpload, useDocumentDownload } from "@/hooks/useDocumentUpload"
+import { useProjectActivityLog } from "@/hooks/useActivityLog"
+import { useProjectComments } from "@/hooks/useComments"
 import { LoadingSpinner } from "@/components/ui/loading-spinner"
 import { ErrorState } from "@/components/ui/error-state"
 import { StatusTransitionDialog } from "@/components/project/StatusTransitionDialog"
 import { DocumentUploadDialog } from "@/components/project/DocumentUploadDialog"
+import { ActivityTimeline } from "@/components/project/ActivityTimeline"
+import { CommentsSection } from "@/components/project/CommentsSection"
 import { useToast } from "@/hooks/use-toast"
 import { ProjectStatus, DocumentCategory } from "@/domain/entities/types"
 
@@ -28,6 +32,8 @@ export default function ProjectDetail() {
   const { data: project, isLoading, error, refetch } = useProject(id)
   const { data: timeline } = useProjectTimeline(id)
   const { data: documents, refetch: refetchDocuments } = useProjectDocuments(id)
+  const { data: activityLog } = useProjectActivityLog(id)
+  const { data: comments } = useProjectComments(id)
   const transitionStatus = useTransitionProjectStatus()
   const uploadDocument = useDocumentUpload()
   const downloadDocument = useDocumentDownload()
@@ -144,6 +150,8 @@ export default function ProjectDetail() {
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="documents">Documents</TabsTrigger>
             <TabsTrigger value="timeline">Timeline</TabsTrigger>
+            <TabsTrigger value="activity">Activity</TabsTrigger>
+            <TabsTrigger value="comments">Comments</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview" className="space-y-6">
@@ -273,6 +281,14 @@ export default function ProjectDetail() {
                 )}
               </CardContent>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="activity" className="space-y-4">
+            <ActivityTimeline activities={activityLog || []} />
+          </TabsContent>
+
+          <TabsContent value="comments" className="space-y-4">
+            <CommentsSection projectId={id || ""} comments={comments || []} />
           </TabsContent>
         </Tabs>
 
