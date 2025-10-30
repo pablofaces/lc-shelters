@@ -20,7 +20,8 @@ import { LegalDisclaimerDialog } from "@/components/project/LegalDisclaimerDialo
 import { PAZoningInfo } from "@/components/project/PAZoningInfo"
 import { toast } from "sonner"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { AlertCircle, MapPin } from "lucide-react"
+import { AlertCircle } from "lucide-react"
+import { supabase } from "@/integrations/supabase/client"
 
 export default function ProjectNew() {
   const navigate = useNavigate()
@@ -182,13 +183,83 @@ export default function ProjectNew() {
 
       // Upload the site photo
       try {
-        await documentUpload.mutateAsync({
+        console.log('🔄 Starting photo upload...', {
+          file: sitePhoto.name,
+          size: sitePhoto.size,
+          type: sitePhoto.type,
+          projectId: result.data.id,
+          user: user?.id,
+          tenant: currentTenant?.tenant_id,
+          tenantType: currentTenant?.tenant_type,
+          userRole: currentTenant?.role
+        });
+
+        // Debug: Check current tenant membership
+        const { data: membership, error: membershipError } = await supabase
+          .from('tenant_members')
+          .select('tenant_id, user_id, role, active')
+          .eq('user_id', user?.id)
+          .eq('tenant_id', currentTenant?.tenant_id)
+          .single();
+
+        if (membershipError) {
+          console.error('❌ Error checking membership:', membershipError);
+        } else {
+          console.log('👤 User membership:', membership);
+        }
+
+        // Debug: Check project ownership
+        const { data: project, error: projectError } = await supabase
+          .from('projects')
+          .select('id, tenant_id')
+          .eq('id', result.data.id)
+          .single();
+
+        if (projectError) {
+          console.error('❌ Error checking project:', projectError);
+        } else {
+          console.log('📁 Project details:', project);
+        }
+
+        const uploadResult = await documentUpload.mutateAsync({
           file: sitePhoto,
           projectId: result.data.id,
           category: 'photos'
-        })
+        });
+
+        console.log('✅ Photo upload completed successfully:', uploadResult);
+
+        // Update project with preliminary_photo_id reference
+        if (uploadResult?.id) {
+          const { error: updateError } = await supabase
+            .from('projects')
+            .update({ preliminary_photo_id: uploadResult.id })
+            .eq('id', result.data.id);
+
+          if (updateError) {
+            console.error('❌ Error updating preliminary_photo_id:', updateError);
+          } else {
+            console.log('✅ Preliminary photo reference saved:', uploadResult.id);
+          }
+        }
+
+        // Verify the document was created in database
+        const { data: docs, error: docsError } = await supabase
+          .from('documents')
+          .select('*')
+          .eq('project_id', result.data.id)
+          .eq('category', 'photos');
+
+        if (docsError) {
+          console.error('❌ Error checking documents:', docsError);
+        } else {
+          console.log('📋 Documents found after upload:', docs);
+        }
+
       } catch (photoError) {
-        console.warn('Photo upload failed:', photoError)
+        console.error('❌ Photo upload failed:', photoError);
+        // Don't fail the entire application creation for photo upload issues
+        // But log it prominently
       }
       
       // Create authorization request

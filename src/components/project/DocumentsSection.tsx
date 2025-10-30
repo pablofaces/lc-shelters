@@ -82,11 +82,21 @@ export function DocumentsSection({ documents, onDownload, isDownloading }: Docum
   const documentsByCategory = React.useMemo(() => {
     const grouped: Record<string, Document[]> = {}
     
+    // List of known categories
+    const knownCategories = [
+      'photos', 'survey_cad', 'survey_pdf', 'location_plan', 
+      'block_plan', 'topographic', 'tree_constraints', 
+      'utilities', 'coordinates'
+    ];
+    
     documents.forEach(doc => {
-      if (!grouped[doc.category]) {
-        grouped[doc.category] = []
+      // Normalize unknown categories to 'other'
+      const category = knownCategories.includes(doc.category) ? doc.category : 'other';
+      
+      if (!grouped[category]) {
+        grouped[category] = []
       }
-      grouped[doc.category].push(doc)
+      grouped[category].push(doc)
     })
     
     return grouped
@@ -171,6 +181,19 @@ export function DocumentsSection({ documents, onDownload, isDownloading }: Docum
                                 <span>{formatFileSize(doc.file_size_bytes)}</span>
                                 <span>•</span>
                                 <span>{new Date(doc.created_at).toLocaleDateString()}</span>
+                                {(doc as any).uploader?.email && (
+                                  <>
+                                    <span>•</span>
+                                    <span title={`Uploaded by ${(doc as any).uploader.email}${(doc as any).uploader.role ? ` (${(doc as any).uploader.role})` : ''}`}>
+                                      {(doc as any).uploader.email}
+                                      {(doc as any).uploader.role && (
+                                        <span className="ml-1 text-blue-600 font-medium">
+                                          ({(doc as any).uploader.role.replace(/_/g, ' ')})
+                                        </span>
+                                      )}
+                                    </span>
+                                  </>
+                                )}
                               </div>
                             </div>
                             <Button
@@ -247,10 +270,17 @@ export function DocumentsSection({ documents, onDownload, isDownloading }: Docum
                               <span>{formatFileSize(doc.file_size_bytes)}</span>
                               <span>•</span>
                               <span>{new Date(doc.created_at).toLocaleDateString()}</span>
-                              {doc.uploaded_by && (
+                              {(doc as any).uploader?.email && (
                                 <>
                                   <span>•</span>
-                                  <span>Uploaded by user</span>
+                                  <span title={`Uploaded by ${(doc as any).uploader.email}${(doc as any).uploader.role ? ` (${(doc as any).uploader.role})` : ''}`}>
+                                    {(doc as any).uploader.email}
+                                    {(doc as any).uploader.role && (
+                                      <span className="ml-1 text-blue-600 font-medium">
+                                        ({(doc as any).uploader.role.replace(/_/g, ' ')})
+                                      </span>
+                                    )}
+                                  </span>
                                 </>
                               )}
                             </div>

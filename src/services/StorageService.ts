@@ -10,12 +10,31 @@ export class StorageService {
     tenantId: string
   ): Promise<{ path: string; error: Error | null }> {
     try {
+      console.log('📁 StorageService.uploadFile called with:', {
+        fileName: file.name,
+        fileSize: file.size,
+        fileType: file.type,
+        projectId,
+        category,
+        tenantId,
+        bucket: this.BUCKET_NAME
+      });
+
       // Generate unique file path
       const timestamp = Date.now()
       const sanitizedFileName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_")
       const filePath = `${tenantId}/${projectId}/${category}/${timestamp}_${sanitizedFileName}`
 
+      console.log('🔗 Generated file path:', filePath);
+      console.log('📂 Folder structure breakdown:', {
+        folder0_tenantId: filePath.split('/')[0],
+        folder1_projectId: filePath.split('/')[1],
+        folder2_category: filePath.split('/')[2],
+        folder3_filename: filePath.split('/')[3]
+      });
+
       // Upload file to storage
+      console.log('⬆️ Starting Supabase storage upload...');
       const { error: uploadError } = await supabase.storage
         .from(this.BUCKET_NAME)
         .upload(filePath, file, {
@@ -24,12 +43,14 @@ export class StorageService {
         })
 
       if (uploadError) {
+        console.error('❌ Supabase storage upload failed:', uploadError);
         throw uploadError
       }
 
+      console.log('✅ Supabase storage upload successful');
       return { path: filePath, error: null }
     } catch (error) {
-      console.error("File upload error:", error)
+      console.error("❌ StorageService.uploadFile error:", error)
       return { path: "", error: error as Error }
     }
   }

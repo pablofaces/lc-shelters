@@ -82,6 +82,7 @@ export interface Project extends BaseEntity {
   positioning_completed_date?: string; // When positioning was completed
   planning_submitted_date?: string;   // When PA was submitted
   planning_decision_date?: string;    // When decision was received
+  preliminary_photo_id?: string;      // Reference to the document (photo) used for preliminary evaluation
   version: number;
   created_by: string;
   completed_at?: string;

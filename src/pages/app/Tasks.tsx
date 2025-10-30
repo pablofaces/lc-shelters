@@ -9,6 +9,7 @@ import { useAllTasks, useUpdateTaskStatus } from "@/hooks/useComments"
 import { useTenant } from "@/hooks/useTenant"
 import { useToast } from "@/hooks/use-toast"
 import { useNavigate } from "react-router-dom"
+import { useQueryClient } from "@tanstack/react-query"
 import { MayorAuthorizationDialog } from "@/components/project/MayorAuthorizationDialog"
 import type { ProjectComment } from "@/domain/entities"
 import { AuthorizationService } from "@/services/AuthorizationService"
@@ -21,6 +22,7 @@ export default function Tasks() {
   const { currentTenant } = useTenant()
   const { toast } = useToast()
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const updateTaskStatus = useUpdateTaskStatus()
 
   const [statusFilter, setStatusFilter] = React.useState<TaskFilter>('all')
@@ -117,6 +119,10 @@ export default function Tasks() {
         status: 'completed'
       })
 
+      // 7. Refresh tasks list
+      queryClient.invalidateQueries({ queryKey: ['tasks'] })
+      queryClient.invalidateQueries({ queryKey: ['comments'] })
+
       setSelectedAuthTask(null)
       toast({
         title: "Success",
@@ -195,6 +201,10 @@ export default function Tasks() {
         projectId: selectedAuthTask.project_id,
         status: 'completed'
       })
+
+      // 6. Refresh tasks list
+      queryClient.invalidateQueries({ queryKey: ['tasks'] })
+      queryClient.invalidateQueries({ queryKey: ['comments'] })
 
       setSelectedAuthTask(null)
       toast({

@@ -259,9 +259,8 @@ export class AuthorizationService {
           visibility: 'internal',
           is_task: true,
           task_status: 'pending',
-          task_priority: 'high',
-          task_due_date: dueDate.toISOString(),
-          assigned_to_user_id: params.mayorUserId,
+          priority: 'critical',
+          due_date: dueDate.toISOString(),
           assigned_to_tenant_id: params.tenantId
         })
 

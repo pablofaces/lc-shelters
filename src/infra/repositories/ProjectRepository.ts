@@ -133,7 +133,7 @@ export class ProjectRepository implements IProjectRepository {
           status_from: null,
           status_to: data.status,
           notes: 'Application created',
-          created_by: data.created_by,
+          changed_by: data.created_by,
         });
 
       if (timelineError) {

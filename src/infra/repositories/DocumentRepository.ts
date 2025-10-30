@@ -41,7 +41,37 @@ export class DocumentRepository implements IDocumentRepository {
 
       const { data, error } = await query;
       if (error) throw error;
-      return { success: true, data };
+      
+      // Fetch user emails and roles for each document
+      const documentsWithUsers = await Promise.all(
+        (data || []).map(async (doc) => {
+          if (doc.uploaded_by) {
+            // Get user email
+            const { data: email } = await supabase.rpc('get_user_email', { 
+              user_id: doc.uploaded_by 
+            });
+            
+            // Get user role from tenant_members
+            const { data: memberData } = await supabase
+              .from('tenant_members')
+              .select('role')
+              .eq('user_id', doc.uploaded_by)
+              .eq('tenant_id', doc.tenant_id)
+              .single();
+            
+            return { 
+              ...doc, 
+              uploader: { 
+                email: email || 'Unknown',
+                role: memberData?.role || null
+              } 
+            };
+          }
+          return doc;
+        })
+      );
+      
+      return { success: true, data: documentsWithUsers };
     } catch (error) {
       return { success: false, error: error as Error };
     }

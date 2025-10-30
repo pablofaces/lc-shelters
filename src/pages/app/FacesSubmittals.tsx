@@ -347,28 +347,37 @@ export default function FacesSubmittals() {
   }
 
   // Reusable action buttons component
-  const ActionButtons = ({ projectId }: { projectId: string }) => (
-    <div className="flex gap-1 ml-auto">
-      <Button
-        variant="ghost"
-        size="icon"
-        className="h-8 w-8"
-        onClick={(e) => handleEditClick(e, projectId)}
-        title="Edit application"
-      >
-        <Edit className="h-4 w-4" />
-      </Button>
-      <Button
-        variant="ghost"
-        size="icon"
-        className="h-8 w-8 text-red-600 hover:text-red-700 hover:bg-red-50"
-        onClick={(e) => handleDeleteClick(e, projectId)}
-        title="Delete application"
-      >
-        <Trash2 className="h-4 w-4" />
-      </Button>
-    </div>
-  )
+  const ActionButtons = ({ projectId, projectTenantId }: { projectId: string; projectTenantId: string }) => {
+    // Only show edit/delete buttons if project belongs to user's tenant
+    const canEditDelete = currentTenant?.tenant_id === projectTenantId;
+    
+    if (!canEditDelete) {
+      return null;
+    }
+    
+    return (
+      <div className="flex gap-1 ml-auto">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-8 w-8"
+          onClick={(e) => handleEditClick(e, projectId)}
+          title="Edit application"
+        >
+          <Edit className="h-4 w-4" />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-8 w-8 text-red-600 hover:text-red-700 hover:bg-red-50"
+          onClick={(e) => handleDeleteClick(e, projectId)}
+          title="Delete application"
+        >
+          <Trash2 className="h-4 w-4" />
+        </Button>
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (
@@ -550,7 +559,7 @@ export default function FacesSubmittals() {
                         <CheckCircle className="h-4 w-4 mr-2" />
                         Decide
                       </Button>
-                      <ActionButtons projectId={project.id} />
+                      <ActionButtons projectId={project.id} projectTenantId={project.tenant_id} />
                     </div>
                   </div>
                 </div>

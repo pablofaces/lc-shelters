@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Separator } from "@/components/ui/separator"
-import { ArrowLeft, FileText, Clock, Upload, RefreshCw, Download, MessageSquare, CheckCircle2, CheckSquare, Eye, EyeOff } from "lucide-react"
+import { ArrowLeft, FileText, Clock, Upload, RefreshCw, Download, MessageSquare, CheckCircle2, CheckSquare, Eye, EyeOff, ImageIcon } from "lucide-react"
 import { useProject, useProjectTimeline, useTransitionProjectStatus, useDeleteProject, useSurveyorInvitation } from "@/hooks/useProjects"
 import { useProjectDocuments } from "@/hooks/useDocuments"
 import { useDocumentUpload, useDocumentDownload } from "@/hooks/useDocumentUpload"
@@ -339,13 +339,35 @@ export default function ProjectDetail() {
   const handlePhotoUpload = async (file: File) => {
     if (!id) return
 
+    console.log('📤 Starting photo upload from ProjectDetail:', {
+      fileName: file.name,
+      fileSize: file.size,
+      fileType: file.type,
+      projectId: id,
+      userId: user?.id,
+      tenantId: currentTenant?.tenant_id,
+      tenantType: currentTenant?.tenant_type,
+      userRole: currentTenant?.role
+    });
+
     try {
-      await uploadDocument.mutateAsync({ file, projectId: id, category: 'photos' })
+      const result = await uploadDocument.mutateAsync({ file, projectId: id, category: 'photos' })
+      
+      // If this is the first photo and preliminary_photo_id is not set, set it
+      if (result?.id && !project?.preliminary_photo_id) {
+        await supabase
+          .from('projects')
+          .update({ preliminary_photo_id: result.id })
+          .eq('id', id);
+        console.log('✅ Set preliminary_photo_id:', result.id);
+      }
+      
       toast({
         title: "Photo uploaded",
         description: "Site photo has been uploaded successfully",
       })
       refetchDocuments() // Refresh documents list
+      refetch() // Refresh project to get updated preliminary_photo_id
     } catch (error) {
       toast({
         title: "Upload failed",
@@ -578,66 +600,71 @@ export default function ProjectDetail() {
                   <h4 className="font-semibold mb-3">Site Photo</h4>
                   {documents && documents.filter(doc => doc.category === 'photos').length > 0 ? (
                     <div className="space-y-3">
-                      {documents
-                        .filter(doc => doc.category === 'photos')
-                        .slice(0, 1)
-                        .map((photo) => (
-                          <div key={photo.id} className="border rounded-lg p-4 bg-gray-50">
+                      {(() => {
+                        // Find the preliminary photo if reference exists, otherwise use the oldest photo
+                        const photos = documents.filter(doc => doc.category === 'photos');
+                        const preliminaryPhoto = project?.preliminary_photo_id
+                          ? photos.find(p => p.id === project.preliminary_photo_id)
+                          : photos.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())[0];
+                        
+                        if (!preliminaryPhoto) return null;
+                        
+                        return (
+                          <div key={preliminaryPhoto.id} className="border rounded-lg p-4 bg-gray-50">
                             <div className="flex items-start gap-4">
                               {/* Image Preview */}
                               <div className="flex-shrink-0">
                                 <img
-                                  src={photoUrls[photo.id] || `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/project-documents/${photo.file_path}`}
+                                  src={photoUrls[preliminaryPhoto.id] || `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/project-documents/${preliminaryPhoto.file_path}`}
                                   alt="Site photo preview"
                                   className="w-20 h-20 object-cover rounded-lg border bg-white"
                                   onError={(e) => {
                                     console.error('❌ Image failed to load:', {
-                                      fileName: photo.file_name,
-                                      filePath: photo.file_path,
-                                      fullUrl: photoUrls[photo.id] || `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/project-documents/${photo.file_path}`,
+                                      fileName: preliminaryPhoto.file_name,
+                                      filePath: preliminaryPhoto.file_path,
+                                      fullUrl: photoUrls[preliminaryPhoto.id] || `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/project-documents/${preliminaryPhoto.file_path}`,
                                       supabaseUrl: import.meta.env.VITE_SUPABASE_URL
                                     });
-                                    // Fallback to icon if image fails to load
-                                    e.currentTarget.style.display = 'none';
-                                    e.currentTarget.nextElementSibling!.classList.remove('hidden');
                                   }}
                                   onLoad={() => {
                                     console.log('✅ Image loaded successfully:', {
-                                      fileName: photo.file_name,
-                                      filePath: photo.file_path,
-                                      fullUrl: photoUrls[photo.id]
+                                      fileName: preliminaryPhoto.file_name,
+                                      filePath: preliminaryPhoto.file_path,
+                                      fullUrl: photoUrls[preliminaryPhoto.id]
                                     });
                                   }}
                                 />
-                                <div className="w-20 h-20 bg-gray-200 rounded-lg flex items-center justify-center hidden">
-                                  <span className="text-gray-500 text-lg">📷</span>
-                                </div>
                               </div>
 
                               {/* Photo Details */}
-                              <div className="flex-1 min-w-0">
-                                <p className="font-medium text-sm truncate">{photo.file_name}</p>
-                                <p className="text-xs text-muted-foreground">
-                                  Uploaded {new Date(photo.created_at).toLocaleDateString()}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                  {(photo.file_size_bytes / 1024 / 1024).toFixed(2)} MB • Photo for preliminary evaluation
+                              <div className="flex-1">
+                                <p className="font-medium text-sm">{preliminaryPhoto.file_name}</p>
+                                <p className="text-xs text-muted-foreground mt-1">
+                                  {(preliminaryPhoto.file_size_bytes / 1024).toFixed(1)} KB • 
+                                  Uploaded {new Date(preliminaryPhoto.created_at).toLocaleDateString()}
+                                  {project?.preliminary_photo_id === preliminaryPhoto.id && (
+                                    <span className="ml-2 text-blue-600 font-medium">
+                                      (Preliminary Photo)
+                                    </span>
+                                  )}
                                 </p>
                               </div>
 
-                              {/* Download Button */}
+                              {/* View Full Size Button */}
                               <Button
-                                variant="secondary"
+                                variant="ghost"
                                 size="sm"
-                                onClick={() => handleDocumentDownload(photo.file_path, photo.file_name)}
-                                disabled={downloadDocument.isPending}
+                                onClick={() => {
+                                  const url = photoUrls[preliminaryPhoto.id] || `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/project-documents/${preliminaryPhoto.file_path}`;
+                                  window.open(url, '_blank');
+                                }}
                               >
-                                <Download className="h-4 w-4 mr-2" />
-                                View Full Size
+                                <Eye className="h-4 w-4" />
                               </Button>
                             </div>
                           </div>
-                        ))}
+                        );
+                      })()}
                     </div>
                   ) : (
                     <div
