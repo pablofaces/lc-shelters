@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surveyor Invitation - Bus Shelter Survey</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #1a1a1a; color: white; padding: 20px; text-align: center; }
+        .content { background: #f9f9f9; padding: 30px; border: 1px solid #ddd; }
+        .button { display: inline-block; padding: 12px 30px; background: #000; color: white; text-decoration: none; border-radius: 4px; margin: 20px 0; }
+        .footer { text-align: center; padding: 20px; font-size: 12px; color: #666; }
+        .details { background: white; padding: 15px; margin: 15px 0; border-left: 4px solid #000; }
+        .warning { background: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📐 Bus Shelter Survey Invitation</h1>
+    </div>
+    
+    <div class="content">
+        <p>Dear {{surveyorName}},</p>
+        
+        <p>You have been invited to conduct a topographical survey for a bus shelter installation project.</p>
+        
+        <div class="details">
+            <h3>Project Details:</h3>
+            <p><strong>Bus Stop ID:</strong> {{busStopId}}</p>
+            <p><strong>Location:</strong> {{streetName}}, {{locality}}</p>
+            <p><strong>Council:</strong> {{councilName}}</p>
+            <p><strong>Invited by:</strong> {{invitedByName}}</p>
+        </div>
+        
+        <div class="warning">
+            <p><strong>⏰ Important Deadlines:</strong></p>
+            <p><strong>Survey Deadline:</strong> {{deliveryDeadline}}</p>
+            <p><strong>Access Expires:</strong> {{expiresAt}} (30 days)</p>
+        </div>
+        
+        <p><strong>Required Deliverables:</strong></p>
+        <ul>
+            <li>CAD File (DXF format, ISO 13567 compliant)</li>
+            <li>PDF Survey Report</li>
+            <li>Site Photographs (minimum 3)</li>
+            <li>Measurements (35+ data points)</li>
+        </ul>
+        
+        <p><strong>Survey Standards:</strong> ISO 17123, BS 5837:2012, RICS Geomatics</p>
+        
+        <center>
+            <a href="{{surveyPortalUrl}}" class="button">Access Survey Portal</a>
+        </center>
+        
+        <p style="margin-top: 30px; font-size: 14px; color: #666;">
+            <strong>Note:</strong> This is a secure magic link that expires in 30 days. You can request an extension if needed through the portal.
+        </p>
+        
+        {{#additionalNotes}}
+        <div class="details">
+            <h4>Additional Notes from Council:</h4>
+            <p>{{additionalNotes}}</p>
+        </div>
+        {{/additionalNotes}}
+    </div>
+    
+    <div class="footer">
+        <p>Faces NGO Bus Shelter Management System</p>
+        <p>For technical support, contact: support@faces.com.mt</p>
+        <p>Survey Standards: <a href="{{standardsUrl}}">View Survey Specification</a></p>
+    </div>
+</body>
+</html>

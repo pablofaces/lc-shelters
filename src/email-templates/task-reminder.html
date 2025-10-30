@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Reminder</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #1a1a1a; color: white; padding: 20px; text-align: center; }
+        .content { background: #f9f9f9; padding: 30px; border: 1px solid #ddd; }
+        .button { display: inline-block; padding: 12px 30px; background: #000; color: white; text-decoration: none; border-radius: 4px; margin: 20px 0; }
+        .footer { text-align: center; padding: 20px; font-size: 12px; color: #666; }
+        .task { background: white; padding: 15px; margin: 15px 0; border-left: 4px solid #ffc107; }
+        .overdue { border-left-color: #d32f2f; }
+        .priority-critical { color: #d32f2f; font-weight: bold; }
+        .priority-high { color: #ff9800; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📋 Task Reminder</h1>
+    </div>
+    
+    <div class="content">
+        <p>Dear {{userName}},</p>
+        
+        <p>You have a task that {{#isOverdue}}is <strong style="color: #d32f2f;">OVERDUE</strong>{{/isOverdue}}{{^isOverdue}}is due soon{{/isOverdue}}:</p>
+        
+        <div class="task {{#isOverdue}}overdue{{/isOverdue}}">
+            <h3>{{taskTitle}}</h3>
+            <p><strong>Project:</strong> {{busStopId}} - {{streetName}}, {{locality}}</p>
+            <p><strong>Priority:</strong> <span class="priority-{{priority}}">{{priorityLabel}}</span></p>
+            <p><strong>Due Date:</strong> {{dueDate}}</p>
+            {{#isOverdue}}<p style="color: #d32f2f;"><strong>⚠️ Overdue by {{overdueDays}} days</strong></p>{{/isOverdue}}
+            <p><strong>Description:</strong> {{taskDescription}}</p>
+        </div>
+        
+        <center>
+            <a href="{{taskUrl}}" class="button">View Task</a>
+        </center>
+    </div>
+    
+    <div class="footer">
+        <p>Faces NGO Bus Shelter Management System</p>
+        <p>To manage notification preferences, visit your <a href="{{settingsUrl}}">account settings</a>.</p>
+    </div>
+</body>
+</html>

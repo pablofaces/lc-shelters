@@ -32,7 +32,7 @@ export class DocumentRepository implements IDocumentRepository {
         .from('documents')
         .select('*')
         .eq('project_id', projectId)
-        .eq('tenant_id', this.context.tenantId)
+        // Don't filter by tenant_id - let RLS handle cross-tenant visibility
         .order('created_at', { ascending: false });
 
       if (category) {

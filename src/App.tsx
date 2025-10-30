@@ -14,10 +14,21 @@ import NoAccess from "./pages/NoAccess";
 import FAQs from "./pages/FAQs";
 import Downloads from "./pages/Downloads";
 import Privacy from "./pages/Privacy";
+import SurveySubmission from "./pages/external/SurveySubmission";
+import SurveySuccess from "./pages/external/SurveySuccess";
+import ArchitectPortal from "./pages/external/ArchitectPortal";
 import Dashboard from "./pages/app/Dashboard";
 import Projects from "./pages/app/Projects";
-import ProjectDetail from "./pages/app/ProjectDetail";
+import ProjectNew from "./pages/app/ProjectNew"
+import ProjectEdit from "./pages/app/ProjectEdit"
+import ProjectDetail from "./pages/app/ProjectDetail"
+import SiteEvaluation from "./pages/app/SiteEvaluation"
+import Tasks from "./pages/app/Tasks"
 import Documents from "./pages/app/Documents";
+import FacesSubmittals from "./pages/app/FacesSubmittals";
+import ScoringWeightsManagement from "./pages/app/ScoringWeightsManagement";
+import ShelvedProjectsDashboard from "./pages/app/ShelvedProjectsDashboard";
+import Analytics from "./pages/app/Analytics";
 import AdminUsers from "./pages/app/admin/Users";
 import AdminSettings from "./pages/app/admin/Settings";
 import NotFound from "./pages/NotFound";
@@ -42,13 +53,25 @@ const App = () => (
               <Route path="/faqs" element={<FAQs />} />
               <Route path="/downloads" element={<Downloads />} />
               <Route path="/privacy" element={<Privacy />} />
+              <Route path="/survey/:token" element={<SurveySubmission />} />
+              <Route path="/survey/:token/manual" element={<SurveySubmission manualMode={true} />} />
+              <Route path="/survey/:token/success" element={<SurveySuccess />} />
+              <Route path="/architect/:token" element={<ArchitectPortal />} />
               
               {/* Protected App Routes */}
               <Route path="/app" element={<Navigate to="/app/dashboard" replace />} />
               <Route path="/app/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
               <Route path="/app/projects" element={<ProtectedRoute><Projects /></ProtectedRoute>} />
+              <Route path="/app/projects/new" element={<ProtectedRoute><ProjectNew /></ProtectedRoute>} />
+              <Route path="/app/projects/:id/edit" element={<ProtectedRoute><ProjectEdit /></ProtectedRoute>} />
               <Route path="/app/projects/:id" element={<ProtectedRoute><ProjectDetail /></ProtectedRoute>} />
+              <Route path="/app/projects/:id/survey-evaluation" element={<ProtectedRoute><SiteEvaluation /></ProtectedRoute>} />
+              <Route path="/app/tasks" element={<ProtectedRoute><Tasks /></ProtectedRoute>} />
               <Route path="/app/documents" element={<ProtectedRoute><Documents /></ProtectedRoute>} />
+              <Route path="/app/faces-submittals" element={<ProtectedRoute><FacesSubmittals /></ProtectedRoute>} />
+              <Route path="/app/scoring-weights-management" element={<ProtectedRoute><ScoringWeightsManagement /></ProtectedRoute>} />
+              <Route path="/app/shelved-projects-dashboard" element={<ProtectedRoute><ShelvedProjectsDashboard /></ProtectedRoute>} />
+              <Route path="/app/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
               
               {/* Admin Routes */}
               <Route path="/app/admin/users" element={<ProtectedRoute adminOnly><AdminUsers /></ProtectedRoute>} />

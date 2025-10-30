@@ -1,13 +1,21 @@
 import * as React from "react"
 import { NavLink } from "react-router-dom"
 import { 
-  Home,
+  Home, 
   Folder, 
   FileText, 
+  Upload, 
+  Settings, 
   Users, 
-  Settings 
+  LogOut, 
+  Inbox,
+  CheckSquare,
+  BarChart3,
+  Archive,
+  Sliders
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useTenant } from "@/hooks/useTenant"
 
 interface SidebarProps {
   isAdmin?: boolean
@@ -19,18 +27,31 @@ interface NavItem {
   href: string
   icon: React.ComponentType<{ className?: string }>
   adminOnly?: boolean
+  facesOnly?: boolean
 }
 
 export function Sidebar({ isAdmin = false, className }: SidebarProps) {
+  const { currentTenant } = useTenant()
+  const isFaces = currentTenant?.tenant_type === 'Faces'
+
   const navItems: NavItem[] = [
     { label: "Dashboard", href: "/app/dashboard", icon: Home },
-    { label: "Projects", href: "/app/projects", icon: Folder },
+    { label: "Submittals", href: "/app/faces-submittals", icon: Inbox, facesOnly: true },
+    { label: "Scoring Weights", href: "/app/scoring-weights-management", icon: Sliders, facesOnly: true },
+    { label: "Shelved Projects", href: "/app/shelved-projects-dashboard", icon: Archive, facesOnly: true },
+    { label: "Applications", href: "/app/projects", icon: Folder },
+    { label: "Tasks", href: "/app/tasks", icon: CheckSquare },
+    { label: "Analytics", href: "/app/analytics", icon: BarChart3 },
     { label: "Documents", href: "/app/documents", icon: FileText },
     { label: "Users", href: "/app/admin/users", icon: Users, adminOnly: true },
     { label: "Settings", href: "/app/admin/settings", icon: Settings, adminOnly: true },
   ]
 
-  const visibleItems = navItems.filter(item => !item.adminOnly || isAdmin)
+  const visibleItems = navItems.filter(item => {
+    if (item.adminOnly && !isAdmin) return false
+    if (item.facesOnly && !isFaces) return false
+    return true
+  })
 
   return (
     <aside className={cn(

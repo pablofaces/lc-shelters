@@ -55,6 +55,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       if (event === 'SIGNED_IN' && session) {
         setTimeout(() => {
           if (redirectedRef.current) return;
+          
+          // Don't redirect if user is on a public page (survey, architect portal, etc.)
+          const publicPaths = ['/survey/', '/architect/', '/faqs', '/downloads', '/privacy'];
+          const isPublicPath = publicPaths.some(path => window.location.pathname.startsWith(path));
+          
+          if (isPublicPath) return;
+          
           const urlParams = new URLSearchParams(window.location.search);
           const next = urlParams.get('next');
           const target = next || '/app/dashboard';

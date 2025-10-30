@@ -1,13 +1,9 @@
-import { createClient } from '@supabase/supabase-js';
+import { supabase } from '../supabase/client';
 import { Result, UserContext, ActionType, EntityType } from '../../domain/entities';
 import { IActivityLogRepository } from '../../domain/interfaces';
 import { ActivityLog } from '../../domain/entities';
 
 export class ActivityLogRepository implements IActivityLogRepository {
-  private supabase = createClient(
-    process.env.VITE_SUPABASE_URL!,
-    process.env.VITE_SUPABASE_ANON_KEY!
-  );
   private context: UserContext;
 
   constructor(context: UserContext) {
@@ -16,7 +12,7 @@ export class ActivityLogRepository implements IActivityLogRepository {
 
   async logActivity(action: ActionType, entityType: EntityType, entityId?: string, changes?: Record<string, any>): Promise<Result<void>> {
     try {
-      const { error } = await this.supabase.rpc('log_activity', {
+      const { error } = await supabase.rpc('log_activity', {
         p_action: action,
         p_entity_type: entityType,
         p_entity_id: entityId,
@@ -32,16 +28,51 @@ export class ActivityLogRepository implements IActivityLogRepository {
 
   async getByProject(projectId: string): Promise<Result<ActivityLog[]>> {
     try {
-      const { data, error } = await this.supabase
+      // Fetch activity log entries
+      const { data: activityData, error: activityError } = await supabase
         .from('activity_log')
         .select('*')
         .eq('project_id', projectId)
-        .eq('tenant_id', this.context.tenantId)
-        .order('created_at', { ascending: false })
+        .order('created_at', { ascending: false})
         .limit(100);
 
-      if (error) throw error;
-      return { success: true, data };
+      if (activityError) throw activityError;
+
+      // Manually fetch user and tenant information for each entry
+      const enrichedData = await Promise.all(
+        (activityData || []).map(async (entry) => {
+          // Fetch user email using RPC function
+          let userEmail = 'Unknown user';
+          if (entry.user_id) {
+            const { data: emailData } = await supabase
+              .rpc('get_user_email', { user_id: entry.user_id });
+            if (emailData) userEmail = emailData;
+          }
+
+          // Fetch tenant info
+          let tenantName = 'Unknown tenant';
+          let tenantType = 'Unknown';
+          if (entry.tenant_id) {
+            const { data: tenantData } = await supabase
+              .from('tenants')
+              .select('name, type')
+              .eq('id', entry.tenant_id)
+              .single();
+            if (tenantData) {
+              tenantName = tenantData.name;
+              tenantType = tenantData.type;
+            }
+          }
+
+          return {
+            ...entry,
+            user: { email: userEmail },
+            tenant: { name: tenantName, type: tenantType }
+          };
+        })
+      );
+
+      return { success: true, data: enrichedData as any };
     } catch (error) {
       return { success: false, error: error as Error };
     }
@@ -49,7 +80,7 @@ export class ActivityLogRepository implements IActivityLogRepository {
 
   async getByTenant(limit = 50): Promise<Result<ActivityLog[]>> {
     try {
-      const { data, error } = await this.supabase
+      const { data, error } = await supabase
         .from('activity_log')
         .select('*')
         .eq('tenant_id', this.context.tenantId)
@@ -65,7 +96,7 @@ export class ActivityLogRepository implements IActivityLogRepository {
 
   async getByUser(userId: string, limit = 50): Promise<Result<ActivityLog[]>> {
     try {
-      const { data, error } = await this.supabase
+      const { data, error } = await supabase
         .from('activity_log')
         .select('*')
         .eq('user_id', userId)

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architect Invitation - Planning Application</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #1a1a1a; color: white; padding: 20px; text-align: center; }
+        .content { background: #f9f9f9; padding: 30px; border: 1px solid #ddd; }
+        .button { display: inline-block; padding: 12px 30px; background: #000; color: white; text-decoration: none; border-radius: 4px; margin: 20px 0; }
+        .footer { text-align: center; padding: 20px; font-size: 12px; color: #666; }
+        .details { background: white; padding: 15px; margin: 15px 0; border-left: 4px solid #000; }
+        .warning { background: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏗️ Planning Application - Architect Invitation</h1>
+    </div>
+    
+    <div class="content">
+        <p>Dear {{architectName}},</p>
+        
+        <p>{{architectFirmName}} has been engaged to prepare and submit a Planning Application for a bus shelter installation project.</p>
+        
+        <div class="details">
+            <h3>Project Details:</h3>
+            <p><strong>Bus Stop ID:</strong> {{busStopId}}</p>
+            <p><strong>Location:</strong> {{streetName}}, {{locality}}</p>
+            <p><strong>Council:</strong> {{councilName}}</p>
+            <p><strong>Engaged by:</strong> {{invitedByName}}</p>
+        </div>
+        
+        <div class="warning">
+            <p><strong>⏰ Important Deadlines:</strong></p>
+            <p><strong>Access Expires:</strong> {{expiresAt}} (60 days)</p>
+        </div>
+        
+        <p><strong>Available Documents:</strong></p>
+        <ul>
+            <li>Survey CAD Files (DXF)</li>
+            <li>Survey Report (PDF)</li>
+            <li>Positioning Drawings from Faces NGO</li>
+            <li>Site Photographs</li>
+            <li>Technical Specifications</li>
+        </ul>
+        
+        <p><strong>Workflow:</strong></p>
+        <ol>
+            <li>Access the architect portal using the link below</li>
+            <li>Download all project documents</li>
+            <li>Prepare Planning Application draft</li>
+            <li>Upload draft for Council review</li>
+            <li>Incorporate feedback and revisions</li>
+            <li>Submit final PA to Planning Authority</li>
+        </ol>
+        
+        <center>
+            <a href="{{architectPortalUrl}}" class="button">Access Architect Portal</a>
+        </center>
+        
+        <p style="margin-top: 30px; font-size: 14px; color: #666;">
+            <strong>Note:</strong> This is a secure magic link that expires in 60 days. The Council will review your draft before final submission to PA Malta.
+        </p>
+        
+        <p><strong>Architect License:</strong> {{architectLicenseNumber}}</p>
+    </div>
+    
+    <div class="footer">
+        <p>Faces NGO Bus Shelter Management System</p>
+        <p>For technical support, contact: support@faces.com.mt</p>
+        <p>Planning Authority: <a href="https://www.pa.org.mt">www.pa.org.mt</a></p>
+    </div>
+</body>
+</html>

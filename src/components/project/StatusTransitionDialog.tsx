@@ -25,6 +25,7 @@ interface StatusTransitionDialogProps {
   onOpenChange: (open: boolean) => void
   currentStatus: ProjectStatus
   onTransition: (newStatus: ProjectStatus, notes?: string) => Promise<void>
+  userRole?: string
 }
 
 const STATUS_OPTIONS: { value: ProjectStatus; label: string }[] = [
@@ -35,6 +36,16 @@ const STATUS_OPTIONS: { value: ProjectStatus; label: string }[] = [
   { value: "PRECHECKS_IN_PROGRESS", label: "Prechecks In Progress" },
   { value: "PRECHECKS_COMPLETE", label: "Prechecks Complete" },
   { value: "AWAITING_FACES_APPROVAL", label: "Awaiting FACES Approval" },
+  { value: "ELIGIBILITY_REVIEW_REQUESTED", label: "Eligibility Review Requested" },
+  { value: "ELIGIBILITY_REVIEW_SUBMITTED", label: "Eligibility Review Submitted" },
+  { value: "SURVEY_REQUESTED", label: "Survey Requested" },
+  { value: "SURVEY_COMPLETED", label: "Survey Completed" },
+  { value: "POSITIONING_COMPLETED", label: "Positioning Completed" },
+  { value: "ARCHITECT_ENGAGED", label: "Architect Engaged" },
+  { value: "PLANNING_APPLICATION_SUBMITTED", label: "Planning Application Submitted" },
+  { value: "PLANNING_DECISION_REQUESTED", label: "Planning Decision Requested" },
+  { value: "PLANNING_DECISION_RECEIVED", label: "Planning Decision Received" },
+  { value: "DECISION_NOTICE_UPLOADED", label: "Decision Notice Uploaded" },
   { value: "FACES_APPROVED", label: "FACES Approved" },
   { value: "FACES_REJECTED", label: "FACES Rejected" },
   { value: "DNO_SUBMITTED", label: "DNO Submitted" },
@@ -53,10 +64,51 @@ export function StatusTransitionDialog({
   onOpenChange,
   currentStatus,
   onTransition,
+  userRole = 'User',
 }: StatusTransitionDialogProps) {
   const [newStatus, setNewStatus] = useState<ProjectStatus | "">("")
   const [notes, setNotes] = useState("")
   const [loading, setLoading] = useState(false)
+
+  // Get available status transitions based on current status and user role
+  const getAvailableStatuses = (current: ProjectStatus, role: string): ProjectStatus[] => {
+    // Import StatusMachine to get valid transitions
+    // For now, return a filtered list based on common workflow patterns
+    const transitions: Record<ProjectStatus, ProjectStatus[]> = {
+      DRAFT: ['ELIGIBILITY_SUBMITTED'],
+      ELIGIBILITY_SUBMITTED: ['SURVEY_RECEIVED', 'FACES_REJECTED'],
+      SURVEY_RECEIVED: ['TECHNICAL_PACK_READY', 'PRECHECKS_IN_PROGRESS'],
+      TECHNICAL_PACK_READY: ['PRECHECKS_IN_PROGRESS'],
+      PRECHECKS_IN_PROGRESS: ['PRECHECKS_COMPLETE'],
+      PRECHECKS_COMPLETE: ['AWAITING_FACES_APPROVAL'],
+      AWAITING_FACES_APPROVAL: ['ELIGIBILITY_REVIEW_REQUESTED', 'FACES_APPROVED', 'FACES_REJECTED'],
+      ELIGIBILITY_REVIEW_REQUESTED: ['ELIGIBILITY_REVIEW_SUBMITTED'],
+      ELIGIBILITY_REVIEW_SUBMITTED: ['SURVEY_REQUESTED'],
+      SURVEY_REQUESTED: ['SURVEY_COMPLETED'],
+      SURVEY_COMPLETED: ['POSITIONING_COMPLETED'],
+      POSITIONING_COMPLETED: ['ARCHITECT_ENGAGED'],
+      ARCHITECT_ENGAGED: ['PLANNING_APPLICATION_SUBMITTED'],
+      PLANNING_APPLICATION_SUBMITTED: ['PLANNING_DECISION_REQUESTED', 'PLANNING_DECISION_RECEIVED', 'FACES_REJECTED'],
+      PLANNING_DECISION_REQUESTED: ['PLANNING_DECISION_RECEIVED'],
+      PLANNING_DECISION_RECEIVED: ['DECISION_NOTICE_UPLOADED'],
+      DECISION_NOTICE_UPLOADED: ['DNO_SUBMITTED'],
+      FACES_APPROVED: ['SURVEY_REQUESTED'],
+      FACES_REJECTED: [],
+      DNO_SUBMITTED: ['DNO_APPROVED', 'DNO_REJECTED'],
+      DNO_APPROVED: ['CIVIL_WORKS_IN_PROGRESS'],
+      DNO_REJECTED: [],
+      CIVIL_WORKS_IN_PROGRESS: ['CIVIL_WORKS_DONE'],
+      CIVIL_WORKS_DONE: ['CERTIFIED'],
+      CERTIFIED: ['INSTALL_SCHEDULED'],
+      INSTALL_SCHEDULED: ['INSTALLED'],
+      INSTALLED: ['COMPLETE'],
+      COMPLETE: [],
+    }
+
+    return transitions[current] || []
+  }
+
+  const availableStatuses = getAvailableStatuses(currentStatus, userRole)
 
   const handleSubmit = async () => {
     if (!newStatus) return
@@ -101,15 +153,17 @@ export function StatusTransitionDialog({
                 <SelectValue placeholder="Select new status" />
               </SelectTrigger>
               <SelectContent>
-                {STATUS_OPTIONS.map((status) => (
-                  <SelectItem 
-                    key={status.value} 
-                    value={status.value}
-                    disabled={status.value === currentStatus}
-                  >
-                    {status.label}
-                  </SelectItem>
-                ))}
+                {STATUS_OPTIONS
+                  .filter((status) => availableStatuses.includes(status.value))
+                  .map((status) => (
+                    <SelectItem 
+                      key={status.value} 
+                      value={status.value}
+                      disabled={status.value === currentStatus}
+                    >
+                      {status.label}
+                    </SelectItem>
+                  ))}
               </SelectContent>
             </Select>
           </div>

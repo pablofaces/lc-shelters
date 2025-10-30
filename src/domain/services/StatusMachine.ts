@@ -13,24 +13,48 @@ export class StatusMachine {
     // Draft phase
     { from: 'DRAFT', to: 'ELIGIBILITY_SUBMITTED', allowedRoles: ['User', 'Admin', 'Owner'] },
     
-    // Eligibility phase
+    // Legacy eligibility phase (kept for backward compatibility)
     { from: 'ELIGIBILITY_SUBMITTED', to: 'SURVEY_RECEIVED', automated: true, requiresDocuments: ['survey'] },
     { from: 'ELIGIBILITY_SUBMITTED', to: 'FACES_REJECTED', allowedRoles: ['Admin'] },
     
-    // Survey phase
+    // Survey phase (legacy)
     { from: 'SURVEY_RECEIVED', to: 'TECHNICAL_PACK_READY', automated: true },
     { from: 'SURVEY_RECEIVED', to: 'PRECHECKS_IN_PROGRESS', allowedRoles: ['User', 'Admin', 'Owner'] },
     
-    // Pre-checks phase
+    // Pre-checks phase (legacy)
     { from: 'PRECHECKS_IN_PROGRESS', to: 'PRECHECKS_COMPLETE', automated: true, requiresDocuments: ['tm_precheck', 'im_precheck', 'enemalta_precheck'] },
     { from: 'PRECHECKS_COMPLETE', to: 'AWAITING_FACES_APPROVAL', automated: true },
     
-    // Approval phase
-    { from: 'AWAITING_FACES_APPROVAL', to: 'FACES_APPROVED', allowedRoles: ['Admin'] },
-    { from: 'AWAITING_FACES_APPROVAL', to: 'FACES_REJECTED', allowedRoles: ['Admin'] },
+    // New Complex Workflow - Phase 1: Preliminary Review
+    { from: 'AWAITING_FACES_APPROVAL', to: 'ELIGIBILITY_REVIEW_REQUESTED', allowedRoles: ['Admin'] }, // Faces requests more info
+    { from: 'AWAITING_FACES_APPROVAL', to: 'FACES_APPROVED', allowedRoles: ['Admin'] }, // Faces approves directly
+    { from: 'AWAITING_FACES_APPROVAL', to: 'FACES_REJECTED', allowedRoles: ['Admin'] }, // Faces rejects
     
-    // DNO phase
-    { from: 'FACES_APPROVED', to: 'DNO_SUBMITTED', allowedRoles: ['User', 'Admin', 'Owner'] },
+    { from: 'ELIGIBILITY_REVIEW_REQUESTED', to: 'ELIGIBILITY_REVIEW_SUBMITTED', allowedRoles: ['User', 'Admin', 'Owner'] }, // Council resubmits with more info
+    
+    // Phase 2: Survey & Positioning
+    { from: 'ELIGIBILITY_REVIEW_SUBMITTED', to: 'SURVEY_REQUESTED', allowedRoles: ['User', 'Admin', 'Owner'] }, // Council requests survey
+    { from: 'FACES_APPROVED', to: 'SURVEY_REQUESTED', allowedRoles: ['User', 'Admin', 'Owner'] }, // Direct approval to survey
+    
+    { from: 'SURVEY_REQUESTED', to: 'SURVEY_COMPLETED', allowedRoles: ['User', 'Admin', 'Owner'], requiresDocuments: ['survey_cad', 'survey_pdf'] }, // Survey delivered
+    
+    { from: 'SURVEY_COMPLETED', to: 'POSITIONING_COMPLETED', allowedRoles: ['Admin'] }, // Faces completes positioning
+    
+    // Phase 3: Planning Application
+    { from: 'POSITIONING_COMPLETED', to: 'ARCHITECT_ENGAGED', allowedRoles: ['User', 'Admin', 'Owner'] }, // Council assigns architect
+    
+    { from: 'ARCHITECT_ENGAGED', to: 'PLANNING_APPLICATION_SUBMITTED', allowedRoles: ['User', 'Admin', 'Owner'], requiresDocuments: ['planning_application'] }, // PA submitted
+    
+    { from: 'PLANNING_APPLICATION_SUBMITTED', to: 'PLANNING_DECISION_REQUESTED', allowedRoles: ['User', 'Admin', 'Owner'] }, // PA requests more info
+    { from: 'PLANNING_APPLICATION_SUBMITTED', to: 'PLANNING_DECISION_RECEIVED', allowedRoles: ['User', 'Admin', 'Owner'] }, // PA decision received
+    { from: 'PLANNING_APPLICATION_SUBMITTED', to: 'FACES_REJECTED', allowedRoles: ['Admin'] }, // PA rejected
+    
+    { from: 'PLANNING_DECISION_REQUESTED', to: 'PLANNING_DECISION_RECEIVED', allowedRoles: ['User', 'Admin', 'Owner'] }, // Resubmitted after more info
+    
+    { from: 'PLANNING_DECISION_RECEIVED', to: 'DECISION_NOTICE_UPLOADED', allowedRoles: ['User', 'Admin', 'Owner'], requiresDocuments: ['planning_decision_notice', 'planning_pa_reference'] }, // Decision notice uploaded
+    
+    // Continue with existing DNO and installation workflow
+    { from: 'DECISION_NOTICE_UPLOADED', to: 'DNO_SUBMITTED', allowedRoles: ['User', 'Admin', 'Owner'] },
     { from: 'DNO_SUBMITTED', to: 'DNO_APPROVED', allowedRoles: ['User', 'Admin', 'Owner'] },
     { from: 'DNO_SUBMITTED', to: 'DNO_REJECTED', allowedRoles: ['User', 'Admin', 'Owner'] },
     
@@ -115,6 +139,16 @@ export class StatusMachine {
       PRECHECKS_IN_PROGRESS: 'Pre-Checks In Progress',
       PRECHECKS_COMPLETE: 'Pre-Checks Complete',
       AWAITING_FACES_APPROVAL: 'Awaiting Faces Approval',
+      ELIGIBILITY_REVIEW_REQUESTED: 'Eligibility Review Requested',
+      ELIGIBILITY_REVIEW_SUBMITTED: 'Eligibility Review Submitted',
+      SURVEY_REQUESTED: 'Survey Requested',
+      SURVEY_COMPLETED: 'Survey Completed',
+      POSITIONING_COMPLETED: 'Positioning Completed',
+      ARCHITECT_ENGAGED: 'Architect Engaged',
+      PLANNING_APPLICATION_SUBMITTED: 'Planning Application Submitted',
+      PLANNING_DECISION_REQUESTED: 'Planning Decision Requested',
+      PLANNING_DECISION_RECEIVED: 'Planning Decision Received',
+      DECISION_NOTICE_UPLOADED: 'Decision Notice Uploaded',
       FACES_APPROVED: 'Faces Approved',
       FACES_REJECTED: 'Faces Rejected',
       DNO_SUBMITTED: 'DNO Submitted',
@@ -140,6 +174,16 @@ export class StatusMachine {
       PRECHECKS_IN_PROGRESS: '#666666',
       PRECHECKS_COMPLETE: '#666666',
       AWAITING_FACES_APPROVAL: '#FFA500', // Orange
+      ELIGIBILITY_REVIEW_REQUESTED: '#FFA500',
+      ELIGIBILITY_REVIEW_SUBMITTED: '#FFA500',
+      SURVEY_REQUESTED: '#666666',
+      SURVEY_COMPLETED: '#666666',
+      POSITIONING_COMPLETED: '#008000', // Green
+      ARCHITECT_ENGAGED: '#666666',
+      PLANNING_APPLICATION_SUBMITTED: '#666666',
+      PLANNING_DECISION_REQUESTED: '#FFA500',
+      PLANNING_DECISION_RECEIVED: '#666666',
+      DECISION_NOTICE_UPLOADED: '#008000',
       FACES_APPROVED: '#008000', // Green
       FACES_REJECTED: '#FF0000', // Red
       DNO_SUBMITTED: '#666666',

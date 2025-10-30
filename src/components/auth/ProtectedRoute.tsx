@@ -53,21 +53,31 @@ export function ProtectedRoute({ children, adminOnly = false }: ProtectedRoutePr
       </Dialog>
     )
   }
-
-  // Redirect to no-access page if user has no tenants (but not if already on that page)
-  if (!currentTenant && availableTenants.length === 0 && window.location.pathname !== '/no-access') {
-    return <Navigate to="/no-access" replace />
-  }
+  // if (!currentTenant && availableTenants.length === 0 && window.location.pathname !== '/no-access') {
+  //   return <Navigate to="/no-access" replace />
+  // }
 
   // Allow access to no-access page without tenant
   if (window.location.pathname === '/no-access') {
     return <>{children}</>
   }
 
+  // Debug: Log route access
+  console.log('🔐 ProtectedRoute:', {
+    pathname: window.location.pathname,
+    currentTenant: currentTenant?.tenant_name,
+    tenantType: currentTenant?.tenant_type,
+    role: currentTenant?.role,
+    adminOnly
+  })
+
   // Check admin role if required
   if (adminOnly && currentTenant?.role !== 'Admin' && currentTenant?.role !== 'Owner') {
+    console.log('❌ ProtectedRoute: Admin access denied, redirecting to /app/projects')
     return <Navigate to="/app/projects" replace />
   }
+
+  console.log('✅ ProtectedRoute: Access granted')
 
   // Render protected content
   return <>{children}</>

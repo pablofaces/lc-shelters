@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayor Authorization Required</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #1a1a1a; color: white; padding: 20px; text-align: center; }
+        .content { background: #f9f9f9; padding: 30px; border: 1px solid #ddd; }
+        .button { display: inline-block; padding: 12px 30px; background: #000; color: white; text-decoration: none; border-radius: 4px; margin: 20px 0; }
+        .footer { text-align: center; padding: 20px; font-size: 12px; color: #666; }
+        .details { background: white; padding: 15px; margin: 15px 0; border-left: 4px solid #000; }
+        .urgent { color: #d32f2f; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏛️ Mayor Authorization Required</h1>
+    </div>
+    
+    <div class="content">
+        <p class="urgent">⚠️ URGENT: Your authorization is required</p>
+        
+        <p>Dear Mayor {{mayorName}},</p>
+        
+        <p>The Executive Secretary has submitted a bus shelter application that requires your authorization under the Malta Local Councils Act.</p>
+        
+        <div class="details">
+            <h3>Application Details:</h3>
+            <p><strong>Bus Stop ID:</strong> {{busStopId}}</p>
+            <p><strong>Location:</strong> {{streetName}}, {{locality}}</p>
+            <p><strong>Council:</strong> {{councilName}}</p>
+            <p><strong>Submitted by:</strong> {{executiveSecretaryName}}</p>
+            <p><strong>Submitted on:</strong> {{submittedDate}}</p>
+        </div>
+        
+        <p><strong>Legal Disclaimers Accepted:</strong></p>
+        <ul>
+            <li>✓ Terms of Service</li>
+            <li>✓ Privacy Policy</li>
+            <li>✓ Rolling Agreement Reference</li>
+            <li>✓ Indemnity Clause</li>
+            <li>✓ Liability Waiver</li>
+        </ul>
+        
+        <p><strong>Action Required:</strong> Please review and authorize this application within 7 days.</p>
+        
+        <center>
+            <a href="{{authorizationUrl}}" class="button">Review & Authorize Application</a>
+        </center>
+        
+        <p style="margin-top: 30px; font-size: 14px; color: #666;">
+            <strong>Note:</strong> This authorization is required under the two-factor authorization process mandated by the Malta Local Councils Act.
+        </p>
+    </div>
+    
+    <div class="footer">
+        <p>Faces NGO Bus Shelter Management System</p>
+        <p>This is an automated notification. Please do not reply to this email.</p>
+        <p>If you have questions, contact your Executive Secretary or Faces NGO.</p>
+    </div>
+</body>
+</html>

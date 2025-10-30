@@ -43,6 +43,7 @@ export interface TenantMember extends BaseEntity {
   role: Role;
   active: boolean;
   joined_at: string;
+  can_create_internal_comments?: boolean; // Permission to create internal-only comments (hidden from Faces)
 }
 
 export interface TenantVisibility extends BaseEntity {
@@ -74,6 +75,13 @@ export interface Project extends BaseEntity {
   architect_id?: string;
   dno_reference?: string;
   install_scheduled_date?: string;
+  planning_reference?: string;        // PA reference number
+  surveyor_email?: string;           // Surveyor email address
+  survey_invitation_id?: string;     // Link to surveyor_invitations table
+  survey_requested_date?: string;    // When survey was requested
+  positioning_completed_date?: string; // When positioning was completed
+  planning_submitted_date?: string;   // When PA was submitted
+  planning_decision_date?: string;    // When decision was received
   version: number;
   created_by: string;
   completed_at?: string;
@@ -141,13 +149,102 @@ export interface ActivityLog extends BaseEntity {
   user_agent?: string;
 }
 
+export type CommentType = 
+  | 'ELIGIBILITY_QUESTION'
+  | 'ELIGIBILITY_CLARIFICATION'
+  | 'SITE_PHOTO_REQUEST'
+  | 'PRIORITY_DISCUSSION'
+  | 'SURVEY_ISSUE'
+  | 'SURVEY_CLARIFICATION'
+  | 'POSITIONING_FEEDBACK'
+  | 'POSITIONING_REVISION'
+  | 'TECHNICAL_QUESTION'
+  | 'COMPLIANCE_ISSUE'
+  | 'PLANNING_QUESTION'
+  | 'PLANNING_OBJECTION'
+  | 'PA_RESPONSE_NEEDED'
+  | 'DECISION_NOTICE_ISSUE'
+  | 'DNO_COORDINATION'
+  | 'INSTALLATION_SCHEDULING'
+  | 'SITE_ACCESS'
+  | 'CERTIFICATION_ISSUE'
+  | 'DOCUMENT_REQUEST'
+  | 'DOCUMENT_ISSUE'
+  | 'DEADLINE_EXTENSION'
+  | 'URGENT_ISSUE'
+  | 'STATUS_QUERY'
+  | 'GENERAL_NOTE';
+
 export interface ProjectComment extends BaseEntity {
   project_id: string;
   tenant_id: string;
   user_id: string;
   comment_text: string;
-  is_internal: boolean;
+  
+  // Classification
+  comment_type?: CommentType;
+  priority: 'low' | 'normal' | 'urgent' | 'critical';
+  
+  // Visibility control
+  visibility: 'internal' | 'external';
+  is_internal?: boolean; // Deprecated, use visibility
+  
+  // Task functionality
+  requires_response: boolean;
+  is_task: boolean;
+  task_status?: 'pending' | 'in_progress' | 'completed' | 'cancelled';
+  assigned_to_tenant_id?: string;
+  due_date?: string;
+  completed_at?: string;
+  completed_by?: string;
+  
+  // Resolution
+  resolved: boolean;
+  resolved_at?: string;
+  resolved_by?: string;
+  
+  // Threading
+  parent_comment_id?: string;
+  
+  // Context reference - what this comment is about
+  context_reference_id?: string;
+  context_reference_type?: 'status_change' | 'activity' | 'document' | 'standalone';
+  
+  // Metadata
   edited: boolean;
+  
+  // Enriched data (from joins)
+  user?: { email: string };
+  tenant?: { name: string; type: string };
+  assigned_tenant?: { name: string; type: string };
+  mentions?: CommentMention[];
+  reactions?: CommentReaction[];
+}
+
+export interface CommentMention extends BaseEntity {
+  comment_id: string;
+  mentioned_user_id?: string;
+  mentioned_tenant_id?: string;
+  mentioned_role?: string;
+  notified_at?: string;
+  read_at?: string;
+}
+
+export interface CommentReaction extends BaseEntity {
+  comment_id: string;
+  user_id: string;
+  reaction_type: 'helpful' | 'resolved' | 'important';
+}
+
+export interface AutoTaskRule extends BaseEntity {
+  comment_type: CommentType;
+  auto_create_task: boolean;
+  default_assignee_type?: string;
+  default_due_days?: number;
+  requires_response: boolean;
+  priority: string;
+  notification_rules?: Record<string, any>;
+  active: boolean;
 }
 
 // Communication entities
@@ -195,3 +292,15 @@ export interface UserContext {
   userId: string;
   role: Role;
 }
+
+// Export surveyor module types
+export * from './surveyor';
+
+// Export positioning module types
+export * from './positioning';
+
+// Export architect module types
+export * from './architect';
+
+// Export planning module types
+export * from './planning';

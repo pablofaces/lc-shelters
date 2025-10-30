@@ -38,7 +38,7 @@ export default function Dashboard() {
         <div className="grid gap-6 md:grid-cols-3">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Projects</CardTitle>
+              <CardTitle className="text-sm font-medium">Total Applications</CardTitle>
               <Folder className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -48,7 +48,7 @@ export default function Dashboard() {
                 <>
                   <div className="text-2xl font-bold">{stats.total}</div>
                   <p className="text-xs text-muted-foreground">
-                    All bus shelter projects
+                    All bus shelter applications
                   </p>
                 </>
               )}
@@ -57,7 +57,7 @@ export default function Dashboard() {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Active Projects</CardTitle>
+              <CardTitle className="text-sm font-medium">Active Applications</CardTitle>
               <Clock className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -86,7 +86,7 @@ export default function Dashboard() {
                 <>
                   <div className="text-2xl font-bold">{stats.completed}</div>
                   <p className="text-xs text-muted-foreground">
-                    Finished projects
+                    Finished applications
                   </p>
                 </>
               )}
@@ -104,11 +104,11 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent className="flex flex-wrap gap-4">
             <Button onClick={() => navigate("/app/projects/new")}>
-              Create New Project
+              Create New Application
             </Button>
             <Button variant="secondary" onClick={() => navigate("/app/projects")}>
               <Folder className="h-4 w-4 mr-2" />
-              View All Projects
+              View All Applications
             </Button>
             <Button variant="secondary" onClick={() => navigate("/app/documents")}>
               <FileText className="h-4 w-4 mr-2" />
@@ -122,7 +122,7 @@ export default function Dashboard() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>Recent Projects</CardTitle>
+                <CardTitle>Recent Applications</CardTitle>
                 <CardDescription>Latest bus shelter applications</CardDescription>
               </div>
               <Button variant="ghost" onClick={() => navigate("/app/projects")}>
@@ -144,9 +144,11 @@ export default function Dashboard() {
                     onClick={() => navigate(`/app/projects/${project.id}`)}
                   >
                     <div className="flex-1">
-                      <p className="font-medium">Project {project.id.slice(0, 8)}</p>
+                      <p className="font-medium">
+                        {(project as any).bus_stop?.street_name || `Project ${project.id.slice(0, 8)}`}
+                      </p>
                       <p className="text-sm text-muted-foreground">
-                        Bus Stop: {project.bus_stop_id}
+                        Bus Stop: {(project as any).bus_stop?.tm_ref || 'N/A'} - {(project as any).bus_stop?.locality || 'Unknown'}
                       </p>
                     </div>
                     <div className="text-right">
@@ -160,9 +162,9 @@ export default function Dashboard() {
               </div>
             ) : (
               <div className="text-center py-8">
-                <p className="text-muted-foreground">No projects yet</p>
+                <p className="text-muted-foreground">No applications yet</p>
                 <Button className="mt-4" onClick={() => navigate("/app/projects/new")}>
-                  Create Your First Project
+                  Create Your First Application
                 </Button>
               </div>
             )}
