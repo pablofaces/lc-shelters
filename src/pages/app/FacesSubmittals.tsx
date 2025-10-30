@@ -32,7 +32,7 @@ import {
 import { format } from "date-fns"
 import { cn } from "@/lib/utils"
 import { useToast } from "@/hooks/use-toast"
-import { facesDecisionService } from "@/lib/decisions/faces-decision-service"
+import { FacesDecisionService } from "@/lib/decisions/faces-decision-service"
 import { FacesDecisionDialog } from "@/components/decisions/FacesDecisionDialog"
 
 export default function FacesSubmittals() {
@@ -61,7 +61,7 @@ export default function FacesSubmittals() {
   const handleDecisionClick = async (project: any) => {
     try {
       // Get the current workflow state for this project
-      const workflowState = await facesDecisionService.getAvailableDecisions(project.id)
+      const workflowState = await FacesDecisionService.getAvailableDecisions(project.id)
 
       setSelectedProjectForDecision(project)
       setDecisionWorkflowState(workflowState)
@@ -973,7 +973,7 @@ export default function FacesSubmittals() {
             open={decisionDialogOpen}
             onOpenChange={setDecisionDialogOpen}
             projectId={selectedProjectForDecision.id}
-            projectTitle={selectedProjectForDecision.bus_stop_id || `Project ${selectedProjectForDecision.id.slice(0, 8)}`}
+            projectTitle={(selectedProjectForDecision as any).bus_stop?.street_name || `Project ${selectedProjectForDecision.id.slice(0, 8)}`}
             workflowState={decisionWorkflowState}
             onDecisionMade={handleDecisionComplete}
           />

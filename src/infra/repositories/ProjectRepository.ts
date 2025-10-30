@@ -21,7 +21,10 @@ export class ProjectRepository implements IProjectRepository {
 
       let query = supabase
         .from('projects')
-        .select('*')
+        .select(`
+          *,
+          bus_stop:bus_stop_refs!bus_stop_id(id, tm_ref, street_name, locality)
+        `)
         .eq('id', id);
 
       // Only filter by tenant_id if NOT Faces (Faces can view all projects)

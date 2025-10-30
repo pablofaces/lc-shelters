@@ -338,7 +338,7 @@ export class FacesDecisionService {
         .select(`
           id,
           bus_stop_id,
-          tenant:tenant_id(id, name, tenant_type),
+          tenant:tenant_id(id, name, type),
           potential_site:potential_site_id(site_name)
         `)
         .eq('id', request.projectId)
@@ -347,7 +347,7 @@ export class FacesDecisionService {
       if (!project) return;
 
       // Send notification to council (if not approved)
-      if (request.decision !== 'approved' && project.tenant?.tenant_type === 'Council') {
+      if (request.decision !== 'approved' && project.tenant?.type === 'LocalCouncil') {
         await this.sendCouncilNotification(project, request, result);
       }
 
@@ -369,7 +369,7 @@ export class FacesDecisionService {
       .select(`
         *,
         potential_site:potential_site_id(*),
-        tenant:tenant_id(*)
+        tenant:tenants!tenant_id(id, name, type)
       `)
       .eq('id', projectId)
       .single();

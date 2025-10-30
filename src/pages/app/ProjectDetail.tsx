@@ -382,7 +382,8 @@ export default function ProjectDetail() {
     }
   }
 
-  if (isLoading) {
+  // Show loading state while data is being fetched or if prerequisites aren't met
+  if (!id || !currentTenant || !user || isLoading) {
     return (
       <PageLayout>
         <div className="flex items-center justify-center min-h-[400px]">
@@ -392,6 +393,7 @@ export default function ProjectDetail() {
     )
   }
 
+  // Only show error after loading is complete and we have all prerequisites
   if (error || !project) {
     return (
       <PageLayout>
@@ -414,9 +416,9 @@ export default function ProjectDetail() {
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div className="flex-1">
-            <h1 className="text-3xl font-bold">Application {project.id.slice(0, 8)}</h1>
+            <h1 className="text-3xl font-bold">{(project as any).bus_stop?.street_name || `Application ${project.id.slice(0, 8)}`}</h1>
             <p className="text-muted-foreground mt-1">
-              Bus Stop: {project.bus_stop_id}
+              Bus Stop: {(project as any).bus_stop?.tm_ref || 'N/A'} - {(project as any).bus_stop?.locality || 'Unknown'}
             </p>
           </div>
           <Badge className="bg-gray-400 text-white">

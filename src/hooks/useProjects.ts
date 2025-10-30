@@ -90,6 +90,8 @@ export function useProject(id: string | undefined) {
       return result.data
     },
     enabled: !!currentTenant && !!user && !!id,
+    retry: false,
+    refetchOnMount: false,
   })
 }
 

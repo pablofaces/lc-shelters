@@ -62,6 +62,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           
           if (isPublicPath) return;
           
+          // Don't redirect if user is already on an app route (preserve current page on refresh)
+          if (window.location.pathname.startsWith('/app/')) return;
+          
           const urlParams = new URLSearchParams(window.location.search);
           const next = urlParams.get('next');
           const target = next || '/app/dashboard';

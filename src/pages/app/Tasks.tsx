@@ -285,7 +285,7 @@ export default function Tasks() {
   // Add project_name from project data
   const tasks = (tasksData || []).map(task => ({
     ...task,
-    project_name: (task as any).project?.bus_stop_id || `Project ${(task as any).project?.id?.substring(0, 8)}` || 'Unknown Project'
+    project_name: (task as any).project?.bus_stop?.street_name || `Project ${(task as any).project?.id?.substring(0, 8)}` || 'Unknown Project'
   }))
 
   // Filter tasks
@@ -587,8 +587,10 @@ export default function Tasks() {
         onAuthorize={handleAuthorizeApplication}
         onReject={handleRejectApplication}
         applicationDetails={{
-          busStopId: (selectedAuthTask as any)?.project?.bus_stop_id || 'Unknown',
-          location: (selectedAuthTask as any)?.project?.bus_stop_id ? `Bus Stop ${(selectedAuthTask as any)?.project?.bus_stop_id}` : 'Unknown Location',
+          busStopId: (selectedAuthTask as any)?.project?.bus_stop?.tm_ref || 'N/A',
+          location: (selectedAuthTask as any)?.project?.bus_stop?.street_name 
+            ? `${(selectedAuthTask as any)?.project?.bus_stop?.street_name} - ${(selectedAuthTask as any)?.project?.bus_stop?.locality}` 
+            : 'Unknown Location',
           submittedBy: selectedAuthTask?.user?.email || 'Unknown',
           submittedAt: selectedAuthTask?.created_at || new Date().toISOString()
         }}

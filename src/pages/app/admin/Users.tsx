@@ -114,9 +114,10 @@ export default function AdminUsers() {
     )
   }
 
-  const filteredMembers = members?.filter(member =>
-    member.user_id.toLowerCase().includes(searchQuery.toLowerCase())
-  ) || []
+  const filteredMembers = members?.filter(member => {
+    const email = (member as any).user?.email || ''
+    return email.toLowerCase().includes(searchQuery.toLowerCase())
+  }) || []
 
   const getRoleBadgeClass = (role: string) => {
     const classes: Record<string, string> = {
@@ -168,7 +169,7 @@ export default function AdminUsers() {
                   className="flex items-center justify-between p-4 border rounded-lg"
                 >
                   <div className="flex-1">
-                    <p className="font-medium font-mono text-sm">{member.user_id}</p>
+                    <p className="font-medium">{(member as any).user?.email || 'Unknown User'}</p>
                     <p className="text-sm text-muted-foreground">
                       Joined {new Date(member.joined_at).toLocaleDateString()}
                     </p>

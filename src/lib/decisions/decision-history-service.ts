@@ -57,6 +57,7 @@ export class DecisionHistoryService {
           status,
           faces_decision,
           faces_decision_at,
+          bus_stop:bus_stop_refs!bus_stop_id(id, tm_ref, street_name, locality),
           faces_decision_by,
           tenant:tenant_id(name)
         `)
@@ -129,7 +130,7 @@ export class DecisionHistoryService {
 
       const timeline: ProjectDecisionTimeline = {
         projectId,
-        projectTitle: project.bus_stop_id || `Project ${projectId.slice(0, 8)}`,
+        projectTitle: (project as any).bus_stop?.street_name || `Project ${projectId.slice(0, 8)}`,
         currentStatus: project.status,
         decisionCount: decisions.length,
         decisions,
@@ -185,10 +186,11 @@ export class DecisionHistoryService {
           details,
           created_at,
           user:user_id(id, email, raw_user_meta_data),
-          project:resource_id(
+          project:projects!resource_id(
             bus_stop_id,
             status,
-            tenant:tenant_id(name)
+            tenant:tenants!tenant_id(name),
+            bus_stop:bus_stop_refs!bus_stop_id(id, tm_ref, street_name, locality)
           )
         `, { count: 'exact' })
         .eq('resource_type', 'project')
@@ -481,7 +483,8 @@ export class DecisionHistoryService {
           bus_stop_id,
           deferral_until,
           faces_decision_by,
-          tenant:tenant_id(name)
+          tenant:tenant_id(name),
+          bus_stop:bus_stop_refs!bus_stop_id(id, tm_ref, street_name, locality)
         `)
         .not('deferral_until', 'is', null)
         .gte('deferral_until', new Date().toISOString().split('T')[0]) // From today
@@ -497,7 +500,7 @@ export class DecisionHistoryService {
           shelved_at,
           cofunding_candidate,
           last_reviewed_at,
-          project:projects(bus_stop_id)
+          project:projects(bus_stop_id, bus_stop:bus_stop_refs!bus_stop_id(id, tm_ref, street_name, locality))
         `)
         .or('last_reviewed_at.is.null,last_reviewed_at.lt.' + new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString()) // Not reviewed in 90 days
         .order('shelved_at', { ascending: false })
@@ -508,14 +511,14 @@ export class DecisionHistoryService {
       return {
         deferredProjects: (deferred || []).map(project => ({
           projectId: project.id,
-          projectTitle: project.bus_stop_id || `Project ${project.id.slice(0, 8)}`,
+          projectTitle: (project as any).bus_stop?.street_name || `Project ${project.id.slice(0, 8)}`,
           deferredUntil: project.deferral_until,
           daysUntilExpiry: Math.ceil((new Date(project.deferral_until).getTime() - now) / (1000 * 60 * 60 * 24)),
           decisionBy: project.faces_decision_by
         })),
         shelvedProjects: (shelved || []).map(item => ({
           projectId: item.project_id,
-          projectTitle: item.project?.bus_stop_id || `Project ${item.project_id.slice(0, 8)}`,
+          projectTitle: (item.project as any)?.bus_stop?.street_name || `Project ${item.project_id.slice(0, 8)}`,
           shelvedDays: Math.floor((now - new Date(item.shelved_at).getTime()) / (1000 * 60 * 60 * 24)),
           cofundingCandidate: item.cofunding_candidate,
           lastReviewedAt: item.last_reviewed_at

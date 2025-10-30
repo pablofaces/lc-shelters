@@ -35,6 +35,7 @@ import {
 import { useToast } from "@/hooks/use-toast"
 import { LoadingSpinner } from "@/components/ui/loading-spinner"
 import { useTenant } from "@/hooks/useTenant"
+import { useAuth } from "@/domain/contexts/AuthContext"
 import {
   FolderOpen,
   Search,
@@ -72,6 +73,7 @@ interface UnshelveDialogState {
 export default function ShelvedProjectsDashboard() {
   const { currentTenant } = useTenant()
   const { toast } = useToast()
+  const { user } = useAuth()
 
   // State
   const [projects, setProjects] = React.useState<ShelvedProjectSummary[]>([])
@@ -104,7 +106,20 @@ export default function ShelvedProjectsDashboard() {
     reason: ""
   })
 
-  // Check permissions
+  // Load data on mount and when filters change
+  React.useEffect(() => {
+    if (currentTenant?.tenant_type === 'Faces') {
+      loadProjects()
+    }
+  }, [searchTerm, cofundingFilter, tierFilter, sortBy, currentTenant])
+
+  React.useEffect(() => {
+    if (currentTenant?.tenant_type === 'Faces') {
+      loadStats()
+    }
+  }, [currentTenant])
+
+  // Check permissions - after all hooks
   if (currentTenant?.tenant_type !== 'Faces') {
     return (
       <PageLayout>
@@ -115,15 +130,6 @@ export default function ShelvedProjectsDashboard() {
       </PageLayout>
     )
   }
-
-  // Load data on mount and when filters change
-  React.useEffect(() => {
-    loadProjects()
-  }, [searchTerm, cofundingFilter, tierFilter, sortBy])
-
-  React.useEffect(() => {
-    loadStats()
-  }, [])
 
   const loadProjects = async (loadMore: boolean = false) => {
     try {
@@ -216,7 +222,7 @@ export default function ShelvedProjectsDashboard() {
         shelvedProjectId: reviewDialog.project.id,
         reviewNotes: reviewDialog.notes,
         nextReviewDate: reviewDialog.nextReviewDate?.toISOString().split('T')[0],
-        reviewedBy: "current_user_id" // From auth context
+        reviewedBy: user?.id || ''
       })
 
       toast({
@@ -258,7 +264,7 @@ export default function ShelvedProjectsDashboard() {
         shelvedProjectId: unshelveDialog.project.id,
         newStatus: unshelveDialog.newStatus,
         reason: unshelveDialog.reason,
-        unshelvedBy: "current_user_id" // From auth context
+        unshelvedBy: user?.id || ''
       })
 
       toast({
@@ -620,7 +626,10 @@ export default function ShelvedProjectsDashboard() {
                         />
                         <div className="flex-1">
                           <div className="flex items-center gap-3 mb-2">
-                            <h3 className="font-semibold">{project.projectTitle}</h3>
+                            <div>
+                              <h3 className="font-semibold">{project.projectTitle}</h3>
+                              <p className="text-sm text-muted-foreground">{project.tenantName}</p>
+                            </div>
                             <Badge variant={getTierBadgeVariant(project.councilTier)}>
                               Council: {project.councilTier}
                             </Badge>

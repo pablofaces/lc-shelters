@@ -295,7 +295,11 @@ export class CommentRepository {
           user:users!project_comments_user_id_fkey(email),
           tenant:tenants!project_comments_tenant_id_fkey(name, type),
           assigned_tenant:tenants!project_comments_assigned_to_tenant_id_fkey(name, type),
-          project:projects!project_comments_project_id_fkey(id, bus_stop_id)
+          project:projects!project_comments_project_id_fkey(
+            id,
+            bus_stop_id,
+            bus_stop:bus_stop_refs!bus_stop_id(id, tm_ref, street_name, locality)
+          )
         `)
         .eq('assigned_to_tenant_id', tenantId)
         .eq('is_task', true)

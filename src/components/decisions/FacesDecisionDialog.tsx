@@ -23,8 +23,9 @@ import { Label } from "@/components/ui/label"
 import { CalendarIcon, AlertTriangle, Info } from "lucide-react"
 import { format } from "date-fns"
 import { cn } from "@/lib/utils"
-import { facesDecisionService, DecisionType, DecisionWorkflowState } from "@/lib/decisions/faces-decision-service"
+import { FacesDecisionService, DecisionType, DecisionWorkflowState } from "@/lib/decisions/faces-decision-service"
 import { useToast } from "@/hooks/use-toast"
+import { useAuth } from "@/domain/contexts/AuthContext"
 
 interface FacesDecisionDialogProps {
   open: boolean
@@ -44,6 +45,7 @@ export function FacesDecisionDialog({
   onDecisionMade
 }: FacesDecisionDialogProps) {
   const { toast } = useToast()
+  const { user } = useAuth()
 
   // Form state
   const [selectedDecision, setSelectedDecision] = React.useState<DecisionType | null>(null)
@@ -85,12 +87,12 @@ export function FacesDecisionDialog({
     try {
       setIsSubmitting(true)
 
-      const result = await facesDecisionService.executeDecision({
+      const result = await FacesDecisionService.executeDecision({
         projectId,
         decision: selectedDecision,
         reason: reason.trim(),
         deferralUntil: selectedDecision === 'deferred' ? deferralDate?.toISOString().split('T')[0] : undefined,
-        decisionBy: "current_user_id", // This would come from auth context
+        decisionBy: user?.id || '',
       })
 
       if (result.success) {

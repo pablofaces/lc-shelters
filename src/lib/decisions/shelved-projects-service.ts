@@ -10,6 +10,7 @@ export interface ShelvedProjectSummary {
   id: string;
   projectId: string;
   projectTitle: string;
+  tenantName: string;
   councilTier: number;
   facesTier: number;
   shelvedReason: string;
@@ -76,7 +77,8 @@ export class ShelvedProjectsService {
             id,
             bus_stop_id,
             status,
-            tenant:tenant_id(name)
+            tenant:tenant_id(name),
+            bus_stop:bus_stop_id(street_name)
           )
         `, { count: 'exact' });
 
@@ -105,7 +107,8 @@ export class ShelvedProjectsService {
       const projects: ShelvedProjectSummary[] = (data || []).map(item => ({
         id: item.id,
         projectId: item.project_id,
-        projectTitle: item.project?.bus_stop_id || `Project ${item.project_id.slice(0, 8)}`,
+        projectTitle: (item.project as any)?.bus_stop?.street_name || `Project ${item.project_id.slice(0, 8)}`,
+        tenantName: (item.project as any)?.tenant?.name || 'Unknown',
         councilTier: item.council_priority_tier,
         facesTier: item.faces_priority_tier,
         shelvedReason: item.shelved_reason,
@@ -158,7 +161,8 @@ export class ShelvedProjectsService {
       return {
         id: shelvedProject.id,
         projectId: shelvedProject.project_id,
-        projectTitle: project.bus_stop_id || `Project ${shelvedProject.project_id.slice(0, 8)}`,
+        projectTitle: (project as any).bus_stop?.street_name || `Project ${shelvedProject.project_id.slice(0, 8)}`,
+        tenantName: 'Unknown', // Would need to fetch from project
         councilTier: shelvedProject.council_priority_tier || project.council_priority_tier,
         facesTier: shelvedProject.faces_priority_tier || project.faces_priority_tier,
         shelvedReason: shelvedProject.shelved_reason,
@@ -193,10 +197,11 @@ export class ShelvedProjectsService {
         .from('activity_log')
         .insert({
           user_id: request.reviewedBy,
-          action: 'shelved_project_reviewed',
-          resource_type: 'shelved_project',
-          resource_id: request.shelvedProjectId,
-          details: {
+          action: 'updated',
+          entity_type: 'project',
+          entity_id: request.shelvedProjectId,
+          changes: {
+            action_type: 'shelved_project_reviewed',
             review_notes: request.reviewNotes,
             next_review_date: request.nextReviewDate
           },
@@ -246,10 +251,11 @@ export class ShelvedProjectsService {
         .from('activity_log')
         .insert({
           user_id: request.unshelvedBy,
-          action: 'project_unshelved',
-          resource_type: 'project',
-          resource_id: shelvedProject.project_id,
-          details: {
+          action: 'status_transition',
+          entity_type: 'project',
+          entity_id: shelvedProject.project_id,
+          changes: {
+            action_type: 'project_unshelved',
             reason: request.reason,
             new_status: request.newStatus,
             shelved_project_id: request.shelvedProjectId
@@ -292,10 +298,11 @@ export class ShelvedProjectsService {
           .from('activity_log')
           .insert({
             user_id: updatedBy,
-            action: 'cofunding_candidacy_updated',
-            resource_type: 'shelved_project',
-            resource_id: shelvedProjectId,
-            details: {
+            action: 'updated',
+            entity_type: 'project',
+            entity_id: shelvedProjectId,
+            changes: {
+              action_type: 'cofunding_candidacy_updated',
               cofunding_candidate: cofundingCandidate,
               cofunding_potential: cofundingPotential
             },
@@ -412,7 +419,8 @@ export class ShelvedProjectsService {
       return (data || []).map(item => ({
         id: item.id,
         projectId: item.project_id,
-        projectTitle: item.project?.bus_stop_id || `Project ${item.project_id.slice(0, 8)}`,
+        projectTitle: (item.project as any)?.bus_stop?.street_name || `Project ${item.project_id.slice(0, 8)}`,
+        tenantName: (item.project as any)?.tenant?.name || 'Unknown',
         councilTier: item.council_priority_tier,
         facesTier: item.faces_priority_tier,
         shelvedReason: item.shelved_reason,
@@ -468,10 +476,11 @@ export class ShelvedProjectsService {
             .from('activity_log')
             .insert({
               user_id: archivedBy,
-              action: 'shelved_project_archived',
-              resource_type: 'shelved_project',
-              resource_id: project.id,
-              details: {
+              action: 'deleted',
+              entity_type: 'project',
+              entity_id: project.id,
+              changes: {
+                action_type: 'shelved_project_archived',
                 shelved_days: Math.floor((Date.now() - new Date(project.shelved_at).getTime()) / (1000 * 60 * 60 * 24))
               },
               created_at: new Date().toISOString()

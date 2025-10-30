@@ -464,7 +464,7 @@ export class ShelvedProjectsRepository {
       .from('shelved_projects_registry')
       .select(`
         *,
-        project:projects(*)
+        project:projects(id, status, bus_stop_id, created_at, bus_stop:bus_stop_refs!bus_stop_id(id, tm_ref, street_name, locality))
       `)
       .eq('id', id)
       .single();
@@ -482,7 +482,7 @@ export class ShelvedProjectsRepository {
       .from('shelved_projects_registry')
       .select(`
         *,
-        project:projects(*)
+        project:projects(id, status, bus_stop_id, created_at, bus_stop:bus_stop_refs!bus_stop_id(id, tm_ref, street_name, locality))
       `)
       .eq('project_id', projectId)
       .single();
@@ -500,7 +500,7 @@ export class ShelvedProjectsRepository {
       .from('shelved_projects_registry')
       .select(`
         *,
-        project:projects(*)
+        project:projects(id, status, bus_stop_id, created_at, bus_stop:bus_stop_refs!bus_stop_id(id, tm_ref, street_name, locality))
       `)
       .order('shelved_at', { ascending: false })
       .limit(limit)
@@ -515,7 +515,7 @@ export class ShelvedProjectsRepository {
       .from('shelved_projects_registry')
       .select(`
         *,
-        project:projects(*)
+        project:projects(id, status, bus_stop_id, created_at, bus_stop:bus_stop_refs!bus_stop_id(id, tm_ref, street_name, locality))
       `)
       .eq('cofunding_candidate', true)
       .order('cofunding_potential_score', { ascending: false });
@@ -530,7 +530,7 @@ export class ShelvedProjectsRepository {
       .insert([data])
       .select(`
         *,
-        project:projects(*)
+        project:projects(id, status, bus_stop_id, created_at, bus_stop:bus_stop_refs!bus_stop_id(id, tm_ref, street_name, locality))
       `)
       .single();
 
@@ -545,7 +545,7 @@ export class ShelvedProjectsRepository {
       .eq('id', id)
       .select(`
         *,
-        project:projects(*)
+        project:projects(id, status, bus_stop_id, created_at, bus_stop:bus_stop_refs!bus_stop_id(id, tm_ref, street_name, locality))
       `)
       .single();
 

@@ -16,7 +16,10 @@ export function useTenantMembers() {
 
       const { data, error } = await supabase
         .from("tenant_members")
-        .select("*")
+        .select(`
+          *,
+          user:users!tenant_members_user_id_fkey(id, email)
+        `)
         .eq("tenant_id", currentTenant.tenant_id)
         .eq("active", true)
         .order("joined_at", { ascending: false })
