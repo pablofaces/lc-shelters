@@ -31,6 +31,8 @@ interface DocumentUploadDialogProps {
 
 const DOCUMENT_CATEGORIES: { value: DocumentCategory; label: string }[] = [
   { value: "survey", label: "Survey" },
+  { value: "survey_cad", label: "Survey CAD Files" },
+  { value: "survey_pdf", label: "Survey Reports (PDF)" },
   { value: "photos", label: "Photos" },
   { value: "tm_precheck", label: "TM Precheck" },
   { value: "im_precheck", label: "IM Precheck" },
@@ -136,7 +138,7 @@ export function DocumentUploadDialog({
                 type="file"
                 onChange={handleFileChange}
                 disabled={loading}
-                accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip"
+                accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip,.dxf,.dwg,.geojson,.shp"
               />
             </div>
             {file && (
@@ -145,7 +147,7 @@ export function DocumentUploadDialog({
               </p>
             )}
             <p className="text-xs text-muted-foreground">
-              Supported formats: PDF, DOC, DOCX, XLS, XLSX, JPG, PNG, ZIP (Max 50MB)
+              Supported formats: PDF, DOC, DOCX, XLS, XLSX, JPG, PNG, ZIP, DXF, DWG, GeoJSON, SHP (Max 50MB)
             </p>
           </div>
 

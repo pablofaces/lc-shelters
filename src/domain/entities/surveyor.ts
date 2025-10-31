@@ -205,6 +205,7 @@ export interface InvitationValidationResult {
   invitation?: {
     id: string
     project_id: string
+    tenant_id: string
     surveyor_email: string
     additional_notes?: string
     invited_at: string
@@ -213,6 +214,7 @@ export interface InvitationValidationResult {
   }
   project?: {
     bus_stop_id: string
+    tenant_id: string
     tenant_name: string
     created_at: string
   }

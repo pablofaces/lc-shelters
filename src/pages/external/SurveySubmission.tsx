@@ -169,7 +169,7 @@ export default function SurveySubmission({ manualMode = false }: SurveySubmissio
 
       try {
         const { data, error } = await supabase.rpc('validate_surveyor_invitation', {
-          p_token: token
+          p_invitation_token: token
         })
 
         if (error) throw error
@@ -323,7 +323,7 @@ export default function SurveySubmission({ manualMode = false }: SurveySubmissio
 
       // Upload CAD drawings
       for (const [category, file] of Object.entries(uploadedFiles)) {
-        const filePath = `${validation.invitation.project_id}/survey/${Date.now()}-${file.name}`
+        const filePath = `${validation.invitation.tenant_id}/${validation.invitation.project_id}/survey/${Date.now()}-${file.name}`
         const { error: uploadError } = await supabase.storage
           .from('project-documents')
           .upload(filePath, file, { cacheControl: '3600', upsert: false })
@@ -342,7 +342,7 @@ export default function SurveySubmission({ manualMode = false }: SurveySubmissio
       // Upload photos
       const photoUploads = []
       for (const [index, photo] of photos.entries()) {
-        const filePath = `${validation.invitation.project_id}/survey/photos/${Date.now()}-photo-${index + 1}-${photo.tag}.jpg`
+        const filePath = `${validation.invitation.tenant_id}/${validation.invitation.project_id}/survey/photos/${Date.now()}-photo-${index + 1}-${photo.tag}.jpg`
         const { error: uploadError } = await supabase.storage
           .from('project-documents')
           .upload(filePath, photo.file, { cacheControl: '3600', upsert: false })
@@ -428,8 +428,15 @@ export default function SurveySubmission({ manualMode = false }: SurveySubmissio
               <Upload className="h-5 w-5 text-blue-600" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Site Survey Submission</h1>
-              <p className="text-gray-600">Upload your survey files for the bus shelter installation</p>
+              <h1 className="text-2xl font-bold text-gray-900">
+                Site Survey Submission
+              </h1>
+              <p className="text-sm text-blue-600">
+                {validation.bus_stop?.street_name 
+                  ? `${validation.bus_stop.street_name}${validation.bus_stop.locality ? `, ${validation.bus_stop.locality}` : ''}`
+                  : `Bus Stop: ${project.bus_stop_id}`
+                }
+              </p>
             </div>
           </div>
         </div>
@@ -458,46 +465,144 @@ export default function SurveySubmission({ manualMode = false }: SurveySubmissio
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-sm">
-                    <span className="font-medium text-gray-700">Bus Stop ID:</span>
-                    <span className="text-gray-900">{project.bus_stop_id}</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <span className="font-medium text-gray-700">Location:</span>
-                    <span className="text-gray-900">
-                      {validation.bus_stop ? `${validation.bus_stop.street_name}, ${validation.bus_stop.locality}` : project.bus_stop_id}
-                    </span>
-                  </div>                </div>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Calendar className="h-4 w-4 text-gray-500" />
-                    <span className="text-gray-700">Requested:</span>
-                    <span className="text-gray-900">
-                      {new Date(invitation.invited_at).toLocaleDateString()}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Clock className="h-4 w-4 text-gray-500" />
-                    <span className="text-gray-700">Expires:</span>
-                    <span className="text-gray-900">
-                      {new Date(invitation.expires_at).toLocaleDateString()}
-                    </span>
-                  </div>
-                </div>
-              </div>
-              {invitation.additional_notes && (
-                <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                  <div className="flex items-start gap-2">
-                    <User className="h-4 w-4 text-blue-600 mt-0.5" />
-                    <div>
-                      <p className="text-sm font-medium text-blue-900">Additional Notes:</p>
-                      <p className="text-sm text-blue-800 mt-1">{invitation.additional_notes}</p>
+              <div className="space-y-6">
+                {/* Application Details */}
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Application Details</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-3">
+                      <div>
+                        <p className="text-xs text-gray-500 mb-1">Status</p>
+                        <p className="text-sm font-medium text-gray-900">SURVEY_REQUESTED</p>
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <div>
+                        <p className="text-xs text-gray-500 mb-1">Created</p>
+                        <div className="flex items-center gap-2">
+                          <Calendar className="h-4 w-4 text-gray-400" />
+                          <p className="text-sm text-gray-900">
+                            {new Date(project.created_at).toLocaleDateString('en-GB')}
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              )}
+
+                {/* Site Details */}
+                <div className="border-t pt-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Site Details</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      {validation.bus_stop ? (
+                        <>
+                          <div>
+                            <p className="text-xs text-gray-500 mb-1">TM Reference</p>
+                            <p className="text-sm font-medium text-gray-900">{validation.bus_stop.tm_ref}</p>
+                          </div>
+                          <div>
+                            <p className="text-xs text-gray-500 mb-1">Street Name</p>
+                            <p className="text-sm text-gray-900">{validation.bus_stop.street_name}</p>
+                          </div>
+                          <div>
+                            <p className="text-xs text-gray-500 mb-1">Latitude</p>
+                            <p className="text-sm text-gray-900">
+                              {validation.bus_stop.lat}° 
+                              <a 
+                                href={`https://www.google.com/maps?q=${validation.bus_stop.lat},${validation.bus_stop.lng}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="ml-2 text-blue-600 hover:text-blue-800 text-xs"
+                              >
+                                View on Google Maps ↗
+                              </a>
+                            </p>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div>
+                            <p className="text-xs text-gray-500 mb-1">Bus Stop Reference</p>
+                            <p className="text-sm font-medium text-gray-900">{project.bus_stop_id}</p>
+                          </div>
+                          <div>
+                            <p className="text-xs text-gray-500 mb-1">Location</p>
+                            <p className="text-sm text-gray-900">
+                              Please refer to the project coordinator for specific location details
+                            </p>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                    <div className="space-y-4">
+                      {validation.bus_stop ? (
+                        <>
+                          <div>
+                            <p className="text-xs text-gray-500 mb-1">Locality</p>
+                            <p className="text-sm text-gray-900">{validation.bus_stop.locality}</p>
+                          </div>
+                          <div>
+                            <p className="text-xs text-gray-500 mb-1">Longitude</p>
+                            <p className="text-sm text-gray-900">{validation.bus_stop.lng}°</p>
+                          </div>
+                        </>
+                      ) : (
+                        project.tenant_id && (
+                          <div>
+                            <p className="text-xs text-gray-500 mb-1">Project Organization</p>
+                            <p className="text-sm text-gray-900">{project.tenant_name || 'Local Council'}</p>
+                          </div>
+                        )
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Survey Request Details */}
+                <div className="border-t pt-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Survey Request</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-3">
+                      <div>
+                        <p className="text-xs text-gray-500 mb-1">Requested Date</p>
+                        <div className="flex items-center gap-2">
+                          <Calendar className="h-4 w-4 text-gray-400" />
+                          <p className="text-sm text-gray-900">
+                            {new Date(invitation.invited_at).toLocaleDateString('en-GB')}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <div>
+                        <p className="text-xs text-gray-500 mb-1">Expires</p>
+                        <div className="flex items-center gap-2">
+                          <Clock className="h-4 w-4 text-gray-400" />
+                          <p className="text-sm text-gray-900">
+                            {new Date(invitation.expires_at).toLocaleDateString('en-GB')}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Additional Notes */}
+                {invitation.additional_notes && (
+                  <div className="border-t pt-6">
+                    <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                      <div className="flex items-start gap-2">
+                        <User className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                        <div>
+                          <p className="text-sm font-medium text-blue-900">Additional Notes:</p>
+                          <p className="text-sm text-blue-800 mt-1">{invitation.additional_notes}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </CardContent>
           </Card>
 
@@ -534,6 +639,7 @@ export default function SurveySubmission({ manualMode = false }: SurveySubmissio
                   
                   <GISSurveyUpload 
                     projectId={invitation.project_id}
+                    tenantId={invitation.tenant_id}
                     onSuccess={handleGisExtraction}
                   />
                   

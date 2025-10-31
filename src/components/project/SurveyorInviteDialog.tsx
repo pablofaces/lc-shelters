@@ -1,5 +1,5 @@
 import * as React from "react"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
@@ -17,6 +17,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Mail, AlertCircle, CheckCircle2, ExternalLink, MapPin, Navigation, Camera, FileText } from "lucide-react"
 import { useBusStop } from "@/hooks/useBusStops"
 import { useProjectDocuments } from "@/hooks/useDocuments"
+import { supabase } from "@/infra/supabase/client"
 
 interface SurveyorInviteDialogProps {
   open: boolean
@@ -24,6 +25,7 @@ interface SurveyorInviteDialogProps {
   projectId: string
   busStopId: string
   siteAddress: string
+  preliminaryPhotoId?: string
   onInvite: (surveyorEmail: string, additionalNotes: string) => Promise<void>
   loading?: boolean
 }
@@ -34,12 +36,14 @@ export function SurveyorInviteDialog({
   projectId,
   busStopId,
   siteAddress,
+  preliminaryPhotoId,
   onInvite,
   loading = false,
 }: SurveyorInviteDialogProps) {
   const [surveyorEmail, setSurveyorEmail] = useState('')
   const [additionalNotes, setAdditionalNotes] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null)
 
   // Fetch bus stop details
   const { data: busStop, isLoading: busStopLoading } = useBusStop(busStopId)
@@ -47,8 +51,51 @@ export function SurveyorInviteDialog({
   // Fetch project documents to get site photos
   const { data: documents } = useProjectDocuments(projectId)
 
-  // Get the most recent site photo
-  const sitePhoto = documents?.find(doc => doc.category === 'photos')
+  // Get the preliminary photo using the reference, or fall back to oldest photo
+  const sitePhoto = React.useMemo(() => {
+    if (!documents) return null;
+    
+    const photos = documents.filter(doc => doc.category === 'photos');
+    
+    if (preliminaryPhotoId) {
+      // Use the preliminary photo reference
+      return photos.find(p => p.id === preliminaryPhotoId);
+    }
+    
+    // Fallback: use the oldest photo
+    return photos.sort((a, b) => 
+      new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+    )[0];
+  }, [documents, preliminaryPhotoId]);
+
+  // Fetch signed URL for the photo
+  useEffect(() => {
+    const fetchPhotoUrl = async () => {
+      if (!sitePhoto) {
+        setPhotoUrl(null);
+        return;
+      }
+
+      try {
+        const { data } = await supabase.storage
+          .from('project-documents')
+          .createSignedUrl(sitePhoto.file_path, 3600); // 1 hour expiry
+
+        if (data?.signedUrl) {
+          setPhotoUrl(data.signedUrl);
+        } else {
+          // Fallback to public URL
+          setPhotoUrl(`${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/project-documents/${sitePhoto.file_path}`);
+        }
+      } catch (error) {
+        console.error('Error fetching photo URL:', error);
+        // Fallback to public URL
+        setPhotoUrl(`${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/project-documents/${sitePhoto.file_path}`);
+      }
+    };
+
+    fetchPhotoUrl();
+  }, [sitePhoto]);
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -120,21 +167,52 @@ export function SurveyorInviteDialog({
               ) : (
                 <div className="space-y-4">
                   {/* Site Photo */}
-                  {sitePhoto && (
+                  {sitePhoto && photoUrl && (
                     <div className="space-y-2">
                       <div className="flex items-center gap-2">
                         <Camera className="h-4 w-4 text-blue-600" />
                         <span className="text-sm font-medium text-blue-900">Site Photo</span>
+                        {preliminaryPhotoId && sitePhoto.id === preliminaryPhotoId && (
+                          <span className="text-xs text-blue-600 font-medium">(Preliminary Photo)</span>
+                        )}
                       </div>
-                      <div className="bg-white border border-blue-200 rounded-lg p-2">
-                        <img
-                          src={`${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/project-documents/${sitePhoto.file_path}`}
-                          alt="Site location"
-                          className="w-full h-32 object-cover rounded"
-                          onError={(e) => {
-                            e.currentTarget.style.display = 'none'
-                          }}
-                        />
+                      <div className="bg-white border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-start gap-3">
+                          {/* Photo Thumbnail */}
+                          <div className="flex-shrink-0">
+                            <img
+                              src={photoUrl}
+                              alt="Site location"
+                              className="w-20 h-20 object-cover rounded border"
+                              onError={(e) => {
+                                console.error('Failed to load photo');
+                                e.currentTarget.style.display = 'none'
+                              }}
+                            />
+                          </div>
+                          
+                          {/* Photo Details */}
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-medium text-gray-900 truncate">
+                              {sitePhoto.file_name}
+                            </p>
+                            <div className="flex items-center gap-2 mt-1 text-xs text-gray-600">
+                              <span>{(sitePhoto.file_size_bytes / 1024).toFixed(1)} KB</span>
+                              <span>•</span>
+                              <span>Uploaded {new Date(sitePhoto.created_at).toLocaleDateString()}</span>
+                            </div>
+                          </div>
+                          
+                          {/* View Button */}
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => window.open(photoUrl, '_blank')}
+                            className="flex-shrink-0"
+                          >
+                            <ExternalLink className="h-4 w-4" />
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   )}

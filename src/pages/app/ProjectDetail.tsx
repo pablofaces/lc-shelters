@@ -1475,6 +1475,7 @@ export default function ProjectDetail() {
           projectId={id || ""}
           busStopId={project.bus_stop_id}
           siteAddress={project.bus_stop_id}
+          preliminaryPhotoId={project.preliminary_photo_id}
           onInvite={handleSurveyorInvite}
           loading={false}
         />

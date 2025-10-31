@@ -12,10 +12,11 @@ import { LayerMappingDialog } from "./LayerMappingDialog"
 
 interface GISSurveyUploadProps {
   projectId: string
+  tenantId: string
   onSuccess?: (data: any) => void
 }
 
-export function GISSurveyUpload({ projectId, onSuccess }: GISSurveyUploadProps) {
+export function GISSurveyUpload({ projectId, tenantId, onSuccess }: GISSurveyUploadProps) {
   const { toast } = useToast()
   const [file, setFile] = React.useState<File | null>(null)
   const [uploading, setUploading] = React.useState(false)
@@ -67,7 +68,7 @@ export function GISSurveyUpload({ projectId, onSuccess }: GISSurveyUploadProps) 
       setProgress(30)
 
       // Upload file to Supabase Storage
-      const filePath = `${projectId}/survey/${Date.now()}_${file.name}`
+      const filePath = `${tenantId}/${projectId}/survey/${Date.now()}_${file.name}`
       const { error: uploadError } = await supabase.storage
         .from('project-documents')
         .upload(filePath, file)
