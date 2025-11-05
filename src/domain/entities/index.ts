@@ -308,3 +308,9 @@ export * from './architect';
 
 // Export planning module types
 export * from './planning';
+
+// Export infrastructure module types
+export * from './infrastructure';
+
+// Export commercial viability module types
+export * from './commercial-viability';

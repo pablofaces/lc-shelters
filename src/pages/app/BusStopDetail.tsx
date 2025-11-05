@@ -11,6 +11,8 @@ import { DataDiscrepancyWarning } from '@/components/bus-stop/DataDiscrepancyWar
 import { supabase } from '@/integrations/supabase/client'
 import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { useAuth } from '@/domain/contexts/AuthContext'
+import { useInfrastructure, useInfrastructureScore, useInfrastructureScoreBreakdown } from '@/hooks/useInfrastructure'
+import { useCommercialViability, useTrafficImpressionData, useCommercialContextScores } from '@/hooks/useCommercialViability'
 
 export default function BusStopDetail() {
   const { id } = useParams<{ id: string }>()
@@ -84,6 +86,16 @@ export default function BusStopDetail() {
     },
     enabled: !!id
   })
+
+  // Fetch infrastructure data
+  const { data: infrastructure } = useInfrastructure(id || undefined)
+  const { data: infrastructureScore } = useInfrastructureScore(id || undefined)
+  const { data: infrastructureBreakdown } = useInfrastructureScoreBreakdown(id || undefined)
+
+  // Fetch commercial viability data
+  const { data: commercialViability } = useCommercialViability(id || undefined)
+  const { data: trafficData } = useTrafficImpressionData(id || undefined)
+  const { data: commercialContext } = useCommercialContextScores(id || undefined)
 
   // Handle unified enrichment (OSM + Google Places)
   const handleEnrichLocation = async () => {
@@ -269,6 +281,491 @@ export default function BusStopDetail() {
             <label className="text-xs font-medium text-gray-600">Locality</label>
             <p className="text-sm text-gray-900 mt-1">{busStop.locality || 'N/A'}</p>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Infrastructure Scoring Card */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Building2 className="h-5 w-5" />
+            Infrastructure Scoring
+          </CardTitle>
+          <p className="text-sm text-muted-foreground">
+            Physical infrastructure assessment for outdoor advertising viability
+          </p>
+        </CardHeader>
+        <CardContent>
+          {infrastructure ? (
+            <div className="space-y-6">
+              {/* Infrastructure Score Overview */}
+              <div className="grid grid-cols-3 gap-4">
+                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-4 rounded-lg border-l-4 border-blue-500">
+                  <p className="text-xs text-gray-600 mb-1">Infrastructure Score</p>
+                  <p className="text-3xl font-bold text-gray-900">
+                    {infrastructure.infrastructure_score || infrastructureScore || 0}
+                  </p>
+                  <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                    <div
+                      className="bg-gradient-to-r from-blue-500 to-indigo-600 h-2 rounded-full"
+                      style={{ width: `${Math.min(100, infrastructure.infrastructure_score || infrastructureScore || 0)}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-4 rounded-lg border-l-4 border-green-500">
+                  <p className="text-xs text-gray-600 mb-1">Data Completeness</p>
+                  <p className="text-3xl font-bold text-gray-900">
+                    {infrastructure.data_completeness_score ? Math.round(infrastructure.data_completeness_score * 100) : 0}%
+                  </p>
+                  <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                    <div
+                      className="bg-gradient-to-r from-green-500 to-emerald-600 h-2 rounded-full"
+                      style={{ width: `${infrastructure.data_completeness_score ? infrastructure.data_completeness_score * 100 : 0}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-purple-50 to-violet-50 p-4 rounded-lg border-l-4 border-purple-500">
+                  <p className="text-xs text-gray-600 mb-1">Planning Likelihood</p>
+                  <p className="text-3xl font-bold text-gray-900">
+                    {infrastructure.planning_likelihood_score || 0}%
+                  </p>
+                  <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                    <div
+                      className="bg-gradient-to-r from-purple-500 to-violet-600 h-2 rounded-full"
+                      style={{ width: `${infrastructure.planning_likelihood_score || 0}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Score Breakdown */}
+              {infrastructureBreakdown && (
+                <div>
+                  <h3 className="text-sm font-semibold mb-3">Score Breakdown</h3>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="bg-green-50 p-3 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Pavement</p>
+                      <p className="text-lg font-bold text-gray-900">{infrastructureBreakdown.pavement_score}</p>
+                    </div>
+                    <div className="bg-blue-50 p-3 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Road Type</p>
+                      <p className="text-lg font-bold text-gray-900">{infrastructureBreakdown.road_type_score}</p>
+                    </div>
+                    <div className="bg-yellow-50 p-3 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Lighting</p>
+                      <p className="text-lg font-bold text-gray-900">{infrastructureBreakdown.lighting_score}</p>
+                    </div>
+                    <div className="bg-orange-50 p-3 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Surface</p>
+                      <p className="text-lg font-bold text-gray-900">{infrastructureBreakdown.surface_score}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Infrastructure Details */}
+              <div>
+                <h3 className="text-sm font-semibold mb-3">Infrastructure Details</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs font-medium text-gray-600">Road Type</label>
+                    <p className="text-sm text-gray-900 mt-1 capitalize">
+                      {infrastructure.road_type || 'Not specified'}
+                    </p>
+                  </div>
+                  <div>
+                    <label className="text-xs font-medium text-gray-600">Pavement Width</label>
+                    <p className="text-sm text-gray-900 mt-1">
+                      {infrastructure.pavement_width_m ? `${infrastructure.pavement_width_m}m` : 'Not specified'}
+                    </p>
+                  </div>
+                  <div>
+                    <label className="text-xs font-medium text-gray-600">Lighting</label>
+                    <p className="text-sm text-gray-900 mt-1">
+                      {infrastructure.has_lighting ? '✓ Present' : '✗ Not present'}
+                    </p>
+                  </div>
+                  <div>
+                    <label className="text-xs font-medium text-gray-600">Shelter Type</label>
+                    <p className="text-sm text-gray-900 mt-1 capitalize">
+                      {infrastructure.shelter_type?.replace('_', ' ') || 'Not specified'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Planning & Heritage */}
+              {(infrastructure.planning_zone || infrastructure.heritage_designation) && (
+                <div>
+                  <h3 className="text-sm font-semibold mb-3">Planning & Heritage</h3>
+                  <div className="grid grid-cols-2 gap-4">
+                    {infrastructure.planning_zone && (
+                      <div>
+                        <label className="text-xs font-medium text-gray-600">Planning Zone</label>
+                        <p className="text-sm text-gray-900 mt-1">{infrastructure.planning_zone}</p>
+                      </div>
+                    )}
+                    {infrastructure.heritage_designation && (
+                      <div>
+                        <label className="text-xs font-medium text-gray-600">Heritage Designation</label>
+                        <p className="text-sm text-gray-900 mt-1">{infrastructure.heritage_designation}</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Last Surveyed */}
+              {infrastructure.last_surveyed_date && (
+                <div className="bg-gray-50 p-3 rounded-lg">
+                  <p className="text-xs text-gray-600">
+                    Last surveyed: {new Date(infrastructure.last_surveyed_date).toLocaleDateString('en-GB')}
+                    {infrastructure.surveyed_by && ` by ${infrastructure.surveyed_by}`}
+                  </p>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="text-center py-8">
+              <Building2 className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+              <p className="text-sm text-gray-600">No infrastructure data available</p>
+              <p className="text-xs text-gray-500 mt-1">
+                Infrastructure assessment will be available after data collection
+              </p>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Commercial Viability Card */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <TrendingUp className="h-5 w-5" />
+            Commercial Viability
+          </CardTitle>
+          <p className="text-sm text-muted-foreground">
+            Revenue potential and commercial attractiveness assessment
+          </p>
+        </CardHeader>
+        <CardContent>
+          {commercialViability ? (
+            <div className="space-y-6">
+              {/* Commercial Viability Score Overview */}
+              <div className="grid grid-cols-3 gap-4">
+                <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-4 rounded-lg border-l-4 border-green-500">
+                  <p className="text-xs text-gray-600 mb-1">Commercial Viability</p>
+                  <p className="text-3xl font-bold text-gray-900">
+                    {commercialViability.overall_viability_score || 0}
+                  </p>
+                  <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                    <div
+                      className="bg-gradient-to-r from-green-500 to-emerald-600 h-2 rounded-full"
+                      style={{ width: `${Math.min(100, commercialViability.overall_viability_score || 0)}%` }}
+                    />
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">
+                    {commercialViability.risk_assessment === 'low' && 'Low Risk'}
+                    {commercialViability.risk_assessment === 'medium' && 'Medium Risk'}
+                    {commercialViability.risk_assessment === 'high' && 'High Risk'}
+                    {commercialViability.risk_assessment === 'critical' && 'Critical Risk'}
+                  </p>
+                </div>
+
+                <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-4 rounded-lg border-l-4 border-blue-500">
+                  <p className="text-xs text-gray-600 mb-1">Monthly Revenue</p>
+                  <p className="text-2xl font-bold text-gray-900">
+                    €{commercialViability.recommended_monthly_rate?.toLocaleString() || 0}
+                  </p>
+                  <p className="text-xs text-gray-500 mt-1">Recommended rate</p>
+                </div>
+
+                <div className="bg-gradient-to-br from-purple-50 to-pink-50 p-4 rounded-lg border-l-4 border-purple-500">
+                  <p className="text-xs text-gray-600 mb-1">Annual Revenue</p>
+                  <p className="text-2xl font-bold text-gray-900">
+                    €{commercialViability.annual_revenue_potential?.toLocaleString() || 0}
+                  </p>
+                  <p className="text-xs text-gray-500 mt-1">Potential earnings</p>
+                </div>
+              </div>
+
+              {/* CPM and Impression Details */}
+              <div>
+                <h3 className="text-sm font-semibold mb-3">Revenue Analysis</h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="bg-gray-50 p-3 rounded-lg">
+                    <p className="text-xs text-gray-600 mb-1">CPM Rate</p>
+                    <p className="text-lg font-bold text-gray-900">
+                      €{commercialViability.final_cpm?.toFixed(2) || '0.00'}
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 p-3 rounded-lg">
+                    <p className="text-xs text-gray-600 mb-1">Monthly Impressions</p>
+                    <p className="text-lg font-bold text-gray-900">
+                      {commercialViability.total_monthly_impressions?.toLocaleString() || 0}
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 p-3 rounded-lg">
+                    <p className="text-xs text-gray-600 mb-1">ROI Estimate</p>
+                    <p className="text-lg font-bold text-gray-900">
+                      {commercialViability.roi_estimate || 0}%
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 p-3 rounded-lg">
+                    <p className="text-xs text-gray-600 mb-1">Action</p>
+                    <Badge variant={
+                      commercialViability.recommended_action === 'proceed' ? 'default' :
+                      commercialViability.recommended_action === 'review' ? 'default' : 'default'
+                    } className={
+                      commercialViability.recommended_action === 'avoid' ? 'border-red-500 text-red-700' : ''
+                    }>
+                      {commercialViability.recommended_action === 'proceed' && 'Proceed'}
+                      {commercialViability.recommended_action === 'review' && 'Review'}
+                      {commercialViability.recommended_action === 'avoid' && 'Avoid'}
+                    </Badge>
+                  </div>
+                </div>
+              </div>
+
+              {/* Traffic and Impression Data */}
+              {trafficData && (
+                <div>
+                  <h3 className="text-sm font-semibold mb-3">Traffic Analysis</h3>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="bg-blue-50 p-3 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Daily Passengers</p>
+                      <p className="text-lg font-bold text-gray-900">
+                        {trafficData.daily_passengers?.toLocaleString() || 0}
+                      </p>
+                    </div>
+                    <div className="bg-orange-50 p-3 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Vehicular Traffic</p>
+                      <p className="text-lg font-bold text-gray-900">
+                        {trafficData.vehicular_traffic?.toLocaleString() || 0}
+                      </p>
+                    </div>
+                    <div className="bg-green-50 p-3 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Daily Impressions</p>
+                      <p className="text-lg font-bold text-gray-900">
+                        {commercialViability.total_daily_impressions?.toLocaleString() || 0}
+                      </p>
+                    </div>
+                    <div className="bg-purple-50 p-3 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Dwell Time</p>
+                      <p className="text-lg font-bold text-gray-900">
+                        {trafficData.dwell_time_seconds ? Math.round(trafficData.dwell_time_seconds / 60) : 3} min
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Commercial Context */}
+              {commercialContext && (
+                <div>
+                  <h3 className="text-sm font-semibold mb-3">Commercial Context</h3>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-xs font-medium text-gray-600">Competition Level</label>
+                      <p className="text-sm text-gray-900 mt-1 capitalize">
+                        {commercialContext.competition_level || 'Not assessed'}
+                      </p>
+                    </div>
+                    <div>
+                      <label className="text-xs font-medium text-gray-600">Commercial Score</label>
+                      <p className="text-sm text-gray-900 mt-1">
+                        {commercialContext.overall_commercial_score || 0}/100
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Calculation Date */}
+              {commercialViability.calculation_date && (
+                <div className="bg-gray-50 p-3 rounded-lg">
+                  <p className="text-xs text-gray-600">
+                    Last calculated: {new Date(commercialViability.calculation_date).toLocaleDateString('en-GB')}
+                    {commercialViability.calculation_version && ` (v${commercialViability.calculation_version})`}
+                  </p>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="text-center py-8">
+              <TrendingUp className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+              <p className="text-sm text-gray-600">No commercial viability data available</p>
+              <p className="text-xs text-gray-500 mt-1">
+                Commercial assessment will be available after traffic data collection and analysis
+              </p>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Commercial Context Card */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <MapPin className="h-5 w-5" />
+            Commercial Context
+          </CardTitle>
+          <p className="text-sm text-muted-foreground">
+            Points of interest analysis and directional commercial activity
+          </p>
+        </CardHeader>
+        <CardContent>
+          {commercialContext ? (
+            <div className="space-y-6">
+              {/* POI Overview */}
+              <div>
+                <h3 className="text-sm font-semibold mb-3">Points of Interest Overview</h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="bg-green-50 p-3 rounded-lg">
+                    <p className="text-xs text-gray-600 mb-1">Total POIs</p>
+                    <p className="text-2xl font-bold text-gray-900">
+                      {commercialContext.total_pois || 0}
+                    </p>
+                  </div>
+                  <div className="bg-blue-50 p-3 rounded-lg">
+                    <p className="text-xs text-gray-600 mb-1">Commercial Score</p>
+                    <p className="text-2xl font-bold text-gray-900">
+                      {commercialContext.commercial_score || 0}/100
+                    </p>
+                  </div>
+                  <div className="bg-purple-50 p-3 rounded-lg">
+                    <p className="text-xs text-gray-600 mb-1">Competition Level</p>
+                    <Badge variant="default" className={
+                      commercialContext.competition_level === 'high' ? 'bg-red-100 text-red-800' :
+                      commercialContext.competition_level === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                      'bg-green-100 text-green-800'
+                    }>
+                      {commercialContext.competition_level || 'unknown'}
+                    </Badge>
+                  </div>
+                  <div className="bg-orange-50 p-3 rounded-lg">
+                    <p className="text-xs text-gray-600 mb-1">Footfall Potential</p>
+                    <p className="text-lg font-bold text-gray-900">
+                      {commercialContext.footfall_potential?.toLocaleString() || 0}
+                    </p>
+                    <p className="text-xs text-gray-500">daily pedestrians</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* POI by Type */}
+              {commercialContext.pois_by_type && Object.keys(commercialContext.pois_by_type).length > 0 && (
+                <div>
+                  <h3 className="text-sm font-semibold mb-3">POI Categories (within 500m)</h3>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    {commercialContext.pois_by_type &&
+                     typeof commercialContext.pois_by_type === 'object' &&
+                     Object.entries(commercialContext.pois_by_type)
+                       .sort(([, a], [, b]) => b - a)
+                       .slice(0, 9)
+                       .map(([type, count]) => (
+                        <div key={type} className="bg-gray-50 p-3 rounded-lg">
+                          <p className="text-xs text-gray-600 capitalize">{type.replace('_', ' ')}</p>
+                          <p className="text-lg font-bold text-gray-900">{count}</p>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Directional Analysis */}
+              <div>
+                <h3 className="text-sm font-semibold mb-3">Directional Commercial Activity</h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  {['N', 'S', 'E', 'W'].map(direction => {
+                    const dirData = commercialContext.directional_data?.[direction];
+                    return (
+                      <div key={direction} className="bg-gradient-to-br from-slate-50 to-slate-100 p-3 rounded-lg">
+                        <p className="text-xs text-gray-600 mb-1 text-center font-medium">{direction}</p>
+                        <p className="text-lg font-bold text-gray-900 text-center">
+                          {dirData?.poi_count || 0}
+                        </p>
+                        <p className="text-xs text-gray-500 text-center">POIs</p>
+                        <div className="w-full bg-gray-200 rounded-full h-1.5 mt-2">
+                          <div
+                            className="bg-blue-500 h-1.5 rounded-full"
+                            style={{ width: `${dirData?.commercial_score || 0}%` }}
+                          />
+                        </div>
+                        <p className="text-xs text-gray-500 text-center mt-1">
+                          {dirData?.commercial_score || 0}/100
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+                {commercialContext.analysis_insights && commercialContext.analysis_insights.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    {commercialContext.analysis_insights.slice(0, 3).map((insight, index) => (
+                      <p key={index} className="text-xs text-gray-600 flex items-start gap-2">
+                        <span className="text-blue-500 mt-1">•</span>
+                        {insight}
+                      </p>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Business Hours & Activity */}
+              {commercialContext.business_hours_score !== undefined && (
+                <div>
+                  <h3 className="text-sm font-semibold mb-3">Activity Patterns</h3>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="bg-yellow-50 p-4 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Business Hours Activity</p>
+                      <p className="text-xl font-bold text-gray-900">
+                        {commercialContext.business_hours_score}/100
+                      </p>
+                      <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div
+                          className="bg-yellow-500 h-2 rounded-full"
+                          style={{ width: `${commercialContext.business_hours_score}%` }}
+                        />
+                      </div>
+                    </div>
+                    <div className="bg-indigo-50 p-4 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Peak Activity Times</p>
+                      <div className="space-y-1 mt-2">
+                        {commercialContext.peak_flow_times &&
+                         Array.isArray(commercialContext.peak_flow_times) &&
+                         commercialContext.peak_flow_times.slice(0, 2).map((time, index) => (
+                          <Badge key={index} variant="outline" className="text-xs">
+                            {time}
+                          </Badge>
+                        )) || (
+                          <p className="text-sm text-gray-500">Analysis pending</p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Analysis Date */}
+              {commercialContext.analysis_date && (
+                <div className="bg-gray-50 p-3 rounded-lg">
+                  <p className="text-xs text-gray-600">
+                    Commercial context analyzed: {new Date(commercialContext.analysis_date).toLocaleDateString('en-GB')}
+                  </p>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="text-center py-8">
+              <MapPin className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+              <p className="text-sm text-gray-600">No commercial context data available</p>
+              <p className="text-xs text-gray-500 mt-1">
+                POI analysis will be available after location intelligence processing
+              </p>
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -519,11 +1016,16 @@ export default function BusStopDetail() {
                             <div className="flex items-center justify-between mb-3">
                               <h4 className="text-sm font-semibold text-green-900">Within 50 meters</h4>
                               <Badge className="bg-green-600">
-                                {Object.values(locationIntelligence.osm_enrichment_data.poi_counts_50m).reduce((a: number, b: any) => a + (typeof b === 'number' ? b : 0), 0)} total
+                                {locationIntelligence.osm_enrichment_data.poi_counts_50m &&
+                                 typeof locationIntelligence.osm_enrichment_data.poi_counts_50m === 'object'
+                                  ? Object.values(locationIntelligence.osm_enrichment_data.poi_counts_50m as Record<string, number>).reduce((a: number, b: any) => a + (typeof b === 'number' ? b : 0), 0)
+                                  : 0} total
                               </Badge>
                             </div>
                             <div className="grid grid-cols-4 gap-2">
-                              {Object.entries(locationIntelligence.osm_enrichment_data.poi_counts_50m).map(([key, value]) => (
+                              {locationIntelligence.osm_enrichment_data.poi_counts_50m &&
+                               typeof locationIntelligence.osm_enrichment_data.poi_counts_50m === 'object' &&
+                               Object.entries(locationIntelligence.osm_enrichment_data.poi_counts_50m as Record<string, number>).map(([key, value]) => (
                                 value > 0 && (
                                   <div key={key} className="bg-white p-2 rounded text-center">
                                     <p className="text-xs text-gray-600 capitalize">{key}</p>
@@ -541,11 +1043,16 @@ export default function BusStopDetail() {
                             <div className="flex items-center justify-between mb-3">
                               <h4 className="text-sm font-semibold text-blue-900">Within 100 meters</h4>
                               <Badge className="bg-blue-600">
-                                {Object.values(locationIntelligence.osm_enrichment_data.poi_counts_100m).reduce((a: number, b: any) => a + (typeof b === 'number' ? b : 0), 0)} total
+                                {locationIntelligence.osm_enrichment_data.poi_counts_100m &&
+                                 typeof locationIntelligence.osm_enrichment_data.poi_counts_100m === 'object'
+                                  ? Object.values(locationIntelligence.osm_enrichment_data.poi_counts_100m as Record<string, number>).reduce((a: number, b: any) => a + (typeof b === 'number' ? b : 0), 0)
+                                  : 0} total
                               </Badge>
                             </div>
                             <div className="grid grid-cols-4 gap-2">
-                              {Object.entries(locationIntelligence.osm_enrichment_data.poi_counts_100m).map(([key, value]) => (
+                              {locationIntelligence.osm_enrichment_data.poi_counts_100m &&
+                               typeof locationIntelligence.osm_enrichment_data.poi_counts_100m === 'object' &&
+                               Object.entries(locationIntelligence.osm_enrichment_data.poi_counts_100m as Record<string, number>).map(([key, value]) => (
                                 value > 0 && (
                                   <div key={key} className="bg-white p-2 rounded text-center">
                                     <p className="text-xs text-gray-600 capitalize">{key}</p>
@@ -563,11 +1070,16 @@ export default function BusStopDetail() {
                             <div className="flex items-center justify-between mb-3">
                               <h4 className="text-sm font-semibold text-yellow-900">Within 250 meters</h4>
                               <Badge className="bg-yellow-600">
-                                {Object.values(locationIntelligence.osm_enrichment_data.poi_counts_250m).reduce((a: number, b: any) => a + (typeof b === 'number' ? b : 0), 0)} total
+                                {locationIntelligence.osm_enrichment_data.poi_counts_250m &&
+                                 typeof locationIntelligence.osm_enrichment_data.poi_counts_250m === 'object'
+                                  ? Object.values(locationIntelligence.osm_enrichment_data.poi_counts_250m as Record<string, number>).reduce((a: number, b: any) => a + (typeof b === 'number' ? b : 0), 0)
+                                  : 0} total
                               </Badge>
                             </div>
                             <div className="grid grid-cols-4 gap-2">
-                              {Object.entries(locationIntelligence.osm_enrichment_data.poi_counts_250m).map(([key, value]) => (
+                              {locationIntelligence.osm_enrichment_data.poi_counts_250m &&
+                               typeof locationIntelligence.osm_enrichment_data.poi_counts_250m === 'object' &&
+                               Object.entries(locationIntelligence.osm_enrichment_data.poi_counts_250m as Record<string, number>).map(([key, value]) => (
                                 value > 0 && (
                                   <div key={key} className="bg-white p-2 rounded text-center">
                                     <p className="text-xs text-gray-600 capitalize">{key}</p>
@@ -585,11 +1097,16 @@ export default function BusStopDetail() {
                             <div className="flex items-center justify-between mb-3">
                               <h4 className="text-sm font-semibold text-purple-900">Within 500 meters</h4>
                               <Badge className="bg-purple-600">
-                                {Object.values(locationIntelligence.osm_enrichment_data.poi_counts_500m).reduce((a: number, b: any) => a + (typeof b === 'number' ? b : 0), 0)} total
+                                {locationIntelligence.osm_enrichment_data.poi_counts_500m &&
+                                 typeof locationIntelligence.osm_enrichment_data.poi_counts_500m === 'object'
+                                  ? Object.values(locationIntelligence.osm_enrichment_data.poi_counts_500m as Record<string, number>).reduce((a: number, b: any) => a + (typeof b === 'number' ? b : 0), 0)
+                                  : 0} total
                               </Badge>
                             </div>
                             <div className="grid grid-cols-4 gap-2">
-                              {Object.entries(locationIntelligence.osm_enrichment_data.poi_counts_500m).map(([key, value]) => (
+                              {locationIntelligence.osm_enrichment_data.poi_counts_500m &&
+                               typeof locationIntelligence.osm_enrichment_data.poi_counts_500m === 'object' &&
+                               Object.entries(locationIntelligence.osm_enrichment_data.poi_counts_500m as Record<string, number>).map(([key, value]) => (
                                 value > 0 && (
                                   <div key={key} className="bg-white p-2 rounded text-center">
                                     <p className="text-xs text-gray-600 capitalize">{key}</p>
@@ -612,25 +1129,41 @@ export default function BusStopDetail() {
                         <div className="bg-slate-50 p-4 rounded-lg border-l-4 border-slate-500">
                           <p className="text-xs text-gray-600 mb-1">Total Buildings</p>
                           <p className="text-2xl font-bold text-gray-900">
-                            {locationIntelligence.osm_enrichment_data.buildings.total}
+                            {locationIntelligence.osm_enrichment_data.buildings &&
+                             typeof locationIntelligence.osm_enrichment_data.buildings === 'object' &&
+                             'total' in locationIntelligence.osm_enrichment_data.buildings
+                              ? (locationIntelligence.osm_enrichment_data.buildings as any).total
+                              : 0}
                           </p>
                         </div>
                         <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
                           <p className="text-xs text-gray-600 mb-1">Residential</p>
                           <p className="text-2xl font-bold text-gray-900">
-                            {locationIntelligence.osm_enrichment_data.buildings.residential}
+                            {locationIntelligence.osm_enrichment_data.buildings &&
+                             typeof locationIntelligence.osm_enrichment_data.buildings === 'object' &&
+                             'residential' in locationIntelligence.osm_enrichment_data.buildings
+                              ? (locationIntelligence.osm_enrichment_data.buildings as any).residential
+                              : 0}
                           </p>
                         </div>
                         <div className="bg-indigo-50 p-4 rounded-lg border-l-4 border-indigo-500">
                           <p className="text-xs text-gray-600 mb-1">Commercial</p>
                           <p className="text-2xl font-bold text-gray-900">
-                            {locationIntelligence.osm_enrichment_data.buildings.commercial}
+                            {locationIntelligence.osm_enrichment_data.buildings &&
+                             typeof locationIntelligence.osm_enrichment_data.buildings === 'object' &&
+                             'commercial' in locationIntelligence.osm_enrichment_data.buildings
+                              ? (locationIntelligence.osm_enrichment_data.buildings as any).commercial
+                              : 0}
                           </p>
                         </div>
                         <div className="bg-gray-50 p-4 rounded-lg border-l-4 border-gray-500">
                           <p className="text-xs text-gray-600 mb-1">Industrial</p>
                           <p className="text-2xl font-bold text-gray-900">
-                            {locationIntelligence.osm_enrichment_data.buildings.industrial}
+                            {locationIntelligence.osm_enrichment_data.buildings &&
+                             typeof locationIntelligence.osm_enrichment_data.buildings === 'object' &&
+                             'industrial' in locationIntelligence.osm_enrichment_data.buildings
+                              ? (locationIntelligence.osm_enrichment_data.buildings as any).industrial
+                              : 0}
                           </p>
                         </div>
                       </div>
