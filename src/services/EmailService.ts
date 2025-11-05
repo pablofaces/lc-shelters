@@ -6,7 +6,8 @@ export type EmailTemplate =
   | 'architect-invitation'
   | 'task-reminder'
   | 'status-update'
-  | 'comment-mention';
+  | 'comment-mention'
+  | 'user-invitation';
 
 interface SendEmailParams {
   to: string;
@@ -218,12 +219,34 @@ export class EmailService {
   }
 
   /**
+   * Send user invitation email (magic link registration)
+   */
+  static async sendUserInvitation(params: {
+    email: string;
+    title: string;
+    firstName: string;
+    lastName: string;
+    designation: string;
+    councilName: string;
+    invitationUrl: string;
+    expiryDate: string;
+    supportUrl?: string;
+  }): Promise<EmailResponse> {
+    return this.sendEmail({
+      to: params.email,
+      template: 'user-invitation',
+      data: params,
+      // No projectId for user invitations
+    });
+  }
+
+  /**
    * Check if user has email notifications enabled for a specific type
    */
   static async checkNotificationPreference(
     userId: string,
     tenantId: string,
-    notificationType: 'status_updates' | 'task_reminders' | 'comment_mentions' | 'mayor_authorization' | 'surveyor_invitation' | 'architect_invitation'
+    notificationType: 'status_updates' | 'task_reminders' | 'comment_mentions' | 'mayor_authorization' | 'surveyor_invitation' | 'architect_invitation' | 'user_invitation'
   ): Promise<boolean> {
     try {
       const { data, error } = await supabase

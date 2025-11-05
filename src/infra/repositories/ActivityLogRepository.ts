@@ -1,4 +1,4 @@
-import { supabase } from '../supabase/client';
+import { supabase } from '@/integrations/supabase/client';
 import { Result, UserContext, ActionType, EntityType } from '../../domain/entities';
 import { IActivityLogRepository } from '../../domain/interfaces';
 import { ActivityLog } from '../../domain/entities';

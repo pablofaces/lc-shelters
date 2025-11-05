@@ -1,4 +1,4 @@
-import { supabase } from '../supabase/client';
+import { supabase } from '@/integrations/supabase/client';
 import { Result } from '../../domain/entities/types';
 import { IBusStopRepository } from '../../domain/interfaces/IBusStopRepository';
 import { BusStopRef, UserContext } from '../../domain/entities';
@@ -33,11 +33,10 @@ export class BusStopRepository implements IBusStopRepository {
         .select('*')
         .eq('tenant_id', this.context.tenantId)
         .eq('active', true)
-        .order('locality')
         .order('street_name');
 
       if (search) {
-        query = query.or(`street_name.ilike.%${search}%,locality.ilike.%${search}%`);
+        query = query.or(`street_name.ilike.%${search}%,locality.ilike.%${search}%,tm_ref.ilike.%${search}%`);
       }
 
       const { data, error } = await query;

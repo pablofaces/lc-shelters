@@ -7,7 +7,7 @@ const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
 interface EmailRequest {
   to: string
-  template: 'mayor-authorization-request' | 'surveyor-invitation' | 'architect-invitation' | 'task-reminder' | 'status-update' | 'comment-mention'
+  template: 'mayor-authorization-request' | 'surveyor-invitation' | 'architect-invitation' | 'task-reminder' | 'status-update' | 'comment-mention' | 'user-invitation'
   data: Record<string, any>
   projectId?: string
 }
@@ -37,6 +37,10 @@ const templates = {
     subject: '💬 You were mentioned in a comment - {{busStopId}}',
     from: 'Faces NGO <notifications@faces.com.mt>',
   },
+  'user-invitation': {
+    subject: '🎉 You\'re Invited to Join Faces - {{councilName}}',
+    from: 'Faces NGO <notifications@faces.com.mt>',
+  },
 }
 
 function renderTemplate(template: string, data: Record<string, any>): string {
@@ -51,19 +55,26 @@ function renderTemplate(template: string, data: Record<string, any>): string {
 }
 
 async function loadTemplate(templateName: string): Promise<string> {
-  // In production, load from storage or embed templates
-  // For now, return a basic template
-  return `
-    <!DOCTYPE html>
-    <html>
-    <head><meta charset="UTF-8"></head>
-    <body>
-      <h1>{{title}}</h1>
-      <p>{{message}}</p>
-      <a href="{{actionUrl}}">{{actionText}}</a>
-    </body>
-    </html>
-  `
+  // Try to load HTML template file
+  try {
+    const templatePath = `./templates/${templateName}.html`
+    const templateFile = await Deno.readTextFile(templatePath)
+    return templateFile
+  } catch (error) {
+    console.warn(`Template file not found for ${templateName}, using fallback`)
+    // Fallback basic template
+    return `
+      <!DOCTYPE html>
+      <html>
+      <head><meta charset="UTF-8"></head>
+      <body>
+        <h1>{{title}}</h1>
+        <p>{{message}}</p>
+        <a href="{{actionUrl}}">{{actionText}}</a>
+      </body>
+      </html>
+    `
+  }
 }
 
 serve(async (req) => {

@@ -29,7 +29,7 @@ import {
   Map as MapIcon,
   Info
 } from "lucide-react"
-import { supabase } from "@/infra/supabase/client"
+import { supabase } from "@/integrations/supabase/client"
 import { InvitationValidationResult, TreeSurveyData, SurveyFile, SurveyPhoto } from "@/domain/entities/surveyor"
 import { GISSurveyUpload } from "@/components/project/GISSurveyUpload"
 

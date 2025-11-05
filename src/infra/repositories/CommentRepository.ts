@@ -1,4 +1,4 @@
-import { supabase } from '../supabase/client';
+import { supabase } from '@/integrations/supabase/client';
 import { Result } from '../../domain/entities/types';
 import { ProjectComment, UserContext } from '../../domain/entities';
 import { parseMentions, createMentionRecords } from '../../utils/mentionParser';

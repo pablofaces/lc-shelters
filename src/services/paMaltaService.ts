@@ -1,4 +1,4 @@
-import { supabase } from '@/infra/supabase/client'
+import { supabase } from '@/integrations/supabase/client'
 
 export interface PAZoningData {
   in_uca: boolean

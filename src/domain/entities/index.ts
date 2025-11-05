@@ -83,6 +83,9 @@ export interface Project extends BaseEntity {
   planning_submitted_date?: string;   // When PA was submitted
   planning_decision_date?: string;    // When decision was received
   preliminary_photo_id?: string;      // Reference to the document (photo) used for preliminary evaluation
+  architect_invitation_id?: string;   // Link to architect_invitations table (Milestone 3)
+  technical_pack_id?: string;         // Link to technical_packs table (Milestone 3)
+  dno_application_id?: string;        // Link to dno_applications table (Milestone 3)
   version: number;
   created_by: string;
   completed_at?: string;

@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { useAuth } from "@/hooks/useAuth"
 import { TenantSelector } from "@/components/auth/TenantSelector"
 import { NotificationCenter } from "@/components/notifications/NotificationCenter"
+import { UserMenu } from "@/components/layout/UserMenu"
 
 export function Header() {
   const { user, signOut } = useAuth()
@@ -47,17 +48,12 @@ export function Header() {
         </nav>
 
         {/* Right Section */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           {user ? (
             <>
-              <span className="hidden md:inline text-sm text-gray-400">
-                {user.email}
-              </span>
               <TenantSelector />
               <NotificationCenter />
-              <Button variant="secondary" onClick={handleSignOut}>
-                Logout
-              </Button>
+              <UserMenu />
             </>
           ) : (
             <Button onClick={() => navigate("/login")}>Login</Button>

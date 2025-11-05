@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
-import { supabase } from '../../infra/supabase/client';
+import { supabase } from '@/integrations/supabase/client';
 import { AuthService } from '../../domain/services/AuthService';
 import type { User, Session } from '@supabase/supabase-js';
 

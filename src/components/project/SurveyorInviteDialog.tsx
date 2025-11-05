@@ -17,7 +17,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Mail, AlertCircle, CheckCircle2, ExternalLink, MapPin, Navigation, Camera, FileText } from "lucide-react"
 import { useBusStop } from "@/hooks/useBusStops"
 import { useProjectDocuments } from "@/hooks/useDocuments"
-import { supabase } from "@/infra/supabase/client"
+import { supabase } from "@/integrations/supabase/client"
 
 interface SurveyorInviteDialogProps {
   open: boolean

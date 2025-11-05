@@ -1,4 +1,4 @@
-import { supabase } from '../supabase/client';
+import { supabase } from '@/integrations/supabase/client';
 import { Result, DocumentCategory } from '../../domain/entities/types';
 import { IDocumentRepository } from '../../domain/interfaces/IDocumentRepository';
 import { Document, DocumentVersion, UserContext } from '../../domain/entities';

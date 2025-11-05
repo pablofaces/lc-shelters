@@ -1,4 +1,4 @@
-import { supabase } from '../supabase/client';
+import { supabase } from '@/integrations/supabase/client';
 import { Result, ProjectStatus } from '../../domain/entities/types';
 import { IProjectRepository } from '../../domain/interfaces/IProjectRepository';
 import { Project, ProgressLog, UserContext } from '../../domain/entities';

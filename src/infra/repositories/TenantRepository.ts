@@ -1,4 +1,4 @@
-import { supabase } from '../supabase/client';
+import { supabase } from '@/integrations/supabase/client';
 import { Result } from '../../domain/entities/types';
 import { ITenantRepository } from '../../domain/interfaces/ITenantRepository';
 import { Tenant, TenantMember, UserContext } from '../../domain/entities';

@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useState, useEffect } from "react"
 import { PageLayout } from "@/components/layout/PageLayout"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -7,9 +8,73 @@ import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { Switch } from "@/components/ui/switch"
 import { useTenant } from "@/hooks/useTenant"
+import { supabase } from "@/integrations/supabase/client"
+import { CheckCircle2, AlertCircle, HelpCircle, ArrowRight } from "lucide-react"
+import { Link } from "react-router-dom"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 
 export default function AdminSettings() {
   const { currentTenant } = useTenant()
+  const [emailFromAddress, setEmailFromAddress] = useState('')
+  const [emailFromName, setEmailFromName] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
+
+  // Load current settings
+  useEffect(() => {
+    loadEmailSettings()
+  }, [])
+
+  const loadEmailSettings = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('system_settings')
+        .select('setting_key, setting_value')
+        .in('setting_key', ['email_from_address', 'email_from_name'])
+
+      if (error) throw error
+
+      data?.forEach(setting => {
+        if (setting.setting_key === 'email_from_address') {
+          setEmailFromAddress(setting.setting_value)
+        } else if (setting.setting_key === 'email_from_name') {
+          setEmailFromName(setting.setting_value)
+        }
+      })
+    } catch (error) {
+      console.error('Error loading email settings:', error)
+    }
+  }
+
+  const saveEmailSettings = async () => {
+    setLoading(true)
+    setMessage(null)
+
+    try {
+      // Update email_from_address
+      const { error: error1 } = await supabase.rpc('update_system_setting', {
+        p_setting_key: 'email_from_address',
+        p_setting_value: emailFromAddress
+      })
+
+      if (error1) throw error1
+
+      // Update email_from_name
+      const { error: error2 } = await supabase.rpc('update_system_setting', {
+        p_setting_key: 'email_from_name',
+        p_setting_value: emailFromName
+      })
+
+      if (error2) throw error2
+
+      setMessage({ type: 'success', text: 'Email settings saved successfully!' })
+    } catch (error) {
+      console.error('Error saving email settings:', error)
+      setMessage({ type: 'error', text: 'Failed to save email settings' })
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <PageLayout>
@@ -49,6 +114,58 @@ export default function AdminSettings() {
               />
             </div>
             <Button>Save Changes</Button>
+          </CardContent>
+        </Card>
+
+        {/* Email Settings */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Email Settings</CardTitle>
+            <CardDescription>
+              Configure the default sender email for system notifications
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {message && (
+              <Alert variant={message.type === 'success' ? 'default' : 'default'}>
+                {message.type === 'success' ? (
+                  <CheckCircle2 className="h-4 w-4 text-green-600" />
+                ) : (
+                  <AlertCircle className="h-4 w-4 text-red-600" />
+                )}
+                <AlertDescription className={message.type === 'success' ? 'text-green-600' : 'text-red-600'}>
+                  {message.text}
+                </AlertDescription>
+              </Alert>
+            )}
+            <div className="space-y-2">
+              <Label htmlFor="email-from-name">From Name</Label>
+              <Input
+                id="email-from-name"
+                value={emailFromName}
+                onChange={(e) => setEmailFromName(e.target.value)}
+                placeholder="Faces NGO"
+              />
+              <p className="text-sm text-muted-foreground">
+                The name that will appear as the sender in emails
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email-from-address">From Email Address</Label>
+              <Input
+                id="email-from-address"
+                type="email"
+                value={emailFromAddress}
+                onChange={(e) => setEmailFromAddress(e.target.value)}
+                placeholder="planning@faces.mt"
+              />
+              <p className="text-sm text-muted-foreground">
+                Must be a verified domain in Resend (e.g., planning@faces.mt)
+              </p>
+            </div>
+            <Button onClick={saveEmailSettings} disabled={loading}>
+              {loading ? 'Saving...' : 'Save Email Settings'}
+            </Button>
           </CardContent>
         </Card>
 
@@ -132,15 +249,42 @@ export default function AdminSettings() {
           </CardContent>
         </Card>
 
+        {/* Admin Tools */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Admin Tools</CardTitle>
+            <CardDescription>
+              Manage platform content and settings
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link
+              to="/app/admin/faq"
+              className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <HelpCircle className="h-5 w-5 text-muted-foreground" />
+                <div>
+                  <p className="font-medium">FAQ Management</p>
+                  <p className="text-sm text-muted-foreground">
+                    Manage help center questions and answers
+                  </p>
+                </div>
+              </div>
+              <ArrowRight className="h-5 w-5 text-muted-foreground" />
+            </Link>
+          </CardContent>
+        </Card>
+
         {/* Danger Zone */}
         <Card className="border-red-200">
           <CardHeader>
             <CardTitle className="text-red-600">Danger Zone</CardTitle>
             <CardDescription>
-              Irreversible actions that require caution
+              Irreversible and destructive actions
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent>
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-medium">Delete Organization</p>

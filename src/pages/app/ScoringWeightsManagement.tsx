@@ -22,7 +22,7 @@ import {
   CheckCircle,
   Info
 } from "lucide-react"
-import { supabase } from '@/infra/supabase/client'
+import { supabase } from '@/integrations/supabase/client'
 
 interface ScoringWeight {
   algorithm_type: 'council' | 'faces'

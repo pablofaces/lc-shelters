@@ -12,7 +12,8 @@ import {
   CheckSquare,
   BarChart3,
   Archive,
-  Sliders
+  Sliders,
+  HelpCircle
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useTenant } from "@/hooks/useTenant"
@@ -43,6 +44,7 @@ export function Sidebar({ isAdmin = false, className }: SidebarProps) {
     { label: "Tasks", href: "/app/tasks", icon: CheckSquare },
     { label: "Analytics", href: "/app/analytics", icon: BarChart3 },
     { label: "Documents", href: "/app/documents", icon: FileText },
+    { label: "Help", href: "/app/help", icon: HelpCircle },
     { label: "Users", href: "/app/admin/users", icon: Users, adminOnly: true },
     { label: "Settings", href: "/app/admin/settings", icon: Settings, adminOnly: true },
   ]

@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { AuthService } from '../../domain/services/AuthService';
-import { supabase } from '../../infra/supabase/client';
+import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '../../hooks/useAuth';
 
 interface Tenant {

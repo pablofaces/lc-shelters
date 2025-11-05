@@ -6,12 +6,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Separator } from "@/components/ui/separator"
-import { ArrowLeft, FileText, Clock, Upload, RefreshCw, Download, MessageSquare, CheckCircle2, CheckSquare, Eye, EyeOff, ImageIcon } from "lucide-react"
+import { ArrowLeft, FileText, Clock, Upload, RefreshCw, Download, MessageSquare, CheckCircle2, CheckSquare, Eye, EyeOff, ImageIcon, Zap } from "lucide-react"
 import { useProject, useProjectTimeline, useTransitionProjectStatus, useDeleteProject, useSurveyorInvitation } from "@/hooks/useProjects"
 import { useProjectDocuments } from "@/hooks/useDocuments"
 import { useDocumentUpload, useDocumentDownload } from "@/hooks/useDocumentUpload"
 import { useProjectActivityLog } from "@/hooks/useActivityLog"
 import { useProjectComments } from "@/hooks/useComments"
+import { useSiteIntelligence } from "@/hooks/useIntelligence"
 import { LoadingSpinner } from "@/components/ui/loading-spinner"
 import { ErrorState } from "@/components/ui/error-state"
 import { StatusTransitionDialog } from "@/components/project/StatusTransitionDialog"
@@ -20,6 +21,14 @@ import { SurveyorInviteDialog } from "@/components/project/SurveyorInviteDialog"
 import { SurveyUploadDialog } from "@/components/project/SurveyUploadDialog"
 import { SurveyInvitationStatus } from "@/components/project/SurveyInvitationStatus"
 import { ExtensionRequestCard } from "@/components/project/ExtensionRequestCard"
+import { TechnicalPackPrepareDialog } from "@/components/project/TechnicalPackPrepareDialog"
+import { ArchitectInvitationStatus } from "@/components/project/ArchitectInvitationStatus"
+import { PADraftEvaluationCard } from "@/components/project/PADraftEvaluationCard"
+import { DNOApplicationDialog } from "@/components/project/DNOApplicationDialog"
+import { InstallationScheduleDialog } from "@/components/project/InstallationScheduleDialog"
+import { InstallationProgressCard } from "@/components/project/InstallationProgressCard"
+import { CompletionChecklistDialog } from "@/components/project/CompletionChecklistDialog"
+import { MilestoneProgressBar } from "@/components/project/MilestoneProgressBar"
 import { DocumentUploadDialog } from "@/components/project/DocumentUploadDialog"
 import { DocumentsSection } from "@/components/project/DocumentsSection"
 import { AddCommentDialog } from "@/components/project/AddCommentDialog"
@@ -28,9 +37,10 @@ import { TimelineHierarchy } from "@/components/project/TimelineHierarchy"
 import { CommentsSection } from "@/components/project/CommentsSection"
 import { ProjectReminders } from "@/components/project/ProjectReminders"
 import { PAZoningInfo } from "@/components/project/PAZoningInfo"
+import { SiteIntelligenceCard } from "@/components/intelligence"
 import { useToast } from "@/hooks/use-toast"
 import { ProjectStatus, DocumentCategory } from "@/domain/entities/types"
-import { supabase } from "@/infra/supabase/client"
+import { supabase } from "@/integrations/supabase/client"
 import { useTenant } from "@/hooks/useTenant"
 import { useAuth } from "@/hooks/useAuth"
 import { ProjectRepository } from "@/infra/repositories/ProjectRepository"
@@ -46,6 +56,10 @@ export default function ProjectDetail() {
   const [eligibilityReviewDialogOpen, setEligibilityReviewDialogOpen] = React.useState(false)
   const [surveyUploadDialogOpen, setSurveyUploadDialogOpen] = React.useState(false)
   const [surveyorInviteDialogOpen, setSurveyorInviteDialogOpen] = React.useState(false)
+  const [technicalPackDialogOpen, setTechnicalPackDialogOpen] = React.useState(false)
+  const [dnoApplicationDialogOpen, setDNOApplicationDialogOpen] = React.useState(false)
+  const [installationScheduleDialogOpen, setInstallationScheduleDialogOpen] = React.useState(false)
+  const [completionChecklistDialogOpen, setCompletionChecklistDialogOpen] = React.useState(false)
   const [commentDialogOpen, setCommentDialogOpen] = React.useState(false)
   const [replyToEntryId, setReplyToEntryId] = React.useState<string | undefined>()
   const [contextReferenceId, setContextReferenceId] = React.useState<string | undefined>()
@@ -59,6 +73,7 @@ export default function ProjectDetail() {
   const { data: activityLog, isLoading: activityLogLoading, error: activityLogError } = useProjectActivityLog(id)
   const { data: comments, isLoading: commentsLoading, error: commentsError } = useProjectComments(id)
   const { data: surveyorInvitation } = useSurveyorInvitation(id)
+  const { data: intelligence, isLoading: intelligenceLoading } = useSiteIntelligence((project as any)?.bus_stop_id)
   const transitionStatus = useTransitionProjectStatus()
   const uploadDocument = useDocumentUpload()
   const downloadDocument = useDocumentDownload()
@@ -433,19 +448,38 @@ export default function ProjectDetail() {
     <PageLayout>
       <div className="space-y-6">
         {/* Header */}
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" onClick={() => navigate("/app/projects")}>
-            <ArrowLeft className="h-4 w-4" />
-          </Button>
-          <div className="flex-1">
-            <h1 className="text-3xl font-bold">{(project as any).bus_stop?.street_name || `Application ${project.id.slice(0, 8)}`}</h1>
-            <p className="text-muted-foreground mt-1">
-              Bus Stop: {(project as any).bus_stop?.tm_ref || 'N/A'} - {(project as any).bus_stop?.locality || 'Unknown'}
-            </p>
+        <div className="space-y-4">
+          <div className="flex items-center gap-4">
+            <Button variant="ghost" size="icon" onClick={() => navigate("/app/projects")}>
+              <ArrowLeft className="h-4 w-4" />
+            </Button>
+            <div className="flex-1">
+              <h1 className="text-3xl font-bold">{(project as any).bus_stop?.street_name || `Application ${project.id.slice(0, 8)}`}</h1>
+              <p className="text-muted-foreground mt-1">
+                Bus Stop: {(project as any).bus_stop?.tm_ref || 'N/A'} - {(project as any).bus_stop?.locality || 'Unknown'}
+              </p>
+            </div>
+            <Badge className="bg-gray-400 text-white">
+              {project.status.replace(/_/g, " ")}
+            </Badge>
           </div>
-          <Badge className="bg-gray-400 text-white">
-            {project.status.replace(/_/g, " ")}
-          </Badge>
+
+          {/* Milestone Progress Bar */}
+          <Card className="bg-gradient-to-r from-blue-50 to-indigo-50">
+            <CardContent className="py-4">
+              <MilestoneProgressBar
+                status={project.status}
+                showLabels={true}
+                interactive={false}
+                dates={{
+                  applicationDate: project.created_at,
+                  surveyCompletedDate: project.survey_requested_date,
+                  paApprovedDate: project.planning_submitted_date,
+                  completedDate: project.completed_at
+                }}
+              />
+            </CardContent>
+          </Card>
         </div>
 
         <Tabs defaultValue="overview" className="w-full">
@@ -571,17 +605,6 @@ export default function ProjectDetail() {
                         <PAZoningInfo zoningData={(project.eligibility as any).pa_zoning} showDetails={true} />
                       </>
                     )}
-
-                    {/* Show raw JSON if there are additional fields */}
-                    {Object.keys(project.eligibility).length > 6 && (
-                      <>
-                        <Separator className="my-4" />
-                        <h5 className="font-medium mb-2">Additional Data</h5>
-                        <pre className="text-sm bg-muted p-3 rounded-md overflow-auto">
-                          {JSON.stringify(project.eligibility, null, 2)}
-                        </pre>
-                      </>
-                    )}
                   </div>
                 )}
 
@@ -594,8 +617,26 @@ export default function ProjectDetail() {
                     </pre>
                   </div>
                 )}
+              </CardContent>
+            </Card>
 
-                {/* Site Photo */}
+            {/* Location Intelligence */}
+            {intelligence && !intelligenceLoading && (
+              <SiteIntelligenceCard 
+                intelligence={intelligence}
+                showDetails={true}
+              />
+            )}
+
+            {/* Site Photo */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Site Photo</CardTitle>
+                <CardDescription>
+                  Upload a photo of the proposed site for preliminary evaluation
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
                 <div>
                   <h4 className="font-semibold mb-3">Site Photo</h4>
                   {documents && documents.filter(doc => doc.category === 'photos').length > 0 ? (
@@ -839,6 +880,56 @@ export default function ProjectDetail() {
             {/* Extension Requests - Show when there are pending extension requests */}
             {/* TODO: Add extension requests section */}
 
+            {/* Architect Invitation Status - Show when architect is invited or working */}
+            {project.architect_invitation_id && (
+              <ArchitectInvitationStatus
+                projectId={project.id}
+                onResendInvitation={() => {
+                  toast({
+                    title: "Resend Invitation",
+                    description: "Architect invitation resent successfully",
+                  })
+                }}
+                onCancelInvitation={() => {
+                  toast({
+                    title: "Cancel Invitation",
+                    description: "Architect invitation cancelled",
+                  })
+                }}
+                onViewSubmission={() => {
+                  toast({
+                    title: "View Submission",
+                    description: "Navigate to architect submission",
+                  })
+                }}
+              />
+            )}
+
+            {/* PA Draft Evaluation - Show when architect has submitted draft */}
+            {project.architect_invitation_id && project.status === 'ARCHITECT_DRAFT_SUBMITTED' && (
+              <PADraftEvaluationCard
+                projectId={project.id}
+                architectInvitationId={project.architect_invitation_id}
+                onEvaluationComplete={() => {
+                  refetch()
+                  toast({
+                    title: "Evaluation Complete",
+                    description: "PA draft evaluation has been submitted",
+                  })
+                }}
+              />
+            )}
+
+            {/* Installation Progress - Show when installation is scheduled or in progress */}
+            {(project.status === 'INSTALL_SCHEDULED' || 
+              project.status === 'INSTALL_IN_PROGRESS' || 
+              project.status === 'INSTALLED') && (
+              <InstallationProgressCard
+                projectId={project.id}
+                onProgressUpdate={() => refetch()}
+              />
+            )}
+
             {/* Actions */}
             <Card>
               <CardHeader>
@@ -857,13 +948,53 @@ export default function ProjectDetail() {
                       Review Application
                     </Button>
                     {project.status === 'SURVEY_COMPLETED' && (
+                      <>
+                        <Button
+                          variant="default"
+                          onClick={() => navigate(`/app/projects/${project.id}/survey-evaluation`)}
+                          className="gap-2 bg-blue-600 hover:bg-blue-700"
+                        >
+                          <CheckCircle2 className="h-4 w-4" />
+                          Site Evaluation
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          onClick={() => setTechnicalPackDialogOpen(true)}
+                          className="gap-2"
+                        >
+                          <FileText className="h-4 w-4" />
+                          Prepare Technical Pack
+                        </Button>
+                      </>
+                    )}
+                    {(project.status === 'PA_APPROVED' || project.status === 'PA_APPROVED_WITH_CONDITIONS') && (
+                      <>
+                        <Button
+                          variant="secondary"
+                          onClick={() => setDNOApplicationDialogOpen(true)}
+                          className="gap-2"
+                        >
+                          <Zap className="h-4 w-4" />
+                          DNO Application
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          onClick={() => setInstallationScheduleDialogOpen(true)}
+                          className="gap-2"
+                        >
+                          <Calendar className="h-4 w-4" />
+                          Schedule Installation
+                        </Button>
+                      </>
+                    )}
+                    {project.status === 'INSTALLED' && (
                       <Button
                         variant="default"
-                        onClick={() => navigate(`/app/projects/${project.id}/survey-evaluation`)}
-                        className="gap-2 bg-blue-600 hover:bg-blue-700"
+                        onClick={() => setCompletionChecklistDialogOpen(true)}
+                        className="gap-2 bg-green-600 hover:bg-green-700"
                       >
                         <CheckCircle2 className="h-4 w-4" />
-                        Site Evaluation
+                        Complete Project
                       </Button>
                     )}
                   </>
@@ -1478,6 +1609,62 @@ export default function ProjectDetail() {
           preliminaryPhotoId={project.preliminary_photo_id}
           onInvite={handleSurveyorInvite}
           loading={false}
+        />
+
+        {/* Technical Pack Prepare Dialog */}
+        <TechnicalPackPrepareDialog
+          open={technicalPackDialogOpen}
+          onOpenChange={setTechnicalPackDialogOpen}
+          projectId={id || ""}
+          onPackPrepared={() => {
+            refetch()
+            toast({
+              title: "Technical Package Prepared",
+              description: "The technical package has been sent to the tenant for review.",
+            })
+          }}
+        />
+
+        {/* DNO Application Dialog */}
+        <DNOApplicationDialog
+          open={dnoApplicationDialogOpen}
+          onOpenChange={setDNOApplicationDialogOpen}
+          projectId={id || ""}
+          onDNOSubmitted={() => {
+            refetch()
+            toast({
+              title: "DNO Application Submitted",
+              description: "The DNO application has been submitted to Enemalta.",
+            })
+          }}
+        />
+
+        {/* Installation Schedule Dialog */}
+        <InstallationScheduleDialog
+          open={installationScheduleDialogOpen}
+          onOpenChange={setInstallationScheduleDialogOpen}
+          projectId={id || ""}
+          onScheduled={() => {
+            refetch()
+            toast({
+              title: "Installation Scheduled",
+              description: "Installation has been scheduled successfully.",
+            })
+          }}
+        />
+
+        {/* Completion Checklist Dialog */}
+        <CompletionChecklistDialog
+          open={completionChecklistDialogOpen}
+          onOpenChange={setCompletionChecklistDialogOpen}
+          projectId={id || ""}
+          onComplete={() => {
+            refetch()
+            toast({
+              title: "Project Completed!",
+              description: "The project has been marked as complete.",
+            })
+          }}
         />
 
         {/* Delete Confirmation Dialog */}
