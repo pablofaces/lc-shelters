@@ -20,10 +20,10 @@ export function PageLayout({ children }: PageLayoutProps) {
     <div className="min-h-screen flex flex-col w-full">
       <Header />
       
-      <div className="flex flex-1">
+      <div className="flex flex-1 overflow-auto">
         {isAuthenticated && <Sidebar isAdmin={isAdmin} />}
         
-        <main className={`flex-1 p-6 md:p-8 max-w-7xl ${isAuthenticated ? 'md:ml-60' : ''}`}>
+        <main className={`flex-1 p-6 md:p-8 max-w-7xl overflow-y-auto ${isAuthenticated ? 'md:ml-60' : ''}`}>
           {children}
         </main>
       </div>

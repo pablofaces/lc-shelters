@@ -2,6 +2,7 @@ import * as React from "react"
 import { useNavigate } from "react-router-dom"
 import { Folder, MapPin, Calendar, User, MoreVertical } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { SkeletonApplicationCard } from "@/components/ui/skeleton-card"
 
 interface Application {
   id: string
@@ -51,16 +52,10 @@ export function ApplicationWindow({ applications, isLoading, title = "Recent App
 
   if (isLoading) {
     return (
-      <div className="bg-white border border-gray-200">
-        <div className="px-5 py-4 border-b border-gray-200">
-          <div className="flex items-center gap-2">
-            <Folder className="h-4 w-4 text-gray-700" />
-            <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
-          </div>
-        </div>
-        <div className="p-5">
-          <div className="text-sm text-gray-500">Loading applications...</div>
-        </div>
+      <div className="space-y-3">
+        <SkeletonApplicationCard />
+        <SkeletonApplicationCard />
+        <SkeletonApplicationCard />
       </div>
     )
   }

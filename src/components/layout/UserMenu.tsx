@@ -69,20 +69,25 @@ export function UserMenu() {
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-64" align="end" forceMount>
+      <DropdownMenuContent className="w-64 bg-white" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
             <p className="text-sm font-medium leading-none">
-              {currentTenant?.first_name && currentTenant?.last_name
-                ? `${currentTenant.first_name} ${currentTenant.last_name}`
+              {user.user_metadata?.first_name && user.user_metadata?.last_name
+                ? `${user.user_metadata.first_name} ${user.user_metadata.last_name}`
                 : user.email}
             </p>
             <p className="text-xs leading-none text-muted-foreground">
               {user.email}
             </p>
             {currentTenant?.role && (
-              <p className="text-xs leading-none text-muted-foreground mt-1">
+              <p className="text-xs leading-none text-muted-foreground">
                 {currentTenant.role.replace(/_/g, ' ')}
+              </p>
+            )}
+            {currentTenant?.tenant_name && (
+              <p className="text-xs  text-blue-600 font-medium">
+                {currentTenant.tenant_name}
               </p>
             )}
           </div>

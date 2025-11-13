@@ -1,0 +1,22 @@
+-- Batch 1: Upload Demographics Data (Localities 1-20)
+
+UPDATE nso_locality_data SET age_0_14_pct=13.29,age_15_24_pct=10.19,age_25_44_pct=35.59,age_45_64_pct=23.45,age_65_plus_pct=17.48,maltese_pct=79.96,foreign_pct=20.04,male_pct=51.66,female_pct=48.34 WHERE locality='Birkirkara';
+UPDATE nso_locality_data SET age_0_14_pct=11.96,age_15_24_pct=15.76,age_25_44_pct=32.40,age_45_64_pct=24.50,age_65_plus_pct=15.38,maltese_pct=71.08,foreign_pct=28.92,male_pct=57.84,female_pct=42.16 WHERE locality='Birżebbuġa';
+UPDATE nso_locality_data SET age_0_14_pct=11.95,age_15_24_pct=11.02,age_25_44_pct=26.75,age_45_64_pct=25.31,age_65_plus_pct=24.97,maltese_pct=90.61,foreign_pct=9.39,male_pct=51.33,female_pct=48.67 WHERE locality='Bormla';
+UPDATE nso_locality_data SET age_0_14_pct=8.97,age_15_24_pct=8.82,age_25_44_pct=28.16,age_45_64_pct=24.53,age_65_plus_pct=29.52,maltese_pct=82.52,foreign_pct=17.48,male_pct=50.23,female_pct=49.77 WHERE locality='Floriana';
+UPDATE nso_locality_data SET age_0_14_pct=13.17,age_15_24_pct=8.66,age_25_44_pct=28.78,age_45_64_pct=26.65,age_65_plus_pct=22.74,maltese_pct=81.66,foreign_pct=18.34,male_pct=51.75,female_pct=48.25 WHERE locality='Għajnsielem and Comino';
+UPDATE nso_locality_data SET age_0_14_pct=8.49,age_15_24_pct=9.69,age_25_44_pct=22.42,age_45_64_pct=27.78,age_65_plus_pct=31.62,maltese_pct=86.64,foreign_pct=13.36,male_pct=50.91,female_pct=49.09 WHERE locality='Il-Birgu';
+UPDATE nso_locality_data SET age_0_14_pct=13.55,age_15_24_pct=9.93,age_25_44_pct=33.22,age_45_64_pct=22.92,age_65_plus_pct=20.37,maltese_pct=86.98,foreign_pct=13.02,male_pct=50.31,female_pct=49.69 WHERE locality='Il-Fgura';
+UPDATE nso_locality_data SET age_0_14_pct=13.72,age_15_24_pct=9.98,age_25_44_pct=30.52,age_45_64_pct=26.78,age_65_plus_pct=19.00,maltese_pct=85.80,foreign_pct=14.20,male_pct=50.48,female_pct=49.52 WHERE locality='Il-Fontana';
+UPDATE nso_locality_data SET age_0_14_pct=13.41,age_15_24_pct=8.49,age_25_44_pct=32.89,age_45_64_pct=24.71,age_65_plus_pct=20.50,maltese_pct=93.03,foreign_pct=6.97,male_pct=50.39,female_pct=49.61 WHERE locality='Il-Gudja';
+UPDATE nso_locality_data SET age_0_14_pct=8.19,age_15_24_pct=8.24,age_25_44_pct=46.70,age_45_64_pct=19.35,age_65_plus_pct=17.52,maltese_pct=47.72,foreign_pct=52.28,male_pct=54.19,female_pct=45.81 WHERE locality='Il-Gżira';
+UPDATE nso_locality_data SET age_0_14_pct=11.76,age_15_24_pct=9.37,age_25_44_pct=30.11,age_45_64_pct=28.66,age_65_plus_pct=20.10,maltese_pct=89.95,foreign_pct=10.05,male_pct=52.11,female_pct=47.89 WHERE locality='Il-Kalkara';
+UPDATE nso_locality_data SET age_0_14_pct=11.78,age_15_24_pct=11.94,age_25_44_pct=33.10,age_45_64_pct=20.63,age_65_plus_pct=22.55,maltese_pct=73.79,foreign_pct=26.21,male_pct=57.57,female_pct=42.43 WHERE locality='Il-Marsa';
+UPDATE nso_locality_data SET age_0_14_pct=13.70,age_15_24_pct=9.19,age_25_44_pct=33.39,age_45_64_pct=26.45,age_65_plus_pct=17.28,maltese_pct=72.31,foreign_pct=27.69,male_pct=51.51,female_pct=48.49 WHERE locality='Il-Mellieħa';
+UPDATE nso_locality_data SET age_0_14_pct=14.54,age_15_24_pct=9.91,age_25_44_pct=33.41,age_45_64_pct=24.67,age_65_plus_pct=17.48,maltese_pct=87.86,foreign_pct=12.14,male_pct=50.03,female_pct=49.97 WHERE locality='Il-Mosta';
+UPDATE nso_locality_data SET age_0_14_pct=12.42,age_15_24_pct=11.31,age_25_44_pct=30.76,age_45_64_pct=30.17,age_65_plus_pct=15.35,maltese_pct=63.74,foreign_pct=36.26,male_pct=53.13,female_pct=46.87 WHERE locality='Il-Munxar';
+UPDATE nso_locality_data SET age_0_14_pct=12.26,age_15_24_pct=9.26,age_25_44_pct=26.65,age_45_64_pct=28.39,age_65_plus_pct=23.43,maltese_pct=81.04,foreign_pct=18.96,male_pct=51.52,female_pct=48.48 WHERE locality='Il-Qala';
+UPDATE nso_locality_data SET age_0_14_pct=16.30,age_15_24_pct=8.55,age_25_44_pct=33.55,age_45_64_pct=23.25,age_65_plus_pct=18.36,maltese_pct=93.87,foreign_pct=6.13,male_pct=50.86,female_pct=49.14 WHERE locality='Il-Qrendi';
+UPDATE nso_locality_data SET age_0_14_pct=11.19,age_15_24_pct=9.24,age_25_44_pct=33.66,age_45_64_pct=23.14,age_65_plus_pct=22.76,maltese_pct=75.80,foreign_pct=24.20,male_pct=52.99,female_pct=47.01 WHERE locality='Il-Ħamrun';
+UPDATE nso_locality_data SET age_0_14_pct=12.42,age_15_24_pct=9.41,age_25_44_pct=25.92,age_45_64_pct=26.43,age_65_plus_pct=25.81,maltese_pct=85.86,foreign_pct=14.14,male_pct=51.85,female_pct=48.15 WHERE locality='In-Nadur';
+UPDATE nso_locality_data SET age_0_14_pct=15.57,age_15_24_pct=9.87,age_25_44_pct=31.82,age_45_64_pct=25.87,age_65_plus_pct=16.87,maltese_pct=84.27,foreign_pct=15.73,male_pct=50.02,female_pct=49.98 WHERE locality='In-Naxxar';

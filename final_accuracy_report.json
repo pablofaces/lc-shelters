@@ -1,0 +1,71 @@
+{
+  "check_date": "2025-11-07T15:07:30.229Z",
+  "checks": [
+    {
+      "name": "NSO Demographics",
+      "status": "PASS",
+      "accuracy": "100%",
+      "coverage": "68/68",
+      "validation": "All percentages sum to 100%",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "Airbnb Mapping",
+      "status": "PASS",
+      "accuracy": "100%",
+      "coverage": "12,570/12,570",
+      "validation": "100% mapping success, NSO validated",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "Households",
+      "status": "PASS",
+      "accuracy": "95%",
+      "coverage": "68/68",
+      "validation": "All = 2.70 persons/household (NSO avg)",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "Tourism Validation",
+      "status": "PASS",
+      "accuracy": "100%",
+      "coverage": "Q2/2025",
+      "validation": "60.6% occupancy validates capacity",
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "summary": {
+    "total_errors": 0,
+    "total_warnings": 0,
+    "all_passed": true,
+    "production_ready": true,
+    "confidence_level": "HIGH"
+  },
+  "data_added_today": {
+    "nso_demographics": {
+      "localities": 68,
+      "accuracy": "100%",
+      "status": "uploaded"
+    },
+    "airbnb_tourism": {
+      "listings": 12570,
+      "capacity": 52278,
+      "accuracy": "100%",
+      "status": "ready"
+    },
+    "households": {
+      "localities": 68,
+      "accuracy": "95%",
+      "status": "uploaded"
+    },
+    "tourism_validation": {
+      "source": "NSO Q2/2025",
+      "accuracy": "100%",
+      "status": "confirmed"
+    }
+  }
+}

@@ -11,7 +11,7 @@ interface BusRoute {
 }
 
 interface BusRoutesDisplayProps {
-  routes: BusRoute[]
+  routes: (BusRoute | string)[]
 }
 
 export function BusRoutesDisplay({ routes }: BusRoutesDisplayProps) {
@@ -24,45 +24,65 @@ export function BusRoutesDisplay({ routes }: BusRoutesDisplayProps) {
     )
   }
   
+  // Normalize routes to handle both string arrays and route objects
+  const normalizedRoutes = routes.map((route, i) => {
+    if (typeof route === 'string') {
+      return { ref: route }
+    }
+    return route
+  })
+  
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
         <Bus className="h-5 w-5 text-blue-600" />
-        <h4 className="text-sm font-semibold">Bus Routes Serving This Stop</h4>
+        <h4 className="text-sm font-semibold">Bus Routes Serving This Stop ({normalizedRoutes.length})</h4>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-        {routes.map((route, i) => (
-          <div key={i} className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-3 hover:shadow-md transition-shadow">
-            <div className="flex items-center gap-2 mb-2">
-              <Badge className="bg-blue-600 text-white text-base font-bold px-3 py-1">
-                {route.ref || route.name || `Route ${i + 1}`}
-              </Badge>
-              {route.name && route.ref && (
-                <span className="text-sm font-medium text-gray-700">{route.name}</span>
-              )}
-            </div>
-            {(route.from || route.to) && (
-              <div className="flex items-center gap-1 text-xs text-gray-600 mb-1">
-                <span className="font-medium">{route.from || '?'}</span>
-                <span>→</span>
-                <span className="font-medium">{route.to || '?'}</span>
-              </div>
-            )}
-            {route.operator && (
-              <p className="text-xs text-gray-500">
-                <span className="font-medium">Operator:</span> {route.operator}
-              </p>
-            )}
-            {route.network && (
-              <p className="text-xs text-gray-500">
-                <span className="font-medium">Network:</span> {route.network}
-              </p>
-            )}
-          </div>
+      <div className="flex flex-wrap gap-2">
+        {normalizedRoutes.map((route, i) => (
+          <Badge 
+            key={i} 
+            className="bg-blue-600 hover:bg-blue-700 text-white text-base font-bold px-4 py-2 cursor-default"
+          >
+            {route.ref || route.name || `Route ${i + 1}`}
+          </Badge>
         ))}
       </div>
+      {normalizedRoutes.some(r => r.from || r.to || r.operator || r.network) && (
+        <div className="mt-4 space-y-2">
+          {normalizedRoutes.filter(r => r.from || r.to || r.operator || r.network).map((route, i) => (
+            <div key={i} className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-3">
+              <div className="flex items-center gap-2 mb-2">
+                <Badge className="bg-blue-600 text-white text-sm font-bold px-2 py-1">
+                  {route.ref || route.name}
+                </Badge>
+                {route.name && route.ref && (
+                  <span className="text-sm font-medium text-gray-700">{route.name}</span>
+                )}
+              </div>
+              {(route.from || route.to) && (
+                <div className="flex items-center gap-1 text-xs text-gray-600 mb-1">
+                  <span className="font-medium">{route.from || '?'}</span>
+                  <span>→</span>
+                  <span className="font-medium">{route.to || '?'}</span>
+                </div>
+              )}
+              {route.operator && (
+                <p className="text-xs text-gray-500">
+                  <span className="font-medium">Operator:</span> {route.operator}
+                </p>
+              )}
+              {route.network && (
+                <p className="text-xs text-gray-500">
+                  <span className="font-medium">Network:</span> {route.network}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
       <p className="text-xs text-gray-500 italic">
-        Route data from OpenStreetMap
+        Route data from Transport Malta
       </p>
     </div>
   )

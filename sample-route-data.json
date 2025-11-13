@@ -1,0 +1,12 @@
+{
+  "comment": "Sample route data for Malta bus stops",
+  "instructions": "Add route numbers as arrays for each stop. Use tm_ref as the key.",
+  "data": {
+    "VLT 02": ["13", "13A", "14", "15", "16"],
+    "VLT 04": ["13", "14", "15"],
+    "MST 02": ["41", "42", "43"],
+    "MST 04": ["41", "42"],
+    "SPB 01": ["1", "2", "3", "4"],
+    "BKR 01": ["21", "22", "23"]
+  }
+}

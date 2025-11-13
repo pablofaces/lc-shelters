@@ -314,3 +314,6 @@ export * from './infrastructure';
 
 // Export commercial viability module types
 export * from './commercial-viability';
+
+// Export bus stop passenger data module types
+export * from './bus-stop-passenger-data';

@@ -10,6 +10,7 @@ interface AuthContextType {
   signIn: (email: string, password?: string) => Promise<void>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
+  updatePassword: (newPassword: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -57,7 +58,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           if (redirectedRef.current) return;
           
           // Don't redirect if user is on a public page (survey, architect portal, etc.)
-          const publicPaths = ['/survey/', '/architect/', '/faqs', '/downloads', '/privacy'];
+          const publicPaths = ['/survey/', '/architect/', '/faqs', '/downloads', '/privacy', '/reset-password', '/recover-password'];
           const isPublicPath = publicPaths.some(path => window.location.pathname.startsWith(path));
           
           if (isPublicPath) return;
@@ -80,6 +81,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           // Clear tenant context
           localStorage.removeItem('currentTenantId');
           localStorage.removeItem('currentTenantRole');
+          
+          // Don't redirect to login if user is on reset-password or recover-password page
+          // (they might be trying to reset their password)
+          if (window.location.pathname === '/reset-password' || window.location.pathname === '/recover-password') return;
+          
           window.location.href = '/login';
         }, 0);
       }
@@ -116,6 +122,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
   };
 
+  const updatePassword = async (newPassword: string) => {
+    const result = await AuthService.updatePassword(newPassword);
+    if (!result.success) {
+      throw new Error(result.success === false ? result.error.message : 'Password update failed');
+    }
+  };
+
   const value: AuthContextType = {
     user,
     session,
@@ -123,6 +136,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     signIn,
     signOut,
     resetPassword,
+    updatePassword,
   };
 
   return (

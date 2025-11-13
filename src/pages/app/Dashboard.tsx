@@ -8,6 +8,7 @@ import { useTenant } from "@/hooks/useTenant"
 import { useDashboardData } from "@/hooks/useDashboardData"
 import { useAllTasks } from "@/hooks/useComments"
 import { LoadingSpinner } from "@/components/ui/loading-spinner"
+import { SkeletonStatsCard, SkeletonApplicationCard, SkeletonTaskCard } from "@/components/ui/skeleton-card"
 import { supabase } from "@/integrations/supabase/client"
 import { Folder, FileText, Clock, TrendingUp, Plus } from "lucide-react"
 import {
@@ -108,16 +109,6 @@ export default function Dashboard() {
 
   const isLoading = isDashboardLoading
 
-  if (isLoading) {
-    return (
-      <PageLayout>
-        <div className="flex items-center justify-center min-h-[60vh]">
-          <LoadingSpinner size="lg" />
-        </div>
-      </PageLayout>
-    )
-  }
-
   return (
     <PageLayout>
       <div className="space-y-6">
@@ -137,6 +128,15 @@ export default function Dashboard() {
 
         {/* Stats Overview */}
         <div className="grid gap-4 md:grid-cols-4">
+          {isLoading ? (
+            <>
+              <SkeletonStatsCard />
+              <SkeletonStatsCard />
+              <SkeletonStatsCard />
+              <SkeletonStatsCard />
+            </>
+          ) : (
+            <>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium text-gray-600">
@@ -184,6 +184,8 @@ export default function Dashboard() {
               <div className="text-2xl font-semibold">{dashboardData?.portfolioStats.installed || 0}</div>
             </CardContent>
           </Card>
+            </>
+          )}
         </div>
 
         {/* Workflow Pipeline */}

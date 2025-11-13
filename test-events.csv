@@ -1,0 +1,6 @@
+name,description,category,locality,venue_name,start_date,end_date,start_time,end_time,expected_attendance,organizer,tags,ticket_url,website_url
+Malta Jazz Festival,Annual international jazz festival featuring world-class artists,festival,Valletta,Pjazza Teatru Rjal,2025-07-15,2025-07-18,19:00,23:00,15000,Festivals Malta,"music,jazz,cultural",https://maltajazzfestival.org/tickets,https://maltajazzfestival.org
+Notte Bianca,All-night cultural celebration in Valletta with music art and performances,cultural,Valletta,Various venues,2025-10-04,2025-10-04,19:00,04:00,80000,Valletta Cultural Agency,"cultural,night,art,music",,https://nottebianca.mt
+Malta Fireworks Festival,International fireworks competition featuring teams from around the world,fireworks,Valletta,Grand Harbour,2025-04-28,2025-04-30,21:00,23:00,50000,Malta Tourism Authority,"fireworks,festival,cultural,international",,https://maltafireworksfestival.com
+Isle of MTV Malta,Free open-air music festival featuring international artists,concert,Floriana,Il-Fosos,2025-07-08,2025-07-08,19:00,23:00,50000,MTV Networks,"music,concert,international,free",,https://isleofmtv.com
+Valletta Film Festival,International film festival showcasing independent cinema,cultural,Valletta,Various venues,2025-06-10,2025-06-16,18:00,23:00,5000,Valletta Film Festival,"film,cultural,arts",,https://vallettafilmfestival.com

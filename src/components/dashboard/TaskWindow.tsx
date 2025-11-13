@@ -2,6 +2,7 @@ import * as React from "react"
 import { useNavigate } from "react-router-dom"
 import { CheckSquare, Circle, CheckCircle2, Clock, AlertCircle } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { SkeletonTaskCard } from "@/components/ui/skeleton-card"
 
 interface Task {
   id: string
@@ -59,16 +60,11 @@ export function TaskWindow({ tasks, isLoading }: TaskWindowProps) {
 
   if (isLoading) {
     return (
-      <div className="bg-white border border-gray-200">
-        <div className="px-5 py-4 border-b border-gray-200">
-          <div className="flex items-center gap-2">
-            <CheckSquare className="h-4 w-4 text-gray-700" />
-            <h3 className="text-sm font-semibold text-gray-900">Tasks</h3>
-          </div>
-        </div>
-        <div className="p-5">
-          <div className="text-sm text-gray-500">Loading tasks...</div>
-        </div>
+      <div className="space-y-2">
+        <SkeletonTaskCard />
+        <SkeletonTaskCard />
+        <SkeletonTaskCard />
+        <SkeletonTaskCard />
       </div>
     )
   }

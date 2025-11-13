@@ -1,0 +1,3434 @@
+{
+  "timestamp": "2025-11-12T14:06:01.267Z",
+  "stats": {
+    "totalStops": 1622,
+    "matched": 767,
+    "updated": 767,
+    "majorStops": 766,
+    "secondaryStops": 1,
+    "errors": 0,
+    "notMatched": 855
+  },
+  "notMatched": [
+    {
+      "stopId": "5030",
+      "name": "Adenau"
+    },
+    {
+      "stopId": "1018",
+      "name": "Tonn"
+    },
+    {
+      "stopId": "1024",
+      "name": "Kennedy"
+    },
+    {
+      "stopId": "3183",
+      "name": "Qroqq 4"
+    },
+    {
+      "stopId": "1324",
+      "name": "MCAST"
+    },
+    {
+      "stopId": "320",
+      "name": "Avjazzjoni"
+    },
+    {
+      "stopId": "6161",
+      "name": "Mitjar"
+    },
+    {
+      "stopId": "6014",
+      "name": "Gillieru"
+    },
+    {
+      "stopId": "947",
+      "name": "Sajf"
+    },
+    {
+      "stopId": "2339",
+      "name": "Bugibba bay 8"
+    },
+    {
+      "stopId": "950",
+      "name": "Arznell"
+    },
+    {
+      "stopId": "955",
+      "name": "Wileg"
+    },
+    {
+      "stopId": "977",
+      "name": "Adenau"
+    },
+    {
+      "stopId": "982",
+      "name": "Skrajda"
+    },
+    {
+      "stopId": "986",
+      "name": "Ahrax"
+    },
+    {
+      "stopId": "6438",
+      "name": "Airport 1A"
+    },
+    {
+      "stopId": "6403",
+      "name": "Miller"
+    },
+    {
+      "stopId": "923",
+      "name": "San Giljan"
+    },
+    {
+      "stopId": "3547",
+      "name": "Pembroke Park & Ride 4"
+    },
+    {
+      "stopId": "2034",
+      "name": "Paceville"
+    },
+    {
+      "stopId": "1039",
+      "name": "Spinola"
+    },
+    {
+      "stopId": "6402",
+      "name": "Miller"
+    },
+    {
+      "stopId": "283",
+      "name": "Avjazzjoni"
+    },
+    {
+      "stopId": "1037",
+      "name": "San Giljan"
+    },
+    {
+      "stopId": "1041",
+      "name": "Balluta"
+    },
+    {
+      "stopId": "1045",
+      "name": "Torri"
+    },
+    {
+      "stopId": "1047",
+      "name": "Chalet"
+    },
+    {
+      "stopId": "2580",
+      "name": "Ferries 3"
+    },
+    {
+      "stopId": "1050",
+      "name": "Ponsonby"
+    },
+    {
+      "stopId": "1056",
+      "name": "Kullegg"
+    },
+    {
+      "stopId": "6436",
+      "name": "Valletta B1"
+    },
+    {
+      "stopId": "6147",
+      "name": "Universita 4"
+    },
+    {
+      "stopId": "277",
+      "name": "Ingieret"
+    },
+    {
+      "stopId": "6394",
+      "name": "Duca"
+    },
+    {
+      "stopId": "280",
+      "name": "Tumas"
+    },
+    {
+      "stopId": "281",
+      "name": "Azzopardi"
+    },
+    {
+      "stopId": "285",
+      "name": "Cintra"
+    },
+    {
+      "stopId": "286",
+      "name": "Mina"
+    },
+    {
+      "stopId": "288",
+      "name": "Ghasel"
+    },
+    {
+      "stopId": "289",
+      "name": "Kirkop"
+    },
+    {
+      "stopId": "291",
+      "name": "Artillerija"
+    },
+    {
+      "stopId": "1476",
+      "name": "Xarolla"
+    },
+    {
+      "stopId": "1479",
+      "name": "Martin"
+    },
+    {
+      "stopId": "1480",
+      "name": "Filfla"
+    },
+    {
+      "stopId": "1486",
+      "name": "Callus"
+    },
+    {
+      "stopId": "1489",
+      "name": "Inglott"
+    },
+    {
+      "stopId": "1490",
+      "name": "Saydon"
+    },
+    {
+      "stopId": "1391",
+      "name": "Kangu"
+    },
+    {
+      "stopId": "1491",
+      "name": "Sardin"
+    },
+    {
+      "stopId": "1492",
+      "name": "Nigret"
+    },
+    {
+      "stopId": "1493",
+      "name": "Gibjun"
+    },
+    {
+      "stopId": "1494",
+      "name": "Franzina"
+    },
+    {
+      "stopId": "6169",
+      "name": "Nigret"
+    },
+    {
+      "stopId": "1454",
+      "name": "Formosa"
+    },
+    {
+      "stopId": "1498",
+      "name": "Glud"
+    },
+    {
+      "stopId": "339",
+      "name": "Kartaginizi"
+    },
+    {
+      "stopId": "1503",
+      "name": "Gilju"
+    },
+    {
+      "stopId": "1504",
+      "name": "Bazilju"
+    },
+    {
+      "stopId": "6439",
+      "name": "Mqabba Cherrett"
+    },
+    {
+      "stopId": "6152",
+      "name": "Salvun"
+    },
+    {
+      "stopId": "1460",
+      "name": "Qoton"
+    },
+    {
+      "stopId": "6165",
+      "name": "Blajta"
+    },
+    {
+      "stopId": "1463",
+      "name": "Papa"
+    },
+    {
+      "stopId": "419",
+      "name": "Buni"
+    },
+    {
+      "stopId": "420",
+      "name": "Sajjied"
+    },
+    {
+      "stopId": "421",
+      "name": "Gorg"
+    },
+    {
+      "stopId": "1570",
+      "name": "Herakles"
+    },
+    {
+      "stopId": "1571",
+      "name": "Merzuq"
+    },
+    {
+      "stopId": "1572",
+      "name": "Cachia"
+    },
+    {
+      "stopId": "1573",
+      "name": "Kampanjol"
+    },
+    {
+      "stopId": "386",
+      "name": "Dwieli"
+    },
+    {
+      "stopId": "387",
+      "name": "Deheb 3"
+    },
+    {
+      "stopId": "6400",
+      "name": "Tlieta"
+    },
+    {
+      "stopId": "3762",
+      "name": "Anton"
+    },
+    {
+      "stopId": "3763",
+      "name": "President"
+    },
+    {
+      "stopId": "3764",
+      "name": "Griffen"
+    },
+    {
+      "stopId": "1580",
+      "name": "Girgor"
+    },
+    {
+      "stopId": "1582",
+      "name": "Tmiem"
+    },
+    {
+      "stopId": "1583",
+      "name": "Herba"
+    },
+    {
+      "stopId": "1585",
+      "name": "Basli"
+    },
+    {
+      "stopId": "1586",
+      "name": "Mamo"
+    },
+    {
+      "stopId": "2686",
+      "name": "Noqra"
+    },
+    {
+      "stopId": "2687",
+      "name": "Baija"
+    },
+    {
+      "stopId": "2690",
+      "name": "Ashby"
+    },
+    {
+      "stopId": "2692",
+      "name": "Grigal"
+    },
+    {
+      "stopId": "6401",
+      "name": "Vajrita"
+    },
+    {
+      "stopId": "6404",
+      "name": "Marsaskala"
+    },
+    {
+      "stopId": "451",
+      "name": "Marsaskala 2"
+    },
+    {
+      "stopId": "452",
+      "name": "Iskal"
+    },
+    {
+      "stopId": "453",
+      "name": "Harruba"
+    },
+    {
+      "stopId": "450",
+      "name": "Bianco"
+    },
+    {
+      "stopId": "1528",
+      "name": "Vajrita"
+    },
+    {
+      "stopId": "1529",
+      "name": "Xmiel"
+    },
+    {
+      "stopId": "1530",
+      "name": "Grigal"
+    },
+    {
+      "stopId": "1532",
+      "name": "Ashby"
+    },
+    {
+      "stopId": "1533",
+      "name": "Qaws"
+    },
+    {
+      "stopId": "1540",
+      "name": "Xaghri"
+    },
+    {
+      "stopId": "1541",
+      "name": "Herba"
+    },
+    {
+      "stopId": "1542",
+      "name": "Tmiem"
+    },
+    {
+      "stopId": "1621",
+      "name": "Lawrenz"
+    },
+    {
+      "stopId": "1623",
+      "name": "President"
+    },
+    {
+      "stopId": "1624",
+      "name": "Anton"
+    },
+    {
+      "stopId": "2549",
+      "name": "Deheb 5"
+    },
+    {
+      "stopId": "1635",
+      "name": "Annunziata"
+    },
+    {
+      "stopId": "1636",
+      "name": "Ciru"
+    },
+    {
+      "stopId": "1639",
+      "name": "Bir"
+    },
+    {
+      "stopId": "326",
+      "name": "Schinas"
+    },
+    {
+      "stopId": "1691",
+      "name": "Schinas"
+    },
+    {
+      "stopId": "1692",
+      "name": "Militari"
+    },
+    {
+      "stopId": "327",
+      "name": "Farrug"
+    },
+    {
+      "stopId": "328",
+      "name": "Ingieret"
+    },
+    {
+      "stopId": "244",
+      "name": "Qaddisin"
+    },
+    {
+      "stopId": "6233",
+      "name": "Qroqq 5"
+    },
+    {
+      "stopId": "6331",
+      "name": "Sptar 1"
+    },
+    {
+      "stopId": "2501",
+      "name": "Zahra"
+    },
+    {
+      "stopId": "2502",
+      "name": "Luqa"
+    },
+    {
+      "stopId": "6170",
+      "name": "Andrija"
+    },
+    {
+      "stopId": "2503",
+      "name": "Caraffa"
+    },
+    {
+      "stopId": "1474",
+      "name": "Blu"
+    },
+    {
+      "stopId": "1389",
+      "name": "Gonna"
+    },
+    {
+      "stopId": "1291",
+      "name": "Floriani B"
+    },
+    {
+      "stopId": "429",
+      "name": "Balbi"
+    },
+    {
+      "stopId": "430",
+      "name": "Dicembru"
+    },
+    {
+      "stopId": "431",
+      "name": "Tigrija"
+    },
+    {
+      "stopId": "352",
+      "name": "Moro"
+    },
+    {
+      "stopId": "2590",
+      "name": "Ottoman"
+    },
+    {
+      "stopId": "6501",
+      "name": "Xorb"
+    },
+    {
+      "stopId": "6502",
+      "name": "Pakket"
+    },
+    {
+      "stopId": "6503",
+      "name": "Dajsa"
+    },
+    {
+      "stopId": "6374",
+      "name": "Falzon"
+    },
+    {
+      "stopId": "336",
+      "name": "Mqabba"
+    },
+    {
+      "stopId": "4001",
+      "name": "Mentna"
+    },
+    {
+      "stopId": "6344",
+      "name": "Anglu"
+    },
+    {
+      "stopId": "6242",
+      "name": "Guzeppi"
+    },
+    {
+      "stopId": "6241",
+      "name": "Leonardu"
+    },
+    {
+      "stopId": "2569",
+      "name": "Rabat 2"
+    },
+    {
+      "stopId": "135",
+      "name": "Mdina"
+    },
+    {
+      "stopId": "4627",
+      "name": "Saqqajja"
+    },
+    {
+      "stopId": "164",
+      "name": "Inguanez"
+    },
+    {
+      "stopId": "165",
+      "name": "Ferris"
+    },
+    {
+      "stopId": "2202",
+      "name": "Dumnikani"
+    },
+    {
+      "stopId": "170",
+      "name": "Tartarni"
+    },
+    {
+      "stopId": "140",
+      "name": "Sienja"
+    },
+    {
+      "stopId": "143",
+      "name": "Gharix"
+    },
+    {
+      "stopId": "144",
+      "name": "Qbiel"
+    },
+    {
+      "stopId": "145",
+      "name": "Baslija"
+    },
+    {
+      "stopId": "146",
+      "name": "Kbira"
+    },
+    {
+      "stopId": "1432",
+      "name": "Dingli"
+    },
+    {
+      "stopId": "1433",
+      "name": "Carruta"
+    },
+    {
+      "stopId": "1434",
+      "name": "Turretta"
+    },
+    {
+      "stopId": "1435",
+      "name": "Tarag"
+    },
+    {
+      "stopId": "1437",
+      "name": "Vizitaturi"
+    },
+    {
+      "stopId": "1438",
+      "name": "Maddalena"
+    },
+    {
+      "stopId": "6378",
+      "name": "Qamar"
+    },
+    {
+      "stopId": "3517",
+      "name": "Mangion"
+    },
+    {
+      "stopId": "264",
+      "name": "Zammit"
+    },
+    {
+      "stopId": "256",
+      "name": "Mallia"
+    },
+    {
+      "stopId": "1445",
+      "name": "Franka"
+    },
+    {
+      "stopId": "1447",
+      "name": "Providenza"
+    },
+    {
+      "stopId": "1448",
+      "name": "Bajjada"
+    },
+    {
+      "stopId": "1449",
+      "name": "Hagar"
+    },
+    {
+      "stopId": "1394",
+      "name": "Grotto"
+    },
+    {
+      "stopId": "1451",
+      "name": "Panorama"
+    },
+    {
+      "stopId": "1452",
+      "name": "Wied"
+    },
+    {
+      "stopId": "6384",
+      "name": "Falzon"
+    },
+    {
+      "stopId": "318",
+      "name": "Mina"
+    },
+    {
+      "stopId": "6326",
+      "name": "Ewropa"
+    },
+    {
+      "stopId": "400",
+      "name": "Pjazza"
+    },
+    {
+      "stopId": "6362",
+      "name": "Paola 2"
+    },
+    {
+      "stopId": "402",
+      "name": "Lourdes"
+    },
+    {
+      "stopId": "2424",
+      "name": "Ferrovija"
+    },
+    {
+      "stopId": "2425",
+      "name": "Parilja"
+    },
+    {
+      "stopId": "2426",
+      "name": "Xarretta"
+    },
+    {
+      "stopId": "6364",
+      "name": "Stazzjon"
+    },
+    {
+      "stopId": "5647",
+      "name": "Alwigi"
+    },
+    {
+      "stopId": "5673",
+      "name": "Pastur"
+    },
+    {
+      "stopId": "6230",
+      "name": "Vestru"
+    },
+    {
+      "stopId": "2541",
+      "name": "Qali 1"
+    },
+    {
+      "stopId": "1320",
+      "name": "Qasgha"
+    },
+    {
+      "stopId": "1200",
+      "name": "Gharusa"
+    },
+    {
+      "stopId": "1205",
+      "name": "Burmarrad"
+    },
+    {
+      "stopId": "942",
+      "name": "Pijunieri"
+    },
+    {
+      "stopId": "943",
+      "name": "Qroll"
+    },
+    {
+      "stopId": "6359",
+      "name": "Pagell"
+    },
+    {
+      "stopId": "944",
+      "name": "Anthony"
+    },
+    {
+      "stopId": "946",
+      "name": "Rizzi"
+    },
+    {
+      "stopId": "2527",
+      "name": "Bugibba Bay 1"
+    },
+    {
+      "stopId": "937",
+      "name": "Evangelista"
+    },
+    {
+      "stopId": "939",
+      "name": "Maghtab"
+    },
+    {
+      "stopId": "940",
+      "name": "Salini"
+    },
+    {
+      "stopId": "2528",
+      "name": "Bugibba Bay 2"
+    },
+    {
+      "stopId": "949",
+      "name": "Ben"
+    },
+    {
+      "stopId": "952",
+      "name": "Qawra"
+    },
+    {
+      "stopId": "953",
+      "name": "Boxxla"
+    },
+    {
+      "stopId": "956",
+      "name": "Mwiezeb"
+    },
+    {
+      "stopId": "958",
+      "name": "Imhasel"
+    },
+    {
+      "stopId": "959",
+      "name": "Mary"
+    },
+    {
+      "stopId": "960",
+      "name": "Parades"
+    },
+    {
+      "stopId": "961",
+      "name": "Bugeja"
+    },
+    {
+      "stopId": "2980",
+      "name": "Bahar"
+    },
+    {
+      "stopId": "964",
+      "name": "Vecca"
+    },
+    {
+      "stopId": "965",
+      "name": "Pawlu"
+    },
+    {
+      "stopId": "966",
+      "name": "Zafzafa"
+    },
+    {
+      "stopId": "967",
+      "name": "Simar"
+    },
+    {
+      "stopId": "969",
+      "name": "Xemxija"
+    },
+    {
+      "stopId": "970",
+      "name": "Mistra"
+    },
+    {
+      "stopId": "971",
+      "name": "Barkazza"
+    },
+    {
+      "stopId": "973",
+      "name": "Pittiross"
+    },
+    {
+      "stopId": "976",
+      "name": "Snajjin"
+    },
+    {
+      "stopId": "978",
+      "name": "Niklaw"
+    },
+    {
+      "stopId": "979",
+      "name": "Luna"
+    },
+    {
+      "stopId": "984",
+      "name": "Riserva"
+    },
+    {
+      "stopId": "985",
+      "name": "Qammieh"
+    },
+    {
+      "stopId": "987",
+      "name": "Batterija"
+    },
+    {
+      "stopId": "989",
+      "name": "Marfa"
+    },
+    {
+      "stopId": "6150",
+      "name": "Bombi 4"
+    },
+    {
+      "stopId": "904",
+      "name": "Marina"
+    },
+    {
+      "stopId": "906",
+      "name": "Kullegg"
+    },
+    {
+      "stopId": "907",
+      "name": "Msida"
+    },
+    {
+      "stopId": "910",
+      "name": "Enrico"
+    },
+    {
+      "stopId": "912",
+      "name": "Ponsonby"
+    },
+    {
+      "stopId": "913",
+      "name": "Bouverie"
+    },
+    {
+      "stopId": "916",
+      "name": "Chalet"
+    },
+    {
+      "stopId": "918",
+      "name": "Ghadir"
+    },
+    {
+      "stopId": "920",
+      "name": "Exiles"
+    },
+    {
+      "stopId": "921",
+      "name": "Antik"
+    },
+    {
+      "stopId": "922",
+      "name": "Balluta"
+    },
+    {
+      "stopId": "924",
+      "name": "Olivier"
+    },
+    {
+      "stopId": "925",
+      "name": "Spinola"
+    },
+    {
+      "stopId": "926",
+      "name": "Ross"
+    },
+    {
+      "stopId": "1036",
+      "name": "Swieqi 2"
+    },
+    {
+      "stopId": "6144",
+      "name": "Sliema"
+    },
+    {
+      "stopId": "6268",
+      "name": "Kennedy"
+    },
+    {
+      "stopId": "6013",
+      "name": "Toni"
+    },
+    {
+      "stopId": "6193",
+      "name": "Moll"
+    },
+    {
+      "stopId": "1293",
+      "name": "Blata L-Bajda 3"
+    },
+    {
+      "stopId": "2571",
+      "name": "Mile End 2"
+    },
+    {
+      "stopId": "1295",
+      "name": "Diego"
+    },
+    {
+      "stopId": "252",
+      "name": "Handaq"
+    },
+    {
+      "stopId": "223",
+      "name": "Hlas"
+    },
+    {
+      "stopId": "224",
+      "name": "Luret"
+    },
+    {
+      "stopId": "6507",
+      "name": "Sigra"
+    },
+    {
+      "stopId": "6508",
+      "name": "Tabib"
+    },
+    {
+      "stopId": "6509",
+      "name": "Wied"
+    },
+    {
+      "stopId": "6510",
+      "name": "Kastel"
+    },
+    {
+      "stopId": "6511",
+      "name": "Xkora"
+    },
+    {
+      "stopId": "266",
+      "name": "Qirda"
+    },
+    {
+      "stopId": "267",
+      "name": "Poeta"
+    },
+    {
+      "stopId": "208",
+      "name": "Diego"
+    },
+    {
+      "stopId": "2572",
+      "name": "Mile End 1"
+    },
+    {
+      "stopId": "210",
+      "name": "Blata L-Bajda 1"
+    },
+    {
+      "stopId": "211",
+      "name": "Bombi 2"
+    },
+    {
+      "stopId": "1061",
+      "name": "Sarrija"
+    },
+    {
+      "stopId": "1062",
+      "name": "Mall"
+    },
+    {
+      "stopId": "3018",
+      "name": "Valletta"
+    },
+    {
+      "stopId": "427",
+      "name": "Floriani A"
+    },
+    {
+      "stopId": "353",
+      "name": "Bacir"
+    },
+    {
+      "stopId": "6183",
+      "name": "Pjazza"
+    },
+    {
+      "stopId": "359",
+      "name": "Tarxien"
+    },
+    {
+      "stopId": "360",
+      "name": "Sqajjaq"
+    },
+    {
+      "stopId": "361",
+      "name": "Bulebel"
+    },
+    {
+      "stopId": "407",
+      "name": "Barrani"
+    },
+    {
+      "stopId": "370",
+      "name": "Deheb 1"
+    },
+    {
+      "stopId": "371",
+      "name": "Deheb 2"
+    },
+    {
+      "stopId": "409",
+      "name": "Saptan"
+    },
+    {
+      "stopId": "410",
+      "name": "Dalam"
+    },
+    {
+      "stopId": "412",
+      "name": "Gorg"
+    },
+    {
+      "stopId": "413",
+      "name": "Qalb"
+    },
+    {
+      "stopId": "414",
+      "name": "Tankijiet"
+    },
+    {
+      "stopId": "415",
+      "name": "Sabiha"
+    },
+    {
+      "stopId": "416",
+      "name": "Imqaddsa"
+    },
+    {
+      "stopId": "417",
+      "name": "Buni"
+    },
+    {
+      "stopId": "1566",
+      "name": "Freeport"
+    },
+    {
+      "stopId": "1560",
+      "name": "Borok"
+    },
+    {
+      "stopId": "1562",
+      "name": "Marconi"
+    },
+    {
+      "stopId": "1563",
+      "name": "Imnarja"
+    },
+    {
+      "stopId": "1564",
+      "name": "Girghien"
+    },
+    {
+      "stopId": "418",
+      "name": "Birzebbuga"
+    },
+    {
+      "stopId": "433",
+      "name": "Consigli"
+    },
+    {
+      "stopId": "434",
+      "name": "Grasso"
+    },
+    {
+      "stopId": "435",
+      "name": "Blandun"
+    },
+    {
+      "stopId": "436",
+      "name": "Punika"
+    },
+    {
+      "stopId": "437",
+      "name": "Fgura"
+    },
+    {
+      "stopId": "438",
+      "name": "Gallu"
+    },
+    {
+      "stopId": "439",
+      "name": "Hompesch"
+    },
+    {
+      "stopId": "440",
+      "name": "Cikas"
+    },
+    {
+      "stopId": "441",
+      "name": "Madrin"
+    },
+    {
+      "stopId": "442",
+      "name": "Medjatrici"
+    },
+    {
+      "stopId": "443",
+      "name": "Bajjada"
+    },
+    {
+      "stopId": "2264",
+      "name": "Lawrenz"
+    },
+    {
+      "stopId": "444",
+      "name": "Hamra"
+    },
+    {
+      "stopId": "446",
+      "name": "Gharghar"
+    },
+    {
+      "stopId": "447",
+      "name": "Gwakkin"
+    },
+    {
+      "stopId": "449",
+      "name": "Harruba"
+    },
+    {
+      "stopId": "1588",
+      "name": "Kannella"
+    },
+    {
+      "stopId": "901",
+      "name": "Floriani C"
+    },
+    {
+      "stopId": "902",
+      "name": "Bombi 4A"
+    },
+    {
+      "stopId": "1264",
+      "name": "Hasselin"
+    },
+    {
+      "stopId": "1265",
+      "name": "Pont"
+    },
+    {
+      "stopId": "1267",
+      "name": "Caramelo"
+    },
+    {
+      "stopId": "1289",
+      "name": "Wiji"
+    },
+    {
+      "stopId": "1143",
+      "name": "Gatt"
+    },
+    {
+      "stopId": "1142",
+      "name": "Kungress"
+    },
+    {
+      "stopId": "2562",
+      "name": "Rotunda 1"
+    },
+    {
+      "stopId": "1202",
+      "name": "Rihana"
+    },
+    {
+      "stopId": "1203",
+      "name": "Campra"
+    },
+    {
+      "stopId": "1204",
+      "name": "Ramez"
+    },
+    {
+      "stopId": "1206",
+      "name": "Qannotta"
+    },
+    {
+      "stopId": "6208",
+      "name": "Valperga"
+    },
+    {
+      "stopId": "6209",
+      "name": "Liedna"
+    },
+    {
+      "stopId": "1341",
+      "name": "Polverista"
+    },
+    {
+      "stopId": "1342",
+      "name": "Ghuxa"
+    },
+    {
+      "stopId": "1332",
+      "name": "Ibliet"
+    },
+    {
+      "stopId": "1335",
+      "name": "Isla"
+    },
+    {
+      "stopId": "1329",
+      "name": "Kordin"
+    },
+    {
+      "stopId": "1330",
+      "name": "Dwieli"
+    },
+    {
+      "stopId": "1331",
+      "name": "Vapur"
+    },
+    {
+      "stopId": "2797",
+      "name": "Colelini"
+    },
+    {
+      "stopId": "2798",
+      "name": "Polverista"
+    },
+    {
+      "stopId": "6397",
+      "name": "Rosato"
+    },
+    {
+      "stopId": "1338",
+      "name": "Gulija"
+    },
+    {
+      "stopId": "6200",
+      "name": "Birgu Centre"
+    },
+    {
+      "stopId": "2761",
+      "name": "Progress"
+    },
+    {
+      "stopId": "2763",
+      "name": "Santu Rokku"
+    },
+    {
+      "stopId": "6210",
+      "name": "Navali"
+    },
+    {
+      "stopId": "6211",
+      "name": "Tewma"
+    },
+    {
+      "stopId": "6191",
+      "name": "Smart City"
+    },
+    {
+      "stopId": "1363",
+      "name": "Smart City"
+    },
+    {
+      "stopId": "1360",
+      "name": "Fortizza"
+    },
+    {
+      "stopId": "1361",
+      "name": "Missjoni"
+    },
+    {
+      "stopId": "1380",
+      "name": "Cumnija"
+    },
+    {
+      "stopId": "1383",
+      "name": "Rinella"
+    },
+    {
+      "stopId": "1385",
+      "name": "Kalkara"
+    },
+    {
+      "stopId": "1386",
+      "name": "Decelis"
+    },
+    {
+      "stopId": "1387",
+      "name": "Fortini"
+    },
+    {
+      "stopId": "1349",
+      "name": "Riche"
+    },
+    {
+      "stopId": "1346",
+      "name": "Zejt"
+    },
+    {
+      "stopId": "1352",
+      "name": "Bormla"
+    },
+    {
+      "stopId": "1339",
+      "name": "Liena"
+    },
+    {
+      "stopId": "471",
+      "name": "Consigli"
+    },
+    {
+      "stopId": "401",
+      "name": "Paule"
+    },
+    {
+      "stopId": "403",
+      "name": "Xwieni"
+    },
+    {
+      "stopId": "405",
+      "name": "Moro"
+    },
+    {
+      "stopId": "472",
+      "name": "Tigrija"
+    },
+    {
+      "stopId": "473",
+      "name": "Dicembru"
+    },
+    {
+      "stopId": "6184",
+      "name": "Balbi"
+    },
+    {
+      "stopId": "2799",
+      "name": "Hatttijiet"
+    },
+    {
+      "stopId": "3519",
+      "name": "Dejqa"
+    },
+    {
+      "stopId": "3520",
+      "name": "Hawli"
+    },
+    {
+      "stopId": "3521",
+      "name": "Genius"
+    },
+    {
+      "stopId": "3522",
+      "name": "Salle"
+    },
+    {
+      "stopId": "5678",
+      "name": "St Andrews"
+    },
+    {
+      "stopId": "1031",
+      "name": "Luther"
+    },
+    {
+      "stopId": "6262",
+      "name": "St.Andrew"
+    },
+    {
+      "stopId": "1863",
+      "name": "Manche"
+    },
+    {
+      "stopId": "1864",
+      "name": "Sisner"
+    },
+    {
+      "stopId": "1865",
+      "name": "Mons"
+    },
+    {
+      "stopId": "1866",
+      "name": "Malfeggiani"
+    },
+    {
+      "stopId": "6263",
+      "name": "Burma"
+    },
+    {
+      "stopId": "3808",
+      "name": "Ruzar"
+    },
+    {
+      "stopId": "2031",
+      "name": "Portanier"
+    },
+    {
+      "stopId": "2037",
+      "name": "Qaliet"
+    },
+    {
+      "stopId": "1040",
+      "name": "Olivier"
+    },
+    {
+      "stopId": "1044",
+      "name": "Exiles"
+    },
+    {
+      "stopId": "1046",
+      "name": "Ghadir"
+    },
+    {
+      "stopId": "1049",
+      "name": "Bouverie"
+    },
+    {
+      "stopId": "1051",
+      "name": "Gzira"
+    },
+    {
+      "stopId": "1054",
+      "name": "Xatt"
+    },
+    {
+      "stopId": "1057",
+      "name": "Marina"
+    },
+    {
+      "stopId": "3997",
+      "name": "Elizabetta"
+    },
+    {
+      "stopId": "3995",
+      "name": "Embassy"
+    },
+    {
+      "stopId": "3443",
+      "name": "Sirk"
+    },
+    {
+      "stopId": "1877",
+      "name": "Qasam"
+    },
+    {
+      "stopId": "1878",
+      "name": "Tiniet"
+    },
+    {
+      "stopId": "1879",
+      "name": "Qantar"
+    },
+    {
+      "stopId": "1855",
+      "name": "Mezza"
+    },
+    {
+      "stopId": "1856",
+      "name": "Franciz"
+    },
+    {
+      "stopId": "1857",
+      "name": "Xaghrat"
+    },
+    {
+      "stopId": "2086",
+      "name": "Vilhena"
+    },
+    {
+      "stopId": "2090",
+      "name": "Leyland"
+    },
+    {
+      "stopId": "1165",
+      "name": "Rudolfu"
+    },
+    {
+      "stopId": "1166",
+      "name": "Savoy"
+    },
+    {
+      "stopId": "1168",
+      "name": "Dimech"
+    },
+    {
+      "stopId": "1171",
+      "name": "Howard"
+    },
+    {
+      "stopId": "1066",
+      "name": "Romero"
+    },
+    {
+      "stopId": "1160",
+      "name": "Mayr"
+    },
+    {
+      "stopId": "2075",
+      "name": "Klarissi"
+    },
+    {
+      "stopId": "2076",
+      "name": "Giorni"
+    },
+    {
+      "stopId": "2077",
+      "name": "Francesco"
+    },
+    {
+      "stopId": "6143",
+      "name": "Ciklamini"
+    },
+    {
+      "stopId": "1073",
+      "name": "Balal"
+    },
+    {
+      "stopId": "6447",
+      "name": "Gewz"
+    },
+    {
+      "stopId": "1190",
+      "name": "Sisla"
+    },
+    {
+      "stopId": "6343",
+      "name": "Kunsill"
+    },
+    {
+      "stopId": "2442",
+      "name": "Lieni"
+    },
+    {
+      "stopId": "2595",
+      "name": "Qroqq 3"
+    },
+    {
+      "stopId": "2738",
+      "name": "Hawha"
+    },
+    {
+      "stopId": "1162",
+      "name": "Romero"
+    },
+    {
+      "stopId": "1163",
+      "name": "Mrabat"
+    },
+    {
+      "stopId": "2723",
+      "name": "Leyland"
+    },
+    {
+      "stopId": "2724",
+      "name": "Vilhena"
+    },
+    {
+      "stopId": "2750",
+      "name": "Librerija"
+    },
+    {
+      "stopId": "6373",
+      "name": "Miceli"
+    },
+    {
+      "stopId": "1068",
+      "name": "Bilbla"
+    },
+    {
+      "stopId": "1069",
+      "name": "Kuncizzjoni"
+    },
+    {
+      "stopId": "1070",
+      "name": "Gwann"
+    },
+    {
+      "stopId": "1179",
+      "name": "Universita 2"
+    },
+    {
+      "stopId": "1181",
+      "name": "Qroqq 1"
+    },
+    {
+      "stopId": "1182",
+      "name": "Qroqq 2"
+    },
+    {
+      "stopId": "1193",
+      "name": "Karm"
+    },
+    {
+      "stopId": "1195",
+      "name": "Kieles"
+    },
+    {
+      "stopId": "1197",
+      "name": "Razzett"
+    },
+    {
+      "stopId": "1089",
+      "name": "Parrocca"
+    },
+    {
+      "stopId": "1090",
+      "name": "Naxxar"
+    },
+    {
+      "stopId": "1092",
+      "name": "Sghajtar"
+    },
+    {
+      "stopId": "2404",
+      "name": "Puglisevich"
+    },
+    {
+      "stopId": "2406",
+      "name": "Qattus"
+    },
+    {
+      "stopId": "6276",
+      "name": "Giovanni"
+    },
+    {
+      "stopId": "1222",
+      "name": "Mercer"
+    },
+    {
+      "stopId": "1224",
+      "name": "Sisla"
+    },
+    {
+      "stopId": "1296",
+      "name": "Perez"
+    },
+    {
+      "stopId": "1297",
+      "name": "Gejtano"
+    },
+    {
+      "stopId": "1299",
+      "name": "Cini"
+    },
+    {
+      "stopId": "1301",
+      "name": "Romano"
+    },
+    {
+      "stopId": "5642",
+      "name": "Fleur de Lys 4"
+    },
+    {
+      "stopId": "5644",
+      "name": "Briegex"
+    },
+    {
+      "stopId": "5646",
+      "name": "Spinnelli"
+    },
+    {
+      "stopId": "6186",
+      "name": "Birkirkara 3"
+    },
+    {
+      "stopId": "2338",
+      "name": "Stivala"
+    },
+    {
+      "stopId": "6426",
+      "name": "Milt"
+    },
+    {
+      "stopId": "6427",
+      "name": "Mithna"
+    },
+    {
+      "stopId": "1096",
+      "name": "Independenza"
+    },
+    {
+      "stopId": "1111",
+      "name": "Zebbiegh"
+    },
+    {
+      "stopId": "1116",
+      "name": "Mgarr"
+    },
+    {
+      "stopId": "1117",
+      "name": "Luke"
+    },
+    {
+      "stopId": "1119",
+      "name": "Nahal"
+    },
+    {
+      "stopId": "2771",
+      "name": "Ballut"
+    },
+    {
+      "stopId": "1123",
+      "name": "Tuffieha"
+    },
+    {
+      "stopId": "1146",
+      "name": "Sghajtar"
+    },
+    {
+      "stopId": "1147",
+      "name": "Labour"
+    },
+    {
+      "stopId": "2181",
+      "name": "Settembru"
+    },
+    {
+      "stopId": "2184",
+      "name": "Markiz"
+    },
+    {
+      "stopId": "2167",
+      "name": "Vella"
+    },
+    {
+      "stopId": "2168",
+      "name": "Abbati"
+    },
+    {
+      "stopId": "6279",
+      "name": "Wileg"
+    },
+    {
+      "stopId": "6280",
+      "name": "Fugass"
+    },
+    {
+      "stopId": "6330",
+      "name": "Boxxla"
+    },
+    {
+      "stopId": "6281",
+      "name": "Qawra"
+    },
+    {
+      "stopId": "6282",
+      "name": "Arznel"
+    },
+    {
+      "stopId": "6283",
+      "name": "Ben"
+    },
+    {
+      "stopId": "1149",
+      "name": "Naxxar"
+    },
+    {
+      "stopId": "2316",
+      "name": "Murray"
+    },
+    {
+      "stopId": "2782",
+      "name": "Mnara"
+    },
+    {
+      "stopId": "6162",
+      "name": "Gargallo"
+    },
+    {
+      "stopId": "2783",
+      "name": "Zerafa"
+    },
+    {
+      "stopId": "2358",
+      "name": "Gwardamangia"
+    },
+    {
+      "stopId": "2359",
+      "name": "San Luqa"
+    },
+    {
+      "stopId": "2419",
+      "name": "Mimosa"
+    },
+    {
+      "stopId": "2420",
+      "name": "Sciberras"
+    },
+    {
+      "stopId": "2170",
+      "name": "Awrora"
+    },
+    {
+      "stopId": "2317",
+      "name": "Arberry"
+    },
+    {
+      "stopId": "2318",
+      "name": "Scott"
+    },
+    {
+      "stopId": "2320",
+      "name": "Ommu"
+    },
+    {
+      "stopId": "6266",
+      "name": "Mejjieli"
+    },
+    {
+      "stopId": "1316",
+      "name": "Telgha"
+    },
+    {
+      "stopId": "2201",
+      "name": "Qanpiena"
+    },
+    {
+      "stopId": "6178",
+      "name": "Saqqajja"
+    },
+    {
+      "stopId": "2568",
+      "name": "Rabat 3"
+    },
+    {
+      "stopId": "136",
+      "name": "Buzugrilla 1"
+    },
+    {
+      "stopId": "137",
+      "name": "Gargir"
+    },
+    {
+      "stopId": "1303",
+      "name": "Fleur de Lys 2"
+    },
+    {
+      "stopId": "1304",
+      "name": "Sebh"
+    },
+    {
+      "stopId": "155",
+      "name": "Hamrija"
+    },
+    {
+      "stopId": "156",
+      "name": "Barka"
+    },
+    {
+      "stopId": "157",
+      "name": "Haddiem"
+    },
+    {
+      "stopId": "159",
+      "name": "Gargir"
+    },
+    {
+      "stopId": "178",
+      "name": "Palma"
+    },
+    {
+      "stopId": "184",
+      "name": "Qlejgha"
+    },
+    {
+      "stopId": "2207",
+      "name": "Qbiela"
+    },
+    {
+      "stopId": "2208",
+      "name": "Ebejer"
+    },
+    {
+      "stopId": "2211",
+      "name": "Mirdum"
+    },
+    {
+      "stopId": "2212",
+      "name": "Hawwiefa"
+    },
+    {
+      "stopId": "2213",
+      "name": "Hbula"
+    },
+    {
+      "stopId": "2916",
+      "name": "Bittija"
+    },
+    {
+      "stopId": "1413",
+      "name": "Carruta"
+    },
+    {
+      "stopId": "147",
+      "name": "Dingli"
+    },
+    {
+      "stopId": "1322",
+      "name": "Qasgha"
+    },
+    {
+      "stopId": "1323",
+      "name": "Rita"
+    },
+    {
+      "stopId": "3451",
+      "name": "Tabib"
+    },
+    {
+      "stopId": "1290",
+      "name": "Lija"
+    },
+    {
+      "stopId": "2448",
+      "name": "Aquilina"
+    },
+    {
+      "stopId": "2449",
+      "name": "Strickland"
+    },
+    {
+      "stopId": "2452",
+      "name": "Blanzuni"
+    },
+    {
+      "stopId": "2453",
+      "name": "Gharix"
+    },
+    {
+      "stopId": "2715",
+      "name": "Prinjoli"
+    },
+    {
+      "stopId": "6396",
+      "name": "Dorga"
+    },
+    {
+      "stopId": "2717",
+      "name": "Fuklar"
+    },
+    {
+      "stopId": "2192",
+      "name": "Snajja"
+    },
+    {
+      "stopId": "6226",
+      "name": "Venture"
+    },
+    {
+      "stopId": "6228",
+      "name": "Villagg"
+    },
+    {
+      "stopId": "2191",
+      "name": "Snajja"
+    },
+    {
+      "stopId": "139",
+      "name": "Barka"
+    },
+    {
+      "stopId": "2215",
+      "name": "Pitkal"
+    },
+    {
+      "stopId": "2216",
+      "name": "Depiro"
+    },
+    {
+      "stopId": "1411",
+      "name": "Tarag"
+    },
+    {
+      "stopId": "1412",
+      "name": "Turretta"
+    },
+    {
+      "stopId": "6185",
+      "name": "Birkirkara 1"
+    },
+    {
+      "stopId": "219",
+      "name": "Bellic"
+    },
+    {
+      "stopId": "227",
+      "name": "Rokku"
+    },
+    {
+      "stopId": "229",
+      "name": "Sciortino"
+    },
+    {
+      "stopId": "230",
+      "name": "Agira"
+    },
+    {
+      "stopId": "231",
+      "name": "Rokku"
+    },
+    {
+      "stopId": "6354",
+      "name": "Mula"
+    },
+    {
+      "stopId": "6368",
+      "name": "Bonnici"
+    },
+    {
+      "stopId": "6355",
+      "name": "Kosbor"
+    },
+    {
+      "stopId": "2474",
+      "name": "Srina"
+    },
+    {
+      "stopId": "6405",
+      "name": "Batu"
+    },
+    {
+      "stopId": "2476",
+      "name": "Kurkanta"
+    },
+    {
+      "stopId": "2482",
+      "name": "Qubbajt"
+    },
+    {
+      "stopId": "2483",
+      "name": "Gimach"
+    },
+    {
+      "stopId": "6215",
+      "name": "Pelagju"
+    },
+    {
+      "stopId": "6353",
+      "name": "Kandlora"
+    },
+    {
+      "stopId": "6217",
+      "name": "Karkanta"
+    },
+    {
+      "stopId": "4621",
+      "name": "Ghaqda"
+    },
+    {
+      "stopId": "4616",
+      "name": "Hammett"
+    },
+    {
+      "stopId": "6219",
+      "name": "Armar"
+    },
+    {
+      "stopId": "6220",
+      "name": "Furnar"
+    },
+    {
+      "stopId": "6221",
+      "name": "Hobz"
+    },
+    {
+      "stopId": "6379",
+      "name": "Merghat"
+    },
+    {
+      "stopId": "6380",
+      "name": "Birrerija"
+    },
+    {
+      "stopId": "6381",
+      "name": "Negozju"
+    },
+    {
+      "stopId": "6342",
+      "name": "Daqqaqa"
+    },
+    {
+      "stopId": "6257",
+      "name": "Sejba"
+    },
+    {
+      "stopId": "1515",
+      "name": "Bizantini"
+    },
+    {
+      "stopId": "6259",
+      "name": "Maqluba"
+    },
+    {
+      "stopId": "6375",
+      "name": "Gardenja"
+    },
+    {
+      "stopId": "2289",
+      "name": "Bruka"
+    },
+    {
+      "stopId": "365",
+      "name": "Diacono"
+    },
+    {
+      "stopId": "366",
+      "name": "Zejtun"
+    },
+    {
+      "stopId": "367",
+      "name": "Farrugia"
+    },
+    {
+      "stopId": "369",
+      "name": "Ghadam"
+    },
+    {
+      "stopId": "6382",
+      "name": "Fekruna"
+    },
+    {
+      "stopId": "1555",
+      "name": "Ferretti"
+    },
+    {
+      "stopId": "1556",
+      "name": "Fossili"
+    },
+    {
+      "stopId": "6139",
+      "name": "Witja"
+    },
+    {
+      "stopId": "3535",
+      "name": "1st Avenue"
+    },
+    {
+      "stopId": "6516",
+      "name": "Cawsli"
+    },
+    {
+      "stopId": "1605",
+      "name": "Merhla"
+    },
+    {
+      "stopId": "1606",
+      "name": "Theuma"
+    },
+    {
+      "stopId": "1607",
+      "name": "Mattei"
+    },
+    {
+      "stopId": "1608",
+      "name": "Alfredo"
+    },
+    {
+      "stopId": "373",
+      "name": "Hotob 1"
+    },
+    {
+      "stopId": "1548",
+      "name": "Marsaxlokk"
+    },
+    {
+      "stopId": "378",
+      "name": "Sajjieda"
+    },
+    {
+      "stopId": "4027",
+      "name": "Alka"
+    },
+    {
+      "stopId": "6433",
+      "name": "Xbieki"
+    },
+    {
+      "stopId": "6434",
+      "name": "Gebel"
+    },
+    {
+      "stopId": "6435",
+      "name": "Haruf"
+    },
+    {
+      "stopId": "1466",
+      "name": "Papa"
+    },
+    {
+      "stopId": "6443",
+      "name": "Maritime"
+    },
+    {
+      "stopId": "6444",
+      "name": "Znuber"
+    },
+    {
+      "stopId": "6198",
+      "name": "Cnus"
+    },
+    {
+      "stopId": "6199",
+      "name": "Gharajjex"
+    },
+    {
+      "stopId": "1675",
+      "name": "Nazzarenu"
+    },
+    {
+      "stopId": "2511",
+      "name": "Xintill"
+    },
+    {
+      "stopId": "6148",
+      "name": "Bombi 2A"
+    },
+    {
+      "stopId": "1662",
+      "name": "Gwiedi"
+    },
+    {
+      "stopId": "1663",
+      "name": "Wistin"
+    },
+    {
+      "stopId": "1664",
+      "name": "Isqof"
+    },
+    {
+      "stopId": "1666",
+      "name": "Rumana"
+    },
+    {
+      "stopId": "1668",
+      "name": "Huxlief"
+    },
+    {
+      "stopId": "389",
+      "name": "Haddiema"
+    },
+    {
+      "stopId": "6302",
+      "name": "Palma"
+    },
+    {
+      "stopId": "6327",
+      "name": "Melita"
+    },
+    {
+      "stopId": "460",
+      "name": "Santwarju"
+    },
+    {
+      "stopId": "461",
+      "name": "Baruni"
+    },
+    {
+      "stopId": "1614",
+      "name": "Villabate"
+    },
+    {
+      "stopId": "6204",
+      "name": "Silla"
+    },
+    {
+      "stopId": "1615",
+      "name": "Newl"
+    },
+    {
+      "stopId": "6346",
+      "name": "Qrempuc"
+    },
+    {
+      "stopId": "6398",
+      "name": "Buzbiez"
+    },
+    {
+      "stopId": "6432",
+      "name": "Blajjiet"
+    },
+    {
+      "stopId": "1670",
+      "name": "Zonqor"
+    },
+    {
+      "stopId": "1671",
+      "name": "Sdieri"
+    },
+    {
+      "stopId": "1672",
+      "name": "Ghawwiema"
+    },
+    {
+      "stopId": "1673",
+      "name": "Polo"
+    },
+    {
+      "stopId": "1674",
+      "name": "Tarcis"
+    },
+    {
+      "stopId": "3982",
+      "name": "Dennis"
+    },
+    {
+      "stopId": "3983",
+      "name": "Gandolfi"
+    },
+    {
+      "stopId": "3530",
+      "name": "Jerma"
+    },
+    {
+      "stopId": "2266",
+      "name": "Hofra"
+    },
+    {
+      "stopId": "2834",
+      "name": "Sebbellika"
+    },
+    {
+      "stopId": "2835",
+      "name": "Bumunqar"
+    },
+    {
+      "stopId": "2836",
+      "name": "Marzebb"
+    },
+    {
+      "stopId": "1366",
+      "name": "Bocci"
+    },
+    {
+      "stopId": "1367",
+      "name": "Wignacourt"
+    },
+    {
+      "stopId": "1369",
+      "name": "Ritchie"
+    },
+    {
+      "stopId": "2706",
+      "name": "Mahoney"
+    },
+    {
+      "stopId": "6390",
+      "name": "Elija"
+    },
+    {
+      "stopId": "2708",
+      "name": "Ispnott"
+    },
+    {
+      "stopId": "6422",
+      "name": "Smart City 1"
+    },
+    {
+      "stopId": "1370",
+      "name": "Xghajra"
+    },
+    {
+      "stopId": "995",
+      "name": "Qammieh"
+    },
+    {
+      "stopId": "998",
+      "name": "Padrino"
+    },
+    {
+      "stopId": "999",
+      "name": "Skrajda"
+    },
+    {
+      "stopId": "1005",
+      "name": "Popeye"
+    },
+    {
+      "stopId": "1002",
+      "name": "Niklaw"
+    },
+    {
+      "stopId": "6440",
+      "name": "Ingraw"
+    },
+    {
+      "stopId": "2126",
+      "name": "Grima"
+    },
+    {
+      "stopId": "1124",
+      "name": "Riviera"
+    },
+    {
+      "stopId": "2129",
+      "name": "Mrejnu 2"
+    },
+    {
+      "stopId": "2131",
+      "name": "Temi"
+    },
+    {
+      "stopId": "1129",
+      "name": "Mgarr"
+    },
+    {
+      "stopId": "1214",
+      "name": "Gharusa"
+    },
+    {
+      "stopId": "2315",
+      "name": "Egbieh"
+    },
+    {
+      "stopId": "6441",
+      "name": "Fabriki"
+    },
+    {
+      "stopId": "2321",
+      "name": "Arznu"
+    },
+    {
+      "stopId": "2322",
+      "name": "Widna"
+    },
+    {
+      "stopId": "6265",
+      "name": "Evangelista"
+    },
+    {
+      "stopId": "2507",
+      "name": "Normandy"
+    },
+    {
+      "stopId": "2547",
+      "name": "Pembroke Park & Ride 3"
+    },
+    {
+      "stopId": "2441",
+      "name": "Mercer 2"
+    },
+    {
+      "stopId": "6361",
+      "name": "Ghermieri"
+    },
+    {
+      "stopId": "6160",
+      "name": "Ghemieri 1"
+    },
+    {
+      "stopId": "192",
+      "name": "Carmel"
+    },
+    {
+      "stopId": "193",
+      "name": "Incita"
+    },
+    {
+      "stopId": "194",
+      "name": "Warda 1"
+    },
+    {
+      "stopId": "6357",
+      "name": "Mula"
+    },
+    {
+      "stopId": "6395",
+      "name": "Ruwa"
+    },
+    {
+      "stopId": "6328",
+      "name": "Xerri"
+    },
+    {
+      "stopId": "6329",
+      "name": "Locker"
+    },
+    {
+      "stopId": "2092",
+      "name": "Huber"
+    },
+    {
+      "stopId": "6135",
+      "name": "Trofimu"
+    },
+    {
+      "stopId": "6383",
+      "name": "Agata"
+    },
+    {
+      "stopId": "3516",
+      "name": "Savoy"
+    },
+    {
+      "stopId": "6321",
+      "name": "Reggie"
+    },
+    {
+      "stopId": "2558",
+      "name": "Birkirkara 2"
+    },
+    {
+      "stopId": "2415",
+      "name": "Spinnelli"
+    },
+    {
+      "stopId": "2416",
+      "name": "Briegex"
+    },
+    {
+      "stopId": "2560",
+      "name": "Fleur de Lys 3"
+    },
+    {
+      "stopId": "6409",
+      "name": "Marsa 1"
+    },
+    {
+      "stopId": "1371",
+      "name": "Penza"
+    },
+    {
+      "stopId": "1372",
+      "name": "Cern"
+    },
+    {
+      "stopId": "1374",
+      "name": "Gakbu"
+    },
+    {
+      "stopId": "1375",
+      "name": "Wignacourt"
+    },
+    {
+      "stopId": "1376",
+      "name": "Bocci"
+    },
+    {
+      "stopId": "2832",
+      "name": "Marzebb"
+    },
+    {
+      "stopId": "2267",
+      "name": "Alessio"
+    },
+    {
+      "stopId": "2268",
+      "name": "Burbur"
+    },
+    {
+      "stopId": "2269",
+      "name": "Imqaddsa"
+    },
+    {
+      "stopId": "462",
+      "name": "Medjatrici"
+    },
+    {
+      "stopId": "463",
+      "name": "Madrin"
+    },
+    {
+      "stopId": "465",
+      "name": "Hompesch"
+    },
+    {
+      "stopId": "466",
+      "name": "Gallu"
+    },
+    {
+      "stopId": "467",
+      "name": "Fgura"
+    },
+    {
+      "stopId": "468",
+      "name": "Punika"
+    },
+    {
+      "stopId": "469",
+      "name": "Blandun"
+    },
+    {
+      "stopId": "2066",
+      "name": "Baruza"
+    },
+    {
+      "stopId": "2067",
+      "name": "Korvu"
+    },
+    {
+      "stopId": "2084",
+      "name": "Kalci"
+    },
+    {
+      "stopId": "2085",
+      "name": "Borg"
+    },
+    {
+      "stopId": "1223",
+      "name": "Zwejt"
+    },
+    {
+      "stopId": "2438",
+      "name": "Boffa"
+    },
+    {
+      "stopId": "2439",
+      "name": "Polyclinic"
+    },
+    {
+      "stopId": "1590",
+      "name": "Anxjur"
+    },
+    {
+      "stopId": "1594",
+      "name": "Hanxul"
+    },
+    {
+      "stopId": "456",
+      "name": "Gwakkin"
+    },
+    {
+      "stopId": "458",
+      "name": "Maggi"
+    },
+    {
+      "stopId": "459",
+      "name": "Hamra"
+    },
+    {
+      "stopId": "2248",
+      "name": "Hawlija"
+    },
+    {
+      "stopId": "2250",
+      "name": "Sultan"
+    },
+    {
+      "stopId": "2252",
+      "name": "Dejqa"
+    },
+    {
+      "stopId": "2253",
+      "name": "Verdala"
+    },
+    {
+      "stopId": "2440",
+      "name": "Park & Ride 2"
+    },
+    {
+      "stopId": "2470",
+      "name": "Spencer"
+    },
+    {
+      "stopId": "6336",
+      "name": "Mahzen"
+    },
+    {
+      "stopId": "2385",
+      "name": "Pinto"
+    },
+    {
+      "stopId": "2387",
+      "name": "Waterfront"
+    },
+    {
+      "stopId": "2388",
+      "name": "Kurcifiss"
+    },
+    {
+      "stopId": "6370",
+      "name": "Duminku"
+    },
+    {
+      "stopId": "2395",
+      "name": "Marsamxett"
+    },
+    {
+      "stopId": "3649",
+      "name": "Arcisqof"
+    },
+    {
+      "stopId": "2370",
+      "name": "Fossa"
+    },
+    {
+      "stopId": "6182",
+      "name": "Boffa"
+    },
+    {
+      "stopId": "6146",
+      "name": "Universita 3"
+    },
+    {
+      "stopId": "2793",
+      "name": "Guze"
+    },
+    {
+      "stopId": "2194",
+      "name": "Stadium"
+    },
+    {
+      "stopId": "4125",
+      "name": "Gibjun"
+    },
+    {
+      "stopId": "5674",
+      "name": "Gheneb"
+    },
+    {
+      "stopId": "2196",
+      "name": "Waqqafa"
+    },
+    {
+      "stopId": "1152",
+      "name": "Gaspare"
+    },
+    {
+      "stopId": "1075",
+      "name": "Frar"
+    },
+    {
+      "stopId": "1471",
+      "name": "Paci"
+    },
+    {
+      "stopId": "6376",
+      "name": "Lorenzi"
+    },
+    {
+      "stopId": "235",
+      "name": "Luret"
+    },
+    {
+      "stopId": "240",
+      "name": "Pinto"
+    },
+    {
+      "stopId": "5515",
+      "name": "Anici"
+    },
+    {
+      "stopId": "243",
+      "name": "Arkata"
+    },
+    {
+      "stopId": "6446",
+      "name": "Serduq"
+    },
+    {
+      "stopId": "1553",
+      "name": "Kampanjol"
+    },
+    {
+      "stopId": "1554",
+      "name": "Cachia"
+    },
+    {
+      "stopId": "6448",
+      "name": "Skola"
+    },
+    {
+      "stopId": "6449",
+      "name": "Tabella"
+    },
+    {
+      "stopId": "6450",
+      "name": "Pasti"
+    },
+    {
+      "stopId": "6451",
+      "name": "Dawl"
+    },
+    {
+      "stopId": "6452",
+      "name": "Kordin Industrial"
+    },
+    {
+      "stopId": "1010",
+      "name": "Mistra"
+    },
+    {
+      "stopId": "1015",
+      "name": "Pawlu"
+    },
+    {
+      "stopId": "1016",
+      "name": "Vecca"
+    },
+    {
+      "stopId": "2979",
+      "name": "Bahar"
+    },
+    {
+      "stopId": "1019",
+      "name": "Geraldu"
+    },
+    {
+      "stopId": "1020",
+      "name": "Bandieri"
+    },
+    {
+      "stopId": "1021",
+      "name": "Mary"
+    },
+    {
+      "stopId": "6269",
+      "name": "Ghasfur"
+    },
+    {
+      "stopId": "1026",
+      "name": "Salini"
+    },
+    {
+      "stopId": "1027",
+      "name": "Maghtab"
+    },
+    {
+      "stopId": "6297",
+      "name": "Pwales"
+    },
+    {
+      "stopId": "6167",
+      "name": "Limbordin"
+    },
+    {
+      "stopId": "1122",
+      "name": "Riviera"
+    },
+    {
+      "stopId": "3526",
+      "name": "Principessa"
+    },
+    {
+      "stopId": "6320",
+      "name": "Qoton"
+    },
+    {
+      "stopId": "2138",
+      "name": "Mrejnu 2"
+    },
+    {
+      "stopId": "1127",
+      "name": "Mrejnu"
+    },
+    {
+      "stopId": "1128",
+      "name": "Luke"
+    },
+    {
+      "stopId": "6006",
+      "name": "Forti"
+    },
+    {
+      "stopId": "6010",
+      "name": "MCAST Mosta"
+    },
+    {
+      "stopId": "6011",
+      "name": "Targa 3"
+    },
+    {
+      "stopId": "1083",
+      "name": "Gharghur"
+    },
+    {
+      "stopId": "1084",
+      "name": "Bartilmew"
+    },
+    {
+      "stopId": "1085",
+      "name": "Gargallo"
+    },
+    {
+      "stopId": "1087",
+      "name": "Imnara"
+    },
+    {
+      "stopId": "1144",
+      "name": "Daqqaq"
+    },
+    {
+      "stopId": "1276",
+      "name": "Portelli"
+    },
+    {
+      "stopId": "1277",
+      "name": "Cimiterju"
+    },
+    {
+      "stopId": "1221",
+      "name": "Karm"
+    },
+    {
+      "stopId": "1695",
+      "name": "Mizzi"
+    },
+    {
+      "stopId": "1715",
+      "name": "Fortunato"
+    },
+    {
+      "stopId": "1718",
+      "name": "Xewkija"
+    },
+    {
+      "stopId": "1767",
+      "name": "Industrijali"
+    },
+    {
+      "stopId": "4686",
+      "name": "Indipendenza"
+    },
+    {
+      "stopId": "1770",
+      "name": "Hniena"
+    },
+    {
+      "stopId": "1773",
+      "name": "Ghajnsielem"
+    },
+    {
+      "stopId": "1775",
+      "name": "Chambray"
+    },
+    {
+      "stopId": "1776",
+      "name": "Mgarr"
+    },
+    {
+      "stopId": "1735",
+      "name": "Vapur"
+    },
+    {
+      "stopId": "2517",
+      "name": "Victoria Bay 2"
+    },
+    {
+      "stopId": "1763",
+      "name": "Canga"
+    },
+    {
+      "stopId": "1764",
+      "name": "Hamrija"
+    },
+    {
+      "stopId": "1765",
+      "name": "MCAST G"
+    },
+    {
+      "stopId": "1766",
+      "name": "Elizabetta"
+    },
+    {
+      "stopId": "4709",
+      "name": "Maria"
+    },
+    {
+      "stopId": "1754",
+      "name": "Racetrack"
+    },
+    {
+      "stopId": "1719",
+      "name": "Xhajma"
+    },
+    {
+      "stopId": "2518",
+      "name": "Victoria Bay 3"
+    },
+    {
+      "stopId": "1724",
+      "name": "Dicembru"
+    },
+    {
+      "stopId": "4022",
+      "name": "Qorrot"
+    },
+    {
+      "stopId": "4016",
+      "name": "Weraq"
+    },
+    {
+      "stopId": "4023",
+      "name": "Qorrot"
+    },
+    {
+      "stopId": "4754",
+      "name": "Kassja"
+    },
+    {
+      "stopId": "4756",
+      "name": "Kuncizzjoni"
+    },
+    {
+      "stopId": "4757",
+      "name": "Gafan"
+    },
+    {
+      "stopId": "1729",
+      "name": "Buttigieg"
+    },
+    {
+      "stopId": "4743",
+      "name": "Gudja"
+    },
+    {
+      "stopId": "4744",
+      "name": "Hamri"
+    },
+    {
+      "stopId": "4691",
+      "name": "Loreto"
+    },
+    {
+      "stopId": "1897",
+      "name": "Cawla"
+    },
+    {
+      "stopId": "1898",
+      "name": "Qasam"
+    },
+    {
+      "stopId": "1906",
+      "name": "Randu"
+    },
+    {
+      "stopId": "1909",
+      "name": "Munxar"
+    },
+    {
+      "stopId": "1796",
+      "name": "Seminarju"
+    },
+    {
+      "stopId": "9994",
+      "name": "Victoria"
+    },
+    {
+      "stopId": "4005",
+      "name": "Dimech"
+    },
+    {
+      "stopId": "4007",
+      "name": "Munxar"
+    },
+    {
+      "stopId": "4701",
+      "name": "Luvier"
+    },
+    {
+      "stopId": "4706",
+      "name": "Xadba"
+    },
+    {
+      "stopId": "1830",
+      "name": "Grotta"
+    },
+    {
+      "stopId": "1831",
+      "name": "Lewz"
+    },
+    {
+      "stopId": "1832",
+      "name": "Tuta"
+    },
+    {
+      "stopId": "1833",
+      "name": "Ghajn"
+    },
+    {
+      "stopId": "4009",
+      "name": "Andar"
+    },
+    {
+      "stopId": "1835",
+      "name": "Vincenzo"
+    },
+    {
+      "stopId": "1951",
+      "name": "Zejta"
+    },
+    {
+      "stopId": "1959",
+      "name": "Massar"
+    },
+    {
+      "stopId": "1960",
+      "name": "Parisot"
+    },
+    {
+      "stopId": "4713",
+      "name": "Spiera"
+    },
+    {
+      "stopId": "4714",
+      "name": "Fran"
+    },
+    {
+      "stopId": "4716",
+      "name": "Warda"
+    },
+    {
+      "stopId": "4718",
+      "name": "Xerri"
+    },
+    {
+      "stopId": "4719",
+      "name": "Bullara"
+    },
+    {
+      "stopId": "2023",
+      "name": "Tempji"
+    },
+    {
+      "stopId": "1970",
+      "name": "Tafla"
+    },
+    {
+      "stopId": "1971",
+      "name": "Hamet"
+    },
+    {
+      "stopId": "1972",
+      "name": "Leonardu"
+    },
+    {
+      "stopId": "1974",
+      "name": "Zejta"
+    },
+    {
+      "stopId": "1697",
+      "name": "Repubblika"
+    },
+    {
+      "stopId": "1699",
+      "name": "Demnija"
+    },
+    {
+      "stopId": "4694",
+      "name": "Ursula"
+    },
+    {
+      "stopId": "1888",
+      "name": "Papa"
+    },
+    {
+      "stopId": "4761",
+      "name": "Gwanni"
+    },
+    {
+      "stopId": "1890",
+      "name": "Karmni"
+    },
+    {
+      "stopId": "1891",
+      "name": "Pinu"
+    },
+    {
+      "stopId": "1894",
+      "name": "Fanal"
+    },
+    {
+      "stopId": "1895",
+      "name": "Nazzarenu"
+    },
+    {
+      "stopId": "1896",
+      "name": "Ghasri"
+    },
+    {
+      "stopId": "4762",
+      "name": "Gwanni"
+    },
+    {
+      "stopId": "1842",
+      "name": "Orsla"
+    },
+    {
+      "stopId": "1712",
+      "name": "Hofra"
+    },
+    {
+      "stopId": "1702",
+      "name": "Abram"
+    },
+    {
+      "stopId": "4749",
+      "name": "Mikiel"
+    },
+    {
+      "stopId": "4751",
+      "name": "Saghtrija"
+    },
+    {
+      "stopId": "4752",
+      "name": "Mhelhel"
+    },
+    {
+      "stopId": "1711",
+      "name": "Bez"
+    },
+    {
+      "stopId": "1797",
+      "name": "Kapuccini"
+    },
+    {
+      "stopId": "1799",
+      "name": "Xambekk"
+    },
+    {
+      "stopId": "1801",
+      "name": "Harrax"
+    },
+    {
+      "stopId": "1808",
+      "name": "Xwejni"
+    },
+    {
+      "stopId": "1810",
+      "name": "Galea"
+    },
+    {
+      "stopId": "1994",
+      "name": "Sajjied"
+    },
+    {
+      "stopId": "1995",
+      "name": "Masri"
+    },
+    {
+      "stopId": "1996",
+      "name": "Pergla"
+    },
+    {
+      "stopId": "1998",
+      "name": "Eghzien"
+    },
+    {
+      "stopId": "4698",
+      "name": "Ixtabi"
+    },
+    {
+      "stopId": "1915",
+      "name": "Dbiegi"
+    },
+    {
+      "stopId": "1991",
+      "name": "Dwejra"
+    },
+    {
+      "stopId": "2519",
+      "name": "Victoria Bay 4"
+    },
+    {
+      "stopId": "1926",
+      "name": "Brajtu"
+    },
+    {
+      "stopId": "1924",
+      "name": "Gharb"
+    },
+    {
+      "stopId": "1923",
+      "name": "Birbura"
+    },
+    {
+      "stopId": "1921",
+      "name": "Ballaqqi"
+    },
+    {
+      "stopId": "1919",
+      "name": "Wileg"
+    },
+    {
+      "stopId": "4721",
+      "name": "Pawluzzu"
+    },
+    {
+      "stopId": "4699",
+      "name": "Punent"
+    },
+    {
+      "stopId": "1930",
+      "name": "Hawt"
+    },
+    {
+      "stopId": "1940",
+      "name": "Berrini"
+    },
+    {
+      "stopId": "1942",
+      "name": "Santa Lucija"
+    },
+    {
+      "stopId": "1944",
+      "name": "Ghadra"
+    },
+    {
+      "stopId": "1945",
+      "name": "Kercem"
+    },
+    {
+      "stopId": "1947",
+      "name": "Girgor"
+    },
+    {
+      "stopId": "2000",
+      "name": "Vjal"
+    },
+    {
+      "stopId": "2002",
+      "name": "Bayer"
+    },
+    {
+      "stopId": "2005",
+      "name": "Kommittiva"
+    },
+    {
+      "stopId": "2009",
+      "name": "Madonna"
+    },
+    {
+      "stopId": "2010",
+      "name": "Nicca"
+    },
+    {
+      "stopId": "2011",
+      "name": "Gwann"
+    },
+    {
+      "stopId": "2012",
+      "name": "Kemmuna"
+    },
+    {
+      "stopId": "4760",
+      "name": "Zammit"
+    },
+    {
+      "stopId": "4024",
+      "name": "D Amato"
+    },
+    {
+      "stopId": "6420",
+      "name": "Horob"
+    },
+    {
+      "stopId": "4690",
+      "name": "Simirat"
+    },
+    {
+      "stopId": "4735",
+      "name": "Giljan"
+    },
+    {
+      "stopId": "4737",
+      "name": "Ghajn"
+    },
+    {
+      "stopId": "4738",
+      "name": "Tuta"
+    },
+    {
+      "stopId": "4740",
+      "name": "Grotta"
+    },
+    {
+      "stopId": "6453",
+      "name": "Addolorata 1"
+    },
+    {
+      "stopId": "2186",
+      "name": "Waqqafa"
+    }
+  ]
+}

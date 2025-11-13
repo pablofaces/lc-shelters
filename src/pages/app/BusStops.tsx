@@ -7,19 +7,24 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { LoadingSpinner } from "@/components/ui/loading-spinner"
+import { SkeletonBusStopCard } from "@/components/ui/skeleton-card"
 import { supabase } from "@/integrations/supabase/client"
 import { useTenant } from "@/hooks/useTenant"
 import { MapPin, Search, Filter, Image as ImageIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { BusStopCard } from "@/components/bus-stops/BusStopCard"
 
 interface BusStop {
   id: string
   tm_ref: string
+  tm_number?: string
   faces_ref?: string
   street_name: string
   locality: string
   lat?: number
   lng?: number
+  google_photo_url?: string
+  google_rating?: number
   project?: {
     id: string
     status: string
@@ -121,6 +126,7 @@ export default function BusStops() {
     
     const query = searchQuery.toLowerCase()
     return busStops.filter(stop => 
+      (stop.tm_number && stop.tm_number.toLowerCase().includes(query)) ||
       stop.tm_ref.toLowerCase().includes(query) ||
       stop.street_name.toLowerCase().includes(query) ||
       stop.locality.toLowerCase().includes(query)
@@ -144,7 +150,7 @@ export default function BusStops() {
   }
 
   const getStageColor = (stage: string | null) => {
-    if (!stage) return 'bg-gray-100 text-gray-700'
+    if (!stage) return 'bg-gray-100 text-gray-900'
     
     const colors: Record<string, string> = {
       'draft': 'bg-gray-100 text-gray-700',
@@ -156,7 +162,7 @@ export default function BusStops() {
       'installation': 'bg-yellow-100 text-yellow-700',
       'completed': 'bg-green-100 text-green-700'
     }
-    return colors[stage] || 'bg-gray-100 text-gray-700'
+    return colors[stage] || 'bg-gray-100 text-gray-900'
   }
 
   const getFilterTitle = () => {
@@ -174,16 +180,6 @@ export default function BusStops() {
     return 'All Bus Stops'
   }
 
-  if (isLoading) {
-    return (
-      <PageLayout>
-        <div className="flex items-center justify-center min-h-[60vh]">
-          <LoadingSpinner size="lg" />
-        </div>
-      </PageLayout>
-    )
-  }
-
   return (
     <PageLayout>
       <div className="space-y-6">
@@ -191,9 +187,11 @@ export default function BusStops() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-xl font-semibold text-gray-900">{getFilterTitle()}</h1>
-            <p className="text-xs text-gray-600 mt-1">
-              {filteredBusStops.length} bus stop{filteredBusStops.length !== 1 ? 's' : ''}
-            </p>
+            {!isLoading && (
+              <p className="text-xs text-gray-600 mt-1">
+                {filteredBusStops.length} bus stop{filteredBusStops.length !== 1 ? 's' : ''}
+              </p>
+            )}
           </div>
           <Button variant="secondary" onClick={() => navigate('/app/dashboard')}>
             Back to Dashboard
@@ -275,7 +273,13 @@ export default function BusStops() {
         </Card>
 
         {/* Bus Stop Cards Grid */}
-        {filteredBusStops.length === 0 ? (
+        {isLoading ? (
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <SkeletonBusStopCard key={i} />
+            ))}
+          </div>
+        ) : filteredBusStops.length === 0 ? (
           <Card>
             <CardContent className="py-12">
               <div className="text-center">
@@ -286,90 +290,15 @@ export default function BusStops() {
           </Card>
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredBusStops.map((busStop) => {
-              const project = Array.isArray(busStop.project) ? busStop.project[0] : busStop.project
-              const hasProject = !!project
-              const stage = project?.status || null
-
-              const handleClick = () => {
-                navigate(`/app/bus-stops/${busStop.id}`)
-              }
-
-              return (
-                <Card 
-                  key={busStop.id}
-                  className="overflow-hidden transition-all group cursor-pointer hover:shadow-lg hover:border-primary"
-                  onClick={handleClick}
-                >
-                  {/* Photo Placeholder */}
-                  <div className="relative h-32 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                    <ImageIcon className="h-10 w-10 text-gray-400" />
-                    
-                    {/* Stage Badge */}
-                    {hasProject && (
-                      <div className="absolute top-3 right-3">
-                        <Badge className={cn("text-xs font-medium", getStageColor(stage))}>
-                          {getStageLabel(stage)}
-                        </Badge>
-                      </div>
-                    )}
-                    
-                    {/* No Project Badge */}
-                    {!hasProject && (
-                      <div className="absolute top-3 right-3">
-                        <Badge className="text-xs font-medium bg-white border border-gray-300">
-                          Available
-                        </Badge>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Card Content */}
-                  <CardContent className="p-3">
-                    {/* References */}
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <div className="flex items-center gap-1.5">
-                        <MapPin className="h-3 w-3 text-primary" />
-                        <span className="text-xs font-mono font-semibold text-primary">
-                          {busStop.tm_ref}
-                        </span>
-                      </div>
-                      {busStop.faces_ref && (
-                        <span className="text-xs font-mono font-medium text-gray-600">
-                          {busStop.faces_ref}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Street Name */}
-                    <h3 className="text-sm font-semibold text-gray-900 mb-1 line-clamp-2 group-hover:text-primary transition-colors">
-                      {busStop.street_name}
-                    </h3>
-
-                    {/* Locality */}
-                    <p className="text-xs text-muted-foreground">
-                      {busStop.locality}
-                    </p>
-
-                    {/* Coordinates */}
-                    {busStop.lat && busStop.lng && (
-                      <p className="text-[10px] text-muted-foreground mt-1.5 font-mono">
-                        {busStop.lat.toFixed(6)}, {busStop.lng.toFixed(6)}
-                      </p>
-                    )}
-
-                    {/* Action Hint */}
-                    {hasProject && (
-                      <div className="mt-2 pt-2 border-t">
-                        <p className="text-[10px] text-primary font-medium">
-                          Click to view project →
-                        </p>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              )
-            })}
+            {filteredBusStops.map((busStop) => (
+              <BusStopCard
+                key={busStop.id}
+                busStop={busStop}
+                onClick={() => navigate(`/app/bus-stops/${busStop.id}`)}
+                getStageColor={getStageColor}
+                getStageLabel={getStageLabel}
+              />
+            ))}
           </div>
         )}
       </div>

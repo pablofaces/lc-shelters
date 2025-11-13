@@ -1,0 +1,41 @@
+{
+  "check_date": "2025-11-07T14:36:30.731Z",
+  "checks": [
+    {
+      "name": "NSO Demographics",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "Airbnb Mapping",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "NSO Validation",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "Cross-Reference",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "summary": {
+    "total_errors": 0,
+    "total_warnings": 0,
+    "overall_status": "PASS",
+    "production_ready": true
+  },
+  "details": {
+    "nso_demographics_localities": 67,
+    "airbnb_listings_mapped": 12570,
+    "airbnb_mapping_success_rate": "100.00%",
+    "nso_validation_occupancy": "60.6%"
+  }
+}

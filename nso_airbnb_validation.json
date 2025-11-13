@@ -1,0 +1,21 @@
+{
+  "validation_date": "2025-11-07T14:33:10.560Z",
+  "nso_data": {
+    "source": "Q2/2025 Official Statistics",
+    "monthly_guests": 31682,
+    "period": "April-June 2025"
+  },
+  "airbnb_data": {
+    "source": "Inside Airbnb September 2025",
+    "capacity": 52278,
+    "listings": 12570
+  },
+  "validation": {
+    "assumed_occupancy": 0.55,
+    "assumed_avg_stay": 5.2,
+    "nso_implied_capacity": 9985,
+    "optimal_multiplier": 0.19,
+    "recommended_str_capacity": 9985
+  },
+  "confidence": "MEDIUM"
+}

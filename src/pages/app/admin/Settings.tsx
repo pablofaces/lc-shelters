@@ -9,9 +9,12 @@ import { Separator } from "@/components/ui/separator"
 import { Switch } from "@/components/ui/switch"
 import { useTenant } from "@/hooks/useTenant"
 import { supabase } from "@/integrations/supabase/client"
-import { CheckCircle2, AlertCircle, HelpCircle, ArrowRight } from "lucide-react"
+import { CheckCircle2, AlertCircle, HelpCircle, ArrowRight, Database } from "lucide-react"
 import { Link } from "react-router-dom"
 import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { PassengerDataImport } from "@/components/admin/PassengerDataImport"
+import { NSODataImport } from "@/components/admin/NSODataImport"
 
 export default function AdminSettings() {
   const { currentTenant } = useTenant()
@@ -102,6 +105,7 @@ export default function AdminSettings() {
                 id="org-name"
                 defaultValue={currentTenant?.tenant_name}
                 placeholder="Enter organization name"
+                disabled
               />
             </div>
             <div className="space-y-2">
@@ -113,7 +117,6 @@ export default function AdminSettings() {
                 disabled
               />
             </div>
-            <Button>Save Changes</Button>
           </CardContent>
         </Card>
 
@@ -246,6 +249,36 @@ export default function AdminSettings() {
               </p>
               <Input type="number" defaultValue="30" placeholder="Minutes" />
             </div>
+          </CardContent>
+        </Card>
+
+        {/* Data Management */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Data Management</CardTitle>
+            <CardDescription>
+              Import and manage system data
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Tabs defaultValue="passenger-data" className="w-full">
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="passenger-data">
+                  <Database className="h-4 w-4 mr-2" />
+                  Passenger Data
+                </TabsTrigger>
+                <TabsTrigger value="nso-data">
+                  <Database className="h-4 w-4 mr-2" />
+                  NSO Statistics
+                </TabsTrigger>
+              </TabsList>
+              <TabsContent value="passenger-data" className="mt-6">
+                <PassengerDataImport />
+              </TabsContent>
+              <TabsContent value="nso-data" className="mt-6">
+                <NSODataImport />
+              </TabsContent>
+            </Tabs>
           </CardContent>
         </Card>
 

@@ -1,0 +1,419 @@
+{
+  "extraction_date": "2025-11-07T15:09:56.500Z",
+  "source": "NSO Table 4 (June 2025) + Inside Airbnb (Sept 2025)",
+  "malta_hotel_beds": 42465,
+  "gozo_hotel_beds": 1630,
+  "total_hotel_beds": 44095,
+  "total_airbnb_capacity": 52278,
+  "total_tourist_capacity": 96374,
+  "localities": [
+    {
+      "locality": "Tas-Sliema",
+      "airbnb_capacity": 6058,
+      "hotel_capacity": 5947,
+      "total_tourist_capacity": 12005
+    },
+    {
+      "locality": "San Pawl Il-Baħar",
+      "airbnb_capacity": 5654,
+      "hotel_capacity": 5551,
+      "total_tourist_capacity": 11205
+    },
+    {
+      "locality": "San Ġiljan",
+      "airbnb_capacity": 5559,
+      "hotel_capacity": 5457,
+      "total_tourist_capacity": 11016
+    },
+    {
+      "locality": "Il-Gżira",
+      "airbnb_capacity": 4325,
+      "hotel_capacity": 4246,
+      "total_tourist_capacity": 8571
+    },
+    {
+      "locality": "Il-Mellieħa",
+      "airbnb_capacity": 3037,
+      "hotel_capacity": 2981,
+      "total_tourist_capacity": 6018
+    },
+    {
+      "locality": "Valletta",
+      "airbnb_capacity": 2427,
+      "hotel_capacity": 2383,
+      "total_tourist_capacity": 4810
+    },
+    {
+      "locality": "Is-Swieqi",
+      "airbnb_capacity": 2162,
+      "hotel_capacity": 2122,
+      "total_tourist_capacity": 4284
+    },
+    {
+      "locality": "Marsaskala",
+      "airbnb_capacity": 1961,
+      "hotel_capacity": 1925,
+      "total_tourist_capacity": 3886
+    },
+    {
+      "locality": "L-Imsida",
+      "airbnb_capacity": 1653,
+      "hotel_capacity": 1623,
+      "total_tourist_capacity": 3276
+    },
+    {
+      "locality": "Ix-Xagħra",
+      "airbnb_capacity": 1675,
+      "hotel_capacity": 303,
+      "total_tourist_capacity": 1978
+    },
+    {
+      "locality": "Il-Birgu",
+      "airbnb_capacity": 975,
+      "hotel_capacity": 957,
+      "total_tourist_capacity": 1932
+    },
+    {
+      "locality": "San Ġwann",
+      "airbnb_capacity": 863,
+      "hotel_capacity": 847,
+      "total_tourist_capacity": 1710
+    },
+    {
+      "locality": "Iż-Żebbuġ",
+      "airbnb_capacity": 1246,
+      "hotel_capacity": 225,
+      "total_tourist_capacity": 1471
+    },
+    {
+      "locality": "Tal-Pieta'",
+      "airbnb_capacity": 682,
+      "hotel_capacity": 670,
+      "total_tourist_capacity": 1352
+    },
+    {
+      "locality": "Il-Ħamrun",
+      "airbnb_capacity": 608,
+      "hotel_capacity": 597,
+      "total_tourist_capacity": 1205
+    },
+    {
+      "locality": "Floriana",
+      "airbnb_capacity": 535,
+      "hotel_capacity": 525,
+      "total_tourist_capacity": 1060
+    },
+    {
+      "locality": "Marsaxlokk",
+      "airbnb_capacity": 518,
+      "hotel_capacity": 509,
+      "total_tourist_capacity": 1027
+    },
+    {
+      "locality": "In-Nadur",
+      "airbnb_capacity": 793,
+      "hotel_capacity": 143,
+      "total_tourist_capacity": 936
+    },
+    {
+      "locality": "L-Għarb",
+      "airbnb_capacity": 790,
+      "hotel_capacity": 143,
+      "total_tourist_capacity": 933
+    },
+    {
+      "locality": "Il-Munxar",
+      "airbnb_capacity": 784,
+      "hotel_capacity": 142,
+      "total_tourist_capacity": 926
+    },
+    {
+      "locality": "Il-Qala",
+      "airbnb_capacity": 729,
+      "hotel_capacity": 132,
+      "total_tourist_capacity": 861
+    },
+    {
+      "locality": "Ta' Xbiex",
+      "airbnb_capacity": 413,
+      "hotel_capacity": 405,
+      "total_tourist_capacity": 818
+    },
+    {
+      "locality": "Ir-Rabat",
+      "airbnb_capacity": 395,
+      "hotel_capacity": 388,
+      "total_tourist_capacity": 783
+    },
+    {
+      "locality": "Bormla",
+      "airbnb_capacity": 348,
+      "hotel_capacity": 342,
+      "total_tourist_capacity": 690
+    },
+    {
+      "locality": "San Lawrenz",
+      "airbnb_capacity": 570,
+      "hotel_capacity": 103,
+      "total_tourist_capacity": 673
+    },
+    {
+      "locality": "L-Imġarr",
+      "airbnb_capacity": 339,
+      "hotel_capacity": 333,
+      "total_tourist_capacity": 672
+    },
+    {
+      "locality": "Ħal Għargħur",
+      "airbnb_capacity": 322,
+      "hotel_capacity": 316,
+      "total_tourist_capacity": 638
+    },
+    {
+      "locality": "Il-Mosta",
+      "airbnb_capacity": 314,
+      "hotel_capacity": 308,
+      "total_tourist_capacity": 622
+    },
+    {
+      "locality": "L-Għasri",
+      "airbnb_capacity": 478,
+      "hotel_capacity": 86,
+      "total_tourist_capacity": 564
+    },
+    {
+      "locality": "Ir-Rabat, Għawdex",
+      "airbnb_capacity": 437,
+      "hotel_capacity": 79,
+      "total_tourist_capacity": 516
+    },
+    {
+      "locality": "Birżebbuġa",
+      "airbnb_capacity": 254,
+      "hotel_capacity": 249,
+      "total_tourist_capacity": 503
+    },
+    {
+      "locality": "Għajnsielem and Comino",
+      "airbnb_capacity": 425,
+      "hotel_capacity": 77,
+      "total_tourist_capacity": 502
+    },
+    {
+      "locality": "Ħal Qormi",
+      "airbnb_capacity": 247,
+      "hotel_capacity": 242,
+      "total_tourist_capacity": 489
+    },
+    {
+      "locality": "Ħaż-Żebbuġ",
+      "airbnb_capacity": 232,
+      "hotel_capacity": 228,
+      "total_tourist_capacity": 460
+    },
+    {
+      "locality": "In-Naxxar",
+      "airbnb_capacity": 230,
+      "hotel_capacity": 226,
+      "total_tourist_capacity": 456
+    },
+    {
+      "locality": "Il-Fgura",
+      "airbnb_capacity": 213,
+      "hotel_capacity": 209,
+      "total_tourist_capacity": 422
+    },
+    {
+      "locality": "Iż-Żejtun",
+      "airbnb_capacity": 209,
+      "hotel_capacity": 205,
+      "total_tourist_capacity": 414
+    },
+    {
+      "locality": "Ta' Kerċem",
+      "airbnb_capacity": 350,
+      "hotel_capacity": 63,
+      "total_tourist_capacity": 413
+    },
+    {
+      "locality": "L-Isla",
+      "airbnb_capacity": 207,
+      "hotel_capacity": 203,
+      "total_tourist_capacity": 410
+    },
+    {
+      "locality": "Birkirkara",
+      "airbnb_capacity": 205,
+      "hotel_capacity": 201,
+      "total_tourist_capacity": 406
+    },
+    {
+      "locality": "Ix-Xewkija",
+      "airbnb_capacity": 342,
+      "hotel_capacity": 62,
+      "total_tourist_capacity": 404
+    },
+    {
+      "locality": "Pembroke",
+      "airbnb_capacity": 204,
+      "hotel_capacity": 200,
+      "total_tourist_capacity": 404
+    },
+    {
+      "locality": "Ħal Għaxaq",
+      "airbnb_capacity": 177,
+      "hotel_capacity": 174,
+      "total_tourist_capacity": 351
+    },
+    {
+      "locality": "Santa Venera",
+      "airbnb_capacity": 173,
+      "hotel_capacity": 170,
+      "total_tourist_capacity": 343
+    },
+    {
+      "locality": "Ħal Luqa",
+      "airbnb_capacity": 171,
+      "hotel_capacity": 168,
+      "total_tourist_capacity": 339
+    },
+    {
+      "locality": "Ta' Sannat",
+      "airbnb_capacity": 275,
+      "hotel_capacity": 50,
+      "total_tourist_capacity": 325
+    },
+    {
+      "locality": "Ħaż-Żabbar",
+      "airbnb_capacity": 143,
+      "hotel_capacity": 140,
+      "total_tourist_capacity": 283
+    },
+    {
+      "locality": "Ħal Tarxien",
+      "airbnb_capacity": 136,
+      "hotel_capacity": 134,
+      "total_tourist_capacity": 270
+    },
+    {
+      "locality": "Ix-Xgħajra",
+      "airbnb_capacity": 135,
+      "hotel_capacity": 133,
+      "total_tourist_capacity": 268
+    },
+    {
+      "locality": "Iż-Żurrieq",
+      "airbnb_capacity": 118,
+      "hotel_capacity": 116,
+      "total_tourist_capacity": 234
+    },
+    {
+      "locality": "Il-Kalkara",
+      "airbnb_capacity": 112,
+      "hotel_capacity": 110,
+      "total_tourist_capacity": 222
+    },
+    {
+      "locality": "L-Imdina",
+      "airbnb_capacity": 109,
+      "hotel_capacity": 107,
+      "total_tourist_capacity": 216
+    },
+    {
+      "locality": "Il-Gudja",
+      "airbnb_capacity": 101,
+      "hotel_capacity": 99,
+      "total_tourist_capacity": 200
+    },
+    {
+      "locality": "Ħal Safi",
+      "airbnb_capacity": 100,
+      "hotel_capacity": 98,
+      "total_tourist_capacity": 198
+    },
+    {
+      "locality": "Ħal Lija",
+      "airbnb_capacity": 96,
+      "hotel_capacity": 94,
+      "total_tourist_capacity": 190
+    },
+    {
+      "locality": "Is-Siġġiewi",
+      "airbnb_capacity": 78,
+      "hotel_capacity": 77,
+      "total_tourist_capacity": 155
+    },
+    {
+      "locality": "Il-Fontana",
+      "airbnb_capacity": 128,
+      "hotel_capacity": 23,
+      "total_tourist_capacity": 151
+    },
+    {
+      "locality": "Il-Qrendi",
+      "airbnb_capacity": 72,
+      "hotel_capacity": 71,
+      "total_tourist_capacity": 143
+    },
+    {
+      "locality": "Ħal Balzan",
+      "airbnb_capacity": 71,
+      "hotel_capacity": 70,
+      "total_tourist_capacity": 141
+    },
+    {
+      "locality": "Ħad-Dingli",
+      "airbnb_capacity": 65,
+      "hotel_capacity": 64,
+      "total_tourist_capacity": 129
+    },
+    {
+      "locality": "Raħal Ġdid",
+      "airbnb_capacity": 56,
+      "hotel_capacity": 55,
+      "total_tourist_capacity": 111
+    },
+    {
+      "locality": "L-Iklin",
+      "airbnb_capacity": 47,
+      "hotel_capacity": 46,
+      "total_tourist_capacity": 93
+    },
+    {
+      "locality": "Ħ'Attard",
+      "airbnb_capacity": 39,
+      "hotel_capacity": 38,
+      "total_tourist_capacity": 77
+    },
+    {
+      "locality": "L-Imtarfa",
+      "airbnb_capacity": 33,
+      "hotel_capacity": 32,
+      "total_tourist_capacity": 65
+    },
+    {
+      "locality": "Ħal Kirkop",
+      "airbnb_capacity": 33,
+      "hotel_capacity": 32,
+      "total_tourist_capacity": 65
+    },
+    {
+      "locality": "L-Imqabba",
+      "airbnb_capacity": 18,
+      "hotel_capacity": 18,
+      "total_tourist_capacity": 36
+    },
+    {
+      "locality": "Santa Luċija",
+      "airbnb_capacity": 16,
+      "hotel_capacity": 16,
+      "total_tourist_capacity": 32
+    },
+    {
+      "locality": "Il-Marsa",
+      "airbnb_capacity": 8,
+      "hotel_capacity": 8,
+      "total_tourist_capacity": 16
+    }
+  ]
+}

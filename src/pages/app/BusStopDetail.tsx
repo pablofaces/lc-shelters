@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { MapPin, Building2, TrendingUp, ArrowLeft } from 'lucide-react'
+import { MapPin, Building2, TrendingUp, ArrowLeft, Eye } from 'lucide-react'
 import { DataQualityBadge } from '@/components/bus-stop/DataQualityBadge'
 import { BusRoutesDisplay } from '@/components/bus-stop/BusRoutesDisplay'
 import { DataDiscrepancyWarning } from '@/components/bus-stop/DataDiscrepancyWarning'
@@ -13,12 +13,28 @@ import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { useAuth } from '@/domain/contexts/AuthContext'
 import { useInfrastructure, useInfrastructureScore, useInfrastructureScoreBreakdown } from '@/hooks/useInfrastructure'
 import { useCommercialViability, useTrafficImpressionData, useCommercialContextScores } from '@/hooks/useCommercialViability'
+import { EnhancedTrafficAnalysisCard } from '@/components/bus-stop/EnhancedTrafficAnalysisCard'
+import { CommercialScoreCalculationService } from '@/services/CommercialScoreCalculationService'
+import { ConfidenceBadge } from '@/components/ui/ConfidenceBadge'
+import { ValidationWarning } from '@/components/ui/ValidationWarning'
+import { toast } from 'sonner'
+import { useImpressions } from '@/hooks/useImpressions'
+import { ImpressionBadge } from '@/components/bus-stops/ImpressionBadge'
+import { BusStopPhotoGallery } from '@/components/bus-stops/BusStopPhotoGallery'
+import { DataQualityCard } from '@/components/bus-stop/DataQualityCard'
+import { useDataQuality } from '@/hooks/useDataQuality'
+import { InfrastructureCard } from '@/components/bus-stop/InfrastructureCard'
+import { HourlyFlowCard } from '@/components/bus-stop/HourlyFlowCard'
+import { TemporalPatternsCard } from '@/components/bus-stop/TemporalPatternsCard'
 
 export default function BusStopDetail() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { user } = useAuth()
   const [isEnriching, setIsEnriching] = useState(false)
+  
+  // Fetch data quality metrics
+  const { data: dataQuality } = useDataQuality(id)
   
   // Debug: Check user object
   console.log('User object:', user)
@@ -92,10 +108,39 @@ export default function BusStopDetail() {
   const { data: infrastructureScore } = useInfrastructureScore(id || undefined)
   const { data: infrastructureBreakdown } = useInfrastructureScoreBreakdown(id || undefined)
 
+  // Fetch impression data
+  const { data: impressions, isLoading: impressionsLoading } = useImpressions(id || '')
+
   // Fetch commercial viability data
   const { data: commercialViability } = useCommercialViability(id || undefined)
   const { data: trafficData } = useTrafficImpressionData(id || undefined)
   const { data: commercialContext } = useCommercialContextScores(id || undefined)
+
+  // Fetch passenger data from Transport Malta
+  const { data: passengerData } = useQuery({
+    queryKey: ['passenger-data', id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('bus_stop_passenger_data')
+        .select('*')
+        .eq('bus_stop_id', id)
+        .order('year', { ascending: false })
+        .order('month', { ascending: false })
+        .limit(12) // Last 12 months
+      
+      if (error) throw error
+      return data
+    },
+    enabled: !!id
+  })
+
+  // Calculate passenger statistics
+  const passengerStats = passengerData && passengerData.length > 0 ? {
+    annualTotal: passengerData.reduce((sum, record) => sum + (record.passenger_count || 0), 0),
+    monthlyAverage: Math.round(passengerData.reduce((sum, record) => sum + (record.passenger_count || 0), 0) / passengerData.length),
+    dailyAverage: Math.round(passengerData.reduce((sum, record) => sum + (record.passenger_count || 0), 0) / passengerData.length / 30),
+    latestMonth: passengerData[0]
+  } : null
 
   // Handle unified enrichment (OSM + Google Places)
   const handleEnrichLocation = async () => {
@@ -153,18 +198,24 @@ export default function BusStopDetail() {
         console.warn('Google Places enrichment skipped or failed:', googleData?.error)
       }
 
-      // Success!
-      alert('✓ Location enrichment completed successfully!\n\n' +
-            '• OpenStreetMap data updated\n' +
-            '• Google Places data updated\n' +
-            '• Latest photo imported')
+      // Step 3: Calculate Commercial Scores
+      console.log('Step 3: Calculating commercial scores...')
+      const scoreResult = await CommercialScoreCalculationService.calculateScores(id)
+      
+      if (scoreResult.success) {
+        console.log('✓ Commercial scores calculated successfully')
+        toast.success('✓ Enrichment completed!\n\nOSM data, Google Places, and commercial scores updated.')
+      } else {
+        console.warn('Commercial score calculation failed:', scoreResult.error)
+        toast.warning('Enrichment completed with warnings\n\nOSM and Google data updated, but commercial scores may be incomplete.')
+      }
       
       // Refresh all data
       await refetchIntelligence()
-      window.location.reload() // Reload to show new photo
+      window.location.reload() // Reload to show new data
     } catch (error) {
       console.error('Failed to enrich location:', error)
-      alert(`Enrichment failed: ${(error as Error).message}\n\nPlease try again.`)
+      toast.error(`Enrichment failed: ${(error as Error).message}`)
     } finally {
       setIsEnriching(false)
     }
@@ -223,39 +274,8 @@ export default function BusStopDetail() {
         </div>
       </div>
 
-      {/* Hero Photo from Google Places */}
-      {busStop.google_photo_url && (
-        <Card className="overflow-hidden">
-          <div className="relative h-64 md:h-96">
-            <img
-              src={busStop.google_photo_url}
-              alt={`${busStop.street_name} Bus Stop`}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
-              <div className="flex items-center justify-between text-white">
-                <div>
-                  <p className="text-sm opacity-90">Latest Photo from Google Places</p>
-                  {busStop.google_last_updated && (
-                    <p className="text-xs opacity-75">
-                      Updated {new Date(busStop.google_last_updated).toLocaleDateString('en-GB')}
-                    </p>
-                  )}
-                </div>
-                {busStop.google_rating && (
-                  <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">
-                    <span className="text-yellow-300">⭐</span>
-                    <span className="font-semibold">{busStop.google_rating}</span>
-                    {busStop.google_reviews_count && (
-                      <span className="text-xs opacity-90">({busStop.google_reviews_count})</span>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </Card>
-      )}
+      {/* Photo Gallery from Photos Table */}
+      <BusStopPhotoGallery busStopId={id!} busStopName={busStop.street_name} />
 
       {/* Basic Information Card */}
       <Card>
@@ -268,8 +288,8 @@ export default function BusStopDetail() {
             <p className="text-sm text-gray-900 mt-1">{busStop.street_name}</p>
           </div>
           <div>
-            <label className="text-xs font-medium text-gray-600">TM Reference</label>
-            <p className="text-sm text-gray-900 mt-1">{busStop.tm_ref || 'N/A'}</p>
+            <label className="text-xs font-medium text-gray-600">TM Number</label>
+            <p className="text-sm text-gray-900 mt-1">{busStop.tm_number || 'N/A'}</p>
           </div>
           <div>
             <label className="text-xs font-medium text-gray-600">Coordinates</label>
@@ -283,6 +303,135 @@ export default function BusStopDetail() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Infrastructure Card */}
+      <InfrastructureCard data={busStop} />
+
+      {/* Impression Analysis Card */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Eye className="h-5 w-5" />
+            Impression Analysis
+          </CardTitle>
+          <p className="text-sm text-muted-foreground">
+            Multi-source impression calculation based on traffic, passengers, and demographics
+          </p>
+        </CardHeader>
+        <CardContent>
+          {impressionsLoading ? (
+            <div className="flex items-center justify-center py-8">
+              <LoadingSpinner />
+            </div>
+          ) : impressions ? (
+            <div className="space-y-6">
+              {/* Main Impression Display */}
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border-l-4 border-blue-500">
+                <ImpressionBadge impressions={impressions} variant="default" />
+              </div>
+
+              {/* Breakdown Grid */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="bg-white p-4 rounded-lg border">
+                  <p className="text-xs text-gray-600 mb-1">Vehicular Traffic</p>
+                  <p className="text-2xl font-bold text-gray-900">
+                    {impressions.vehicular_traffic.toLocaleString()}
+                  </p>
+                  <p className="text-xs text-gray-500 mt-1">
+                    {impressions.vehicular_pct.toFixed(1)}% of total
+                  </p>
+                </div>
+
+                <div className="bg-white p-4 rounded-lg border">
+                  <p className="text-xs text-gray-600 mb-1">Pedestrian Traffic</p>
+                  <p className="text-2xl font-bold text-gray-900">
+                    {impressions.pedestrian_traffic.toLocaleString()}
+                  </p>
+                  <p className="text-xs text-gray-500 mt-1">
+                    {impressions.pedestrian_pct.toFixed(1)}% of total
+                  </p>
+                </div>
+
+                <div className="bg-white p-4 rounded-lg border">
+                  <p className="text-xs text-gray-600 mb-1">Bus Passengers</p>
+                  <p className="text-2xl font-bold text-gray-900">
+                    {impressions.bus_passengers.toLocaleString()}
+                  </p>
+                  <p className="text-xs text-gray-500 mt-1">
+                    {impressions.passenger_pct.toFixed(1)}% of total
+                  </p>
+                </div>
+
+                <div className="bg-white p-4 rounded-lg border">
+                  <p className="text-xs text-gray-600 mb-1">Catchment Area</p>
+                  <p className="text-2xl font-bold text-gray-900">
+                    {(impressions.catchment_residents + impressions.catchment_tourists).toLocaleString()}
+                  </p>
+                  <p className="text-xs text-gray-500 mt-1">
+                    {impressions.catchment_pct.toFixed(1)}% of total
+                  </p>
+                </div>
+              </div>
+
+              {/* Daily Volumes */}
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <h4 className="text-sm font-semibold text-gray-900 mb-3">Daily Volumes</h4>
+                <div className="grid grid-cols-3 gap-4 text-sm">
+                  <div>
+                    <p className="text-gray-600">Vehicles</p>
+                    <p className="font-semibold text-gray-900">{impressions.daily_vehicles.toLocaleString()}</p>
+                  </div>
+                  <div>
+                    <p className="text-gray-600">Pedestrians</p>
+                    <p className="font-semibold text-gray-900">{impressions.daily_pedestrians.toLocaleString()}</p>
+                  </div>
+                  <div>
+                    <p className="text-gray-600">Passengers</p>
+                    <p className="font-semibold text-gray-900">{impressions.daily_passengers.toLocaleString()}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Data Sources */}
+              <div className="flex items-center justify-between text-sm">
+                <div>
+                  <p className="text-gray-600">Data Sources Used:</p>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {impressions.data_sources_used.map((source) => (
+                      <Badge key={source} variant="outline">
+                        {source}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+                <div className="text-right">
+                  <p className="text-gray-600">Confidence Score</p>
+                  <p className="text-2xl font-bold text-blue-600">
+                    {(impressions.confidence_score * 100).toFixed(0)}%
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="text-center py-8 text-gray-500">
+              <Eye className="h-12 w-12 mx-auto mb-3 text-gray-300" />
+              <p>No impression data available</p>
+              <p className="text-xs mt-1">Locality data may be missing</p>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Hourly Traffic Patterns */}
+      {impressions && (
+        <HourlyFlowCard 
+          baseFlow={impressions.total} 
+          date={new Date()}
+        />
+      )}
+
+      {/* Temporal Patterns Analysis */}
+      <TemporalPatternsCard />
 
       {/* Infrastructure Scoring Card */}
       <Card>
@@ -442,9 +591,17 @@ export default function BusStopDetail() {
       {/* Commercial Viability Card */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5" />
-            Commercial Viability
+          <CardTitle className="flex items-center gap-2 justify-between">
+            <div className="flex items-center gap-2">
+              <TrendingUp className="h-5 w-5" />
+              Commercial Viability
+            </div>
+            {commercialViability?.confidence_score && (
+              <ConfidenceBadge 
+                score={commercialViability.confidence_score}
+                showDetails={true}
+              />
+            )}
           </CardTitle>
           <p className="text-sm text-muted-foreground">
             Revenue potential and commercial attractiveness assessment
@@ -604,6 +761,13 @@ export default function BusStopDetail() {
           )}
         </CardContent>
       </Card>
+
+      {/* Enhanced Traffic Analysis Card */}
+      <EnhancedTrafficAnalysisCard 
+        busStopId={id!}
+        locality={busStop?.locality}
+        poiCount={commercialContext?.total_pois || 0}
+      />
 
       {/* Commercial Context Card */}
       <Card>
@@ -769,38 +933,116 @@ export default function BusStopDetail() {
         </CardContent>
       </Card>
 
-      {/* Data Quality & Sources */}
-      {locationIntelligence && locationIntelligence.data_sources && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Data Quality & Sources</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <DataQualityBadge
-              sources={locationIntelligence.data_sources as { osm: boolean; google: boolean }}
-              confidence={(locationIntelligence.data_confidence as 'high' | 'medium' | 'low') || 'medium'}
-              lastUpdated={locationIntelligence.calculated_at}
-            />
-            
-            {(locationIntelligence.coordinate_discrepancy_meters || 
-              locationIntelligence.poi_discrepancy_percent) && (
-              <DataDiscrepancyWarning
-                coordinateDiscrepancy={locationIntelligence.coordinate_discrepancy_meters as number}
-                poiDiscrepancy={locationIntelligence.poi_discrepancy_percent as number}
-              />
-            )}
-          </CardContent>
-        </Card>
+      {/* Passenger Data Card */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Building2 className="h-5 w-5" />
+            Passenger Data
+          </CardTitle>
+          <p className="text-sm text-muted-foreground">
+            Official passenger counts from Transport Malta
+          </p>
+        </CardHeader>
+        <CardContent>
+          {passengerStats ? (
+            <div className="space-y-6">
+              {/* Summary Stats */}
+              <div className="grid grid-cols-3 gap-4">
+                <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                  <p className="text-xs text-gray-600 mb-1">Annual Total</p>
+                  <p className="text-2xl font-bold text-gray-900">
+                    {passengerStats.annualTotal.toLocaleString()}
+                  </p>
+                  <p className="text-xs text-gray-500 mt-1">passengers/year</p>
+                </div>
+                <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+                  <p className="text-xs text-gray-600 mb-1">Monthly Average</p>
+                  <p className="text-2xl font-bold text-gray-900">
+                    {passengerStats.monthlyAverage.toLocaleString()}
+                  </p>
+                  <p className="text-xs text-gray-500 mt-1">passengers/month</p>
+                </div>
+                <div className="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500">
+                  <p className="text-xs text-gray-600 mb-1">Daily Average</p>
+                  <p className="text-2xl font-bold text-gray-900">
+                    {passengerStats.dailyAverage.toLocaleString()}
+                  </p>
+                  <p className="text-xs text-gray-500 mt-1">passengers/day</p>
+                </div>
+              </div>
+
+              {/* Monthly Breakdown */}
+              <div>
+                <h3 className="text-sm font-semibold mb-3">Monthly Breakdown (Last 12 Months)</h3>
+                <div className="space-y-2">
+                  {passengerData?.slice(0, 6).map((record) => (
+                    <div 
+                      key={`${record.year}-${record.month}`} 
+                      className="flex justify-between items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                    >
+                      <span className="text-sm font-medium text-gray-700">
+                        {new Date(record.year, record.month - 1).toLocaleDateString('en-GB', 
+                          { month: 'long', year: 'numeric' })}
+                      </span>
+                      <span className="text-sm font-bold text-gray-900">
+                        {record.passenger_count?.toLocaleString()} passengers
+                      </span>
+                    </div>
+                  ))}
+                  {passengerData && passengerData.length > 6 && (
+                    <p className="text-xs text-gray-500 text-center mt-2">
+                      Showing 6 of {passengerData.length} months
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {/* Data Source Info */}
+              <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                <p className="text-xs text-blue-800 font-medium mb-1">
+                  📊 Data Source: Transport Malta
+                </p>
+                <p className="text-xs text-blue-700">
+                  Latest data: {passengerStats.latestMonth && 
+                    new Date(passengerStats.latestMonth.year, passengerStats.latestMonth.month - 1)
+                      .toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="text-center py-8">
+              <Building2 className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+              <p className="text-sm text-gray-600">No passenger data available</p>
+              <p className="text-xs text-gray-500 mt-1">
+                Passenger data will be available after Transport Malta data import
+              </p>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Data Quality & Enrichment Status */}
+      {dataQuality && (
+        <DataQualityCard
+          stopId={id!}
+          dataSources={dataQuality.dataSources}
+          osmPOIs={dataQuality.osmPOIs}
+          googlePOIs={dataQuality.googlePOIs}
+          reconciledPOIs={dataQuality.reconciledPOIs}
+          reconciliation={dataQuality.reconciliation}
+          visionProgress={dataQuality.visionProgress}
+        />
       )}
 
       {/* Bus Routes */}
-      {locationIntelligence && locationIntelligence.bus_routes && Array.isArray(locationIntelligence.bus_routes) && locationIntelligence.bus_routes.length > 0 && (
+      {busStop && busStop.bus_routes && Array.isArray(busStop.bus_routes) && busStop.bus_routes.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle>Public Transport</CardTitle>
           </CardHeader>
           <CardContent>
-            <BusRoutesDisplay routes={locationIntelligence.bus_routes as any[]} />
+            <BusRoutesDisplay routes={busStop.bus_routes as any[]} />
           </CardContent>
         </Card>
       )}
@@ -1003,13 +1245,45 @@ export default function BusStopDetail() {
               {/* POI Counts at Multiple Radii */}
               {locationIntelligence.osm_enrichment_data && (
                 <>
-                  {(locationIntelligence.osm_enrichment_data.poi_counts_50m || 
+                  {(busStop?.google_nearby_pois ||
+                    locationIntelligence.osm_enrichment_data.poi_counts_50m || 
                     locationIntelligence.osm_enrichment_data.poi_counts_100m || 
                     locationIntelligence.osm_enrichment_data.poi_counts_250m || 
                     locationIntelligence.osm_enrichment_data.poi_counts_500m) && (
                     <div>
                       <h3 className="text-sm font-semibold mb-3">Points of Interest by Distance</h3>
                       <div className="space-y-4">
+                        
+                        {/* Google Places - 100m Radius (Primary Source) */}
+                        {busStop?.google_nearby_pois && (
+                          <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-600">
+                            <div className="flex items-center justify-between mb-3">
+                              <div>
+                                <h4 className="text-sm font-semibold text-green-900">Within 100 meters</h4>
+                                <p className="text-xs text-green-700 mt-0.5">Google Places (Primary Source)</p>
+                              </div>
+                              <Badge className="bg-green-600">
+                                {(busStop?.google_nearby_pois as any)?.total || 0} total
+                              </Badge>
+                            </div>
+                            <div className="grid grid-cols-4 gap-2">
+                              {busStop?.google_nearby_pois &&
+                               typeof busStop?.google_nearby_pois === 'object' &&
+                               Object.entries(busStop?.google_nearby_pois as Record<string, number>)
+                                .filter(([key]) => key !== 'total')
+                                .map(([key, value]) => (
+                                value > 0 && (
+                                  <div key={key} className="bg-white p-2 rounded text-center border border-green-200">
+                                    <p className="text-xs text-gray-600 capitalize">{key}</p>
+                                    <p className="text-lg font-bold text-green-700">{value}</p>
+                                  </div>
+                                )
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                        
+                        {/* OSM Data - Reference */}
                         {/* 50m Radius */}
                         {locationIntelligence.osm_enrichment_data.poi_counts_50m && (
                           <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
@@ -1037,12 +1311,15 @@ export default function BusStopDetail() {
                           </div>
                         )}
 
-                        {/* 100m Radius */}
+                        {/* 100m Radius - OSM Reference */}
                         {locationIntelligence.osm_enrichment_data.poi_counts_100m && (
-                          <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                          <div className="bg-gray-50 p-4 rounded-lg border-l-4 border-gray-400">
                             <div className="flex items-center justify-between mb-3">
-                              <h4 className="text-sm font-semibold text-blue-900">Within 100 meters</h4>
-                              <Badge className="bg-blue-600">
+                              <div>
+                                <h4 className="text-sm font-semibold text-gray-900">Within 100 meters</h4>
+                                <p className="text-xs text-gray-600 mt-0.5">OpenStreetMap (Reference)</p>
+                              </div>
+                              <Badge className="bg-gray-600">
                                 {locationIntelligence.osm_enrichment_data.poi_counts_100m &&
                                  typeof locationIntelligence.osm_enrichment_data.poi_counts_100m === 'object'
                                   ? Object.values(locationIntelligence.osm_enrichment_data.poi_counts_100m as Record<string, number>).reduce((a: number, b: any) => a + (typeof b === 'number' ? b : 0), 0)

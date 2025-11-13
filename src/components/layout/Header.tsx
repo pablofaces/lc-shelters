@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { Link, useNavigate, useLocation } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Menu } from "lucide-react"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
@@ -11,7 +11,11 @@ import { UserMenu } from "@/components/layout/UserMenu"
 export function Header() {
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
+  
+  // Hide user menu and notifications on password reset page
+  const isResetPasswordPage = location.pathname === '/reset-password'
 
   const handleSignOut = async () => {
     try {
@@ -49,15 +53,15 @@ export function Header() {
 
         {/* Right Section */}
         <div className="flex items-center gap-3">
-          {user ? (
+          {user && !isResetPasswordPage ? (
             <>
               <TenantSelector />
               <NotificationCenter />
               <UserMenu />
             </>
-          ) : (
+          ) : !isResetPasswordPage ? (
             <Button onClick={() => navigate("/login")}>Login</Button>
-          )}
+          ) : null}
 
           {/* Mobile Menu */}
           {!user && (

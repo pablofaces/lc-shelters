@@ -1,0 +1,170 @@
+[
+  {
+    "stopId": "225",
+    "stopName": "Rohan",
+    "routes": [
+      "225"
+    ]
+  },
+  {
+    "stopId": "214",
+    "stopName": "Qaddisin",
+    "routes": [
+      "214"
+    ]
+  },
+  {
+    "stopId": "280",
+    "stopName": "Tumas",
+    "routes": [
+      "280"
+    ]
+  },
+  {
+    "stopId": "301",
+    "stopName": "Zurrieq",
+    "routes": [
+      "301"
+    ]
+  },
+  {
+    "stopId": "135",
+    "stopName": "Mdina",
+    "routes": [
+      "135"
+    ]
+  },
+  {
+    "stopId": "260",
+    "stopName": "Siggiewi",
+    "routes": [
+      "260"
+    ]
+  },
+  {
+    "stopId": "402",
+    "stopName": "Lourdes",
+    "routes": [
+      "402"
+    ]
+  },
+  {
+    "stopId": "212",
+    "stopName": "Atocia",
+    "routes": [
+      "212"
+    ]
+  },
+  {
+    "stopId": "213",
+    "stopName": "Rabbat",
+    "routes": [
+      "213"
+    ]
+  },
+  {
+    "stopId": "250",
+    "stopName": "Zwiemel",
+    "routes": [
+      "250"
+    ]
+  },
+  {
+    "stopId": "221",
+    "stopName": "Paskarella",
+    "routes": [
+      "221"
+    ]
+  },
+  {
+    "stopId": "222",
+    "stopName": "Felici",
+    "routes": [
+      "222"
+    ]
+  },
+  {
+    "stopId": "223",
+    "stopName": "Hlas",
+    "routes": [
+      "223"
+    ]
+  },
+  {
+    "stopId": "208",
+    "stopName": "Diego",
+    "routes": [
+      "208"
+    ]
+  },
+  {
+    "stopId": "210",
+    "stopName": "Blata L-Bajda 1",
+    "routes": [
+      "210"
+    ]
+  },
+  {
+    "stopId": "211",
+    "stopName": "Bombi 2",
+    "routes": [
+      "211"
+    ]
+  },
+  {
+    "stopId": "401",
+    "stopName": "Paule",
+    "routes": [
+      "401"
+    ]
+  },
+  {
+    "stopId": "403",
+    "stopName": "Xwieni",
+    "routes": [
+      "403"
+    ]
+  },
+  {
+    "stopId": "405",
+    "stopName": "Moro",
+    "routes": [
+      "405"
+    ]
+  },
+  {
+    "stopId": "181",
+    "stopName": "Orkideja",
+    "routes": [
+      "181"
+    ]
+  },
+  {
+    "stopId": "182",
+    "stopName": "Anzjani",
+    "routes": [
+      "182"
+    ]
+  },
+  {
+    "stopId": "218",
+    "stopName": "Edwardu",
+    "routes": [
+      "218"
+    ]
+  },
+  {
+    "stopId": "233",
+    "stopName": "Rohan",
+    "routes": [
+      "233"
+    ]
+  },
+  {
+    "stopId": "238",
+    "stopName": "Kittieba",
+    "routes": [
+      "238"
+    ]
+  }
+]

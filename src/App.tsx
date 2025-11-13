@@ -1,6 +1,7 @@
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ToastProvider } from "@/components/ui/toast-provider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/domain/contexts/AuthContext";
@@ -10,6 +11,7 @@ import Index from "./pages/Index";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
 import ResetPassword from "./pages/ResetPassword";
+import { RecoverPassword } from "./pages/RecoverPassword";
 import NoAccess from "./pages/NoAccess";
 import FAQs from "./pages/FAQs";
 import Downloads from "./pages/Downloads";
@@ -38,6 +40,7 @@ import Help from "./pages/app/Help";
 import AdminUsers from "./pages/app/admin/Users";
 import AdminSettings from "./pages/app/admin/Settings";
 import FAQManagement from "./pages/app/admin/FAQManagement";
+import AdminEventsPage from "./pages/AdminEventsPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -57,6 +60,7 @@ const App = () => (
               <Route path="/register" element={<UserRegistration />} />
               <Route path="/signup" element={<SignUp />} />
               <Route path="/reset-password" element={<ResetPassword />} />
+              <Route path="/recover-password" element={<RecoverPassword />} />
               <Route path="/no-access" element={<ProtectedRoute><NoAccess /></ProtectedRoute>} />
               <Route path="/faqs" element={<FAQs />} />
               <Route path="/downloads" element={<Downloads />} />
@@ -96,6 +100,7 @@ const App = () => (
               <Route path="/app/admin/users" element={<ProtectedRoute adminOnly><AdminUsers /></ProtectedRoute>} />
               <Route path="/app/admin/settings" element={<ProtectedRoute adminOnly><AdminSettings /></ProtectedRoute>} />
               <Route path="/app/admin/faq" element={<ProtectedRoute adminOnly><FAQManagement /></ProtectedRoute>} />
+              <Route path="/app/admin/events" element={<ProtectedRoute adminOnly><AdminEventsPage /></ProtectedRoute>} />
               
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
@@ -103,6 +108,7 @@ const App = () => (
           </BrowserRouter>
         </TenantProvider>
       </AuthProvider>
+      <ToastProvider />
     </TooltipProvider>
   </QueryClientProvider>
 );

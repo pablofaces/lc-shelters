@@ -12,12 +12,32 @@ export class BusStopRepository implements IBusStopRepository {
 
   async getById(id: string): Promise<Result<BusStopRef>> {
     try {
-      const { data, error } = await supabase
+      // First, get the tenant's locality
+      const { data: tenantData, error: tenantError } = await supabase
+        .from('tenants')
+        .select(`
+          locality_id,
+          locality:localities(name, code)
+        `)
+        .eq('id', this.context.tenantId)
+        .single();
+
+      if (tenantError) throw tenantError;
+
+      const tenantLocalityName = tenantData?.locality?.name;
+
+      // Query bus stop by ID
+      let query = supabase
         .from('bus_stop_refs')
         .select('*')
-        .eq('id', id)
-        .eq('tenant_id', this.context.tenantId)
-        .single();
+        .eq('id', id);
+
+      // Only filter by locality if tenant has one (Faces doesn't have locality)
+      if (tenantLocalityName) {
+        query = query.eq('locality', tenantLocalityName);
+      }
+
+      const { data, error } = await query.single();
 
       if (error) throw error;
       return { success: true, data };
@@ -28,12 +48,31 @@ export class BusStopRepository implements IBusStopRepository {
 
   async getByTenant(search?: string): Promise<Result<BusStopRef[]>> {
     try {
+      // First, get the tenant's locality
+      const { data: tenantData, error: tenantError } = await supabase
+        .from('tenants')
+        .select(`
+          locality_id,
+          locality:localities(name, code)
+        `)
+        .eq('id', this.context.tenantId)
+        .single();
+
+      if (tenantError) throw tenantError;
+
+      const tenantLocalityName = tenantData?.locality?.name;
+
+      // Query bus stops filtered by tenant's locality
       let query = supabase
         .from('bus_stop_refs')
         .select('*')
-        .eq('tenant_id', this.context.tenantId)
         .eq('active', true)
         .order('street_name');
+
+      // Only filter by locality if tenant has one (Faces doesn't have locality)
+      if (tenantLocalityName) {
+        query = query.eq('locality', tenantLocalityName);
+      }
 
       if (search) {
         query = query.or(`street_name.ilike.%${search}%,locality.ilike.%${search}%,tm_ref.ilike.%${search}%`);
@@ -64,13 +103,32 @@ export class BusStopRepository implements IBusStopRepository {
 
   async update(id: string, updates: Partial<BusStopRef>): Promise<Result<BusStopRef>> {
     try {
-      const { data, error } = await supabase
+      // First, get the tenant's locality
+      const { data: tenantData, error: tenantError } = await supabase
+        .from('tenants')
+        .select(`
+          locality_id,
+          locality:localities(name, code)
+        `)
+        .eq('id', this.context.tenantId)
+        .single();
+
+      if (tenantError) throw tenantError;
+
+      const tenantLocalityName = tenantData?.locality?.name;
+
+      // Build update query
+      let query = supabase
         .from('bus_stop_refs')
         .update(updates)
-        .eq('id', id)
-        .eq('tenant_id', this.context.tenantId)
-        .select()
-        .single();
+        .eq('id', id);
+
+      // Only filter by locality if tenant has one (Faces doesn't have locality)
+      if (tenantLocalityName) {
+        query = query.eq('locality', tenantLocalityName);
+      }
+
+      const { data, error } = await query.select().single();
 
       if (error) throw error;
       return { success: true, data };
@@ -81,11 +139,32 @@ export class BusStopRepository implements IBusStopRepository {
 
   async delete(id: string): Promise<Result<void>> {
     try {
-      const { error } = await supabase
+      // First, get the tenant's locality
+      const { data: tenantData, error: tenantError } = await supabase
+        .from('tenants')
+        .select(`
+          locality_id,
+          locality:localities(name, code)
+        `)
+        .eq('id', this.context.tenantId)
+        .single();
+
+      if (tenantError) throw tenantError;
+
+      const tenantLocalityName = tenantData?.locality?.name;
+
+      // Build delete query
+      let query = supabase
         .from('bus_stop_refs')
         .update({ active: false })
-        .eq('id', id)
-        .eq('tenant_id', this.context.tenantId);
+        .eq('id', id);
+
+      // Only filter by locality if tenant has one (Faces doesn't have locality)
+      if (tenantLocalityName) {
+        query = query.eq('locality', tenantLocalityName);
+      }
+
+      const { error } = await query;
 
       if (error) throw error;
       return { success: true, data: undefined };

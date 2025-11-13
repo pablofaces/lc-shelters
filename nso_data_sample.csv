@@ -1,0 +1,46 @@
+locality,population,population_density,median_age,households,median_income,employment_rate,business_count,retail_establishments,commercial_establishments,annual_tourists,hotel_capacity,tourism_intensity_score,daily_commuters,public_transport_usage,data_year,notes
+Valletta,5730,2500,45,2500,25000,65,450,120,200,500000,1200,95,15000,75,2023,Capital city - UNESCO World Heritage Site - High tourism
+Sliema,23000,8500,42,9500,28000,68,380,95,180,200000,800,85,8000,70,2023,Coastal resort area - Shopping district
+St. Julian's,13000,7200,38,5200,30000,70,420,110,220,350000,2500,90,6000,65,2023,Entertainment and nightlife district - Casino area
+Birkirkara,24000,4200,40,9800,22000,66,320,85,150,5000,50,20,12000,80,2023,Largest residential locality - Central location
+Mosta,20000,3800,41,8200,23000,67,280,70,130,8000,30,25,10000,78,2023,Central residential - Rotunda church
+Qormi,17000,5100,43,7000,21000,64,260,65,120,3000,20,15,9000,82,2023,Industrial and residential - Bread village
+Zabbar,15000,4500,42,6200,20000,63,220,55,100,2000,10,12,7500,85,2023,Residential locality - South Malta
+Fgura,12000,6800,39,5000,19000,62,180,45,85,1500,5,10,6000,88,2023,Residential locality - High density
+Bugibba,14000,3200,44,6500,24000,65,350,90,160,200000,1800,85,5000,60,2023,Tourist resort - Northern coast
+Qawra,8000,2800,46,3800,25000,64,280,75,140,180000,1500,82,3500,58,2023,Tourist resort - Adjacent to Bugibba
+Mellieha,10000,1200,43,4500,26000,66,240,60,110,150000,1200,78,4000,55,2023,Northern locality - Beaches and tourism
+St. Paul's Bay,16000,2400,42,7000,24000,65,320,80,145,160000,1400,80,6500,62,2023,Coastal resort - Northern Malta
+Marsaskala,12000,3600,40,5200,23000,66,200,50,95,8000,100,30,5500,75,2023,Coastal residential - Fishing village
+Birzebbuga,9500,2200,41,4000,21000,64,180,45,80,12000,150,35,4500,70,2023,Coastal industrial - Freeport area
+Hamrun,9000,7500,44,3800,19000,61,240,60,110,2000,15,18,7000,90,2023,Dense urban residential - Central
+Marsa,5500,4800,42,2300,20000,63,160,40,75,1500,10,15,4500,88,2023,Industrial area - Port facilities
+Paola,8500,6200,43,3600,19500,62,200,50,90,2000,12,16,6500,87,2023,Residential - Hypogeum UNESCO site
+Tarxien,8000,5800,44,3400,20000,63,180,45,85,1800,8,14,6000,86,2023,Residential - Neolithic temples
+Zejtun,11500,3400,42,4800,21000,64,220,55,100,3000,20,20,5500,80,2023,Southern locality - Residential
+Rabat,11800,2800,44,5000,22000,65,260,65,115,25000,200,45,5000,72,2023,Historic town - Adjacent to Mdina
+Mdina,250,180,52,120,35000,55,80,25,60,300000,100,98,500,40,2023,Silent City - Medieval fortified city - UNESCO
+Naxxar,14000,2600,40,5800,23000,67,240,60,110,6000,80,28,7000,75,2023,Central residential - Growing locality
+Attard,11000,3200,41,4600,26000,68,200,50,95,4000,50,22,5500,73,2023,Central residential - Affluent area
+Balzan,4000,4500,43,1700,27000,69,120,30,70,2500,20,18,2000,70,2023,Small residential - Central location
+Lija,3100,3800,44,1300,28000,70,100,25,60,2000,15,16,1500,68,2023,Small affluent residential
+Swieqi,11000,2400,39,4800,29000,71,180,45,90,3500,40,20,4500,65,2023,Residential - Growing locality
+Pembroke,3500,2200,38,1600,27000,69,90,22,55,2500,80,25,1800,62,2023,Residential - Military heritage
+Gzira,8000,9500,40,3500,26000,68,220,55,105,15000,400,55,4000,72,2023,Dense urban - Manoel Island
+Msida,8500,7200,37,3800,24000,67,260,65,120,8000,200,40,9000,85,2023,University area - Student population
+San Gwann,14000,5600,39,6000,24000,68,240,60,110,3000,30,18,7500,78,2023,Residential - Central location
+Santa Venera,7000,8200,42,3000,21000,64,180,45,85,2000,15,15,5500,84,2023,Dense residential - Industrial heritage
+Floriana,2200,3500,47,1000,23000,63,150,38,75,20000,100,50,3000,80,2023,Historic fortified town - Adjacent to Valletta
+Vittoriosa,2500,4200,48,1100,22000,62,140,35,70,80000,150,75,2500,75,2023,Three Cities - Historic maritime - UNESCO
+Senglea,2800,9800,47,1200,21000,61,130,32,65,70000,80,72,2800,78,2023,Three Cities - Dense historic peninsula
+Cospicua,5200,6500,46,2200,20000,60,160,40,75,60000,50,68,4000,80,2023,Three Cities - Largest of the three
+Kalkara,3000,2400,43,1300,23000,65,100,25,55,15000,100,45,2000,70,2023,Harbour area - Fort Rinella
+Xghajra,1500,3200,44,650,22000,64,60,15,40,2000,10,12,1200,72,2023,Small coastal locality
+Luqa,6500,1800,41,2800,22000,66,180,45,85,5000,200,22,8000,75,2023,Airport locality - Industrial
+Gudja,3200,2600,42,1400,21000,65,90,22,50,3000,50,18,2500,73,2023,Near airport - Residential
+Ghaxaq,5500,2200,40,2400,22000,66,120,30,65,2000,15,14,3500,76,2023,Southern residential
+Kirkop,2200,2800,41,950,21000,65,80,20,45,1500,10,12,1800,74,2023,Small southern locality
+Mqabba,3500,1900,42,1500,20000,64,100,25,55,1800,12,13,2800,75,2023,Southern residential
+Qrendi,3100,1200,43,1350,23000,66,90,22,50,8000,80,35,2000,65,2023,Southern coastal - Blue Grotto area
+Siggiewi,8500,1400,42,3700,22000,66,180,45,85,5000,60,24,4500,70,2023,Southern locality - Rural character
+Zurrieq,12000,1600,41,5200,21000,65,220,55,100,12000,100,32,6000,72,2023,Southern coastal - Fishing heritage

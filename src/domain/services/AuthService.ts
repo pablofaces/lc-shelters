@@ -119,6 +119,19 @@ export class AuthService {
     }
   }
 
+  static async updatePassword(newPassword: string): Promise<Result<void>> {
+    try {
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+
+      if (error) throw error;
+      return { success: true, data: undefined };
+    } catch (error) {
+      return { success: false, error: error as Error };
+    }
+  }
+
   static getCurrentTenant() {
     const tenantId = localStorage.getItem('currentTenantId');
     const role = localStorage.getItem('currentTenantRole');
