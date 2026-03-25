@@ -6,14 +6,26 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Event } from '@/domain/entities/events';
 
-// Support both Vite (import.meta.env) and Node.js (process.env)
-const supabaseUrl = typeof import.meta !== 'undefined' && import.meta.env 
-  ? import.meta.env.VITE_SUPABASE_URL 
-  : process.env.VITE_SUPABASE_URL;
-const supabaseKey = typeof import.meta !== 'undefined' && import.meta.env 
-  ? import.meta.env.VITE_SUPABASE_ANON_KEY 
-  : process.env.VITE_SUPABASE_ANON_KEY;
-const supabase = createClient(supabaseUrl!, supabaseKey!);
+// Lazy initialization to support both Vite and Node.js environments
+let supabase: any = null;
+
+function getSupabaseClient() {
+  if (!supabase) {
+    const supabaseUrl = typeof import.meta !== 'undefined' && import.meta.env 
+      ? import.meta.env.VITE_SUPABASE_URL 
+      : process.env.VITE_SUPABASE_URL;
+    const supabaseKey = typeof import.meta !== 'undefined' && import.meta.env 
+      ? import.meta.env.VITE_SUPABASE_ANON_KEY 
+      : process.env.VITE_SUPABASE_ANON_KEY;
+    
+    if (!supabaseUrl || !supabaseKey) {
+      throw new Error('Supabase URL and key must be set in environment variables');
+    }
+    
+    supabase = createClient(supabaseUrl, supabaseKey);
+  }
+  return supabase;
+}
 
 interface DuplicateCheckResult {
   isDuplicate: boolean;
@@ -86,7 +98,7 @@ export class EventDeduplicationService {
     source: string,
     sourceId: string
   ): Promise<Event | null> {
-    const { data } = await supabase
+    const { data } = await getSupabaseClient()
       .from('events')
       .select('*')
       .eq('source', source)
@@ -114,7 +126,7 @@ export class EventDeduplicationService {
     const searchEnd = new Date(startDate);
     searchEnd.setDate(searchEnd.getDate() + 7);
     
-    const { data } = await supabase
+    const { data } = await getSupabaseClient()
       .from('events')
       .select('*')
       .eq('locality', newEvent.locality)
@@ -365,7 +377,7 @@ export class EventDeduplicationService {
     merged.last_scraped_at = new Date().toISOString();
     
     // Save merged event
-    const { data, error } = await supabase
+    const { data, error } = await getSupabaseClient()
       .from('events')
       .update(merged)
       .eq('id', existingEvent.id)
@@ -407,7 +419,7 @@ export class EventDeduplicationService {
       };
     } else {
       // Create new event
-      const { data, error } = await supabase
+      const { data, error } = await getSupabaseClient()
         .from('events')
         .insert(scrapedEvent)
         .select()

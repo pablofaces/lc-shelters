@@ -1,0 +1,9 @@
+// Add these dependencies to your package.json:
+
+"dependencies": {
+  "puppeteer": "^21.6.0",
+  "puppeteer-core": "^21.6.0"
+}
+
+// Or run:
+// npm install puppeteer puppeteer-core

@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+
+airbnb_calendar.csv
+airbnb_listing.csv
+airbnb_review.csv
+malta-roads.geojson
+import-roads.sql

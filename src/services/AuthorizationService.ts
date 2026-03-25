@@ -245,6 +245,25 @@ export class AuthorizationService {
     busStopId: string
   }): Promise<Result<void>> {
     try {
+      // Check if a task already exists for this project to prevent duplicates
+      const { data: existingTasks, error: checkError } = await supabase
+        .from('project_comments')
+        .select('id')
+        .eq('project_id', params.projectId)
+        .eq('is_task', true)
+        .eq('comment_type', 'PA_RESPONSE_NEEDED')
+        .in('task_status', ['pending', 'in_progress'])
+
+      if (checkError) {
+        return Result.fail(checkError.message)
+      }
+
+      // If a pending task already exists, don't create a duplicate
+      if (existingTasks && existingTasks.length > 0) {
+        console.log('Authorization task already exists for project:', params.projectId)
+        return Result.ok(undefined)
+      }
+
       const dueDate = new Date()
       dueDate.setDate(dueDate.getDate() + 7) // 7 days to authorize
 
@@ -254,8 +273,8 @@ export class AuthorizationService {
           project_id: params.projectId,
           user_id: params.executiveSecretaryUserId, // Created by Executive Secretary
           tenant_id: params.tenantId,
-          comment_text: 'Application submitted for Mayor authorization. Please review and authorize this application.',
-          comment_type: 'URGENT_ISSUE',
+          comment_text: 'Application requires Mayor authorization before submission to Faces NGO. Please review the eligibility criteria and legal disclaimers.',
+          comment_type: 'PA_RESPONSE_NEEDED',
           visibility: 'internal',
           is_task: true,
           task_status: 'pending',
