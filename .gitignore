@@ -27,5 +27,6 @@ dist-ssr
 airbnb_calendar.csv
 airbnb_listing.csv
 airbnb_review.csv
+airbnb_reviews.csv
 malta-roads.geojson
 import-roads.sql
