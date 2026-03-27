@@ -34,10 +34,41 @@ export class AuthService {
 
   static async signOut(): Promise<Result<void>> {
     try {
+      // First try to get the current session
+      const { data: { session } } = await supabase.auth.getSession();
+      
+      // If no session exists, just clear local storage and return success
+      if (!session) {
+        await supabase.auth.signOut({ scope: 'local' });
+        return { success: true, data: undefined };
+      }
+      
+      // Session exists, do a proper global sign out
       const { error } = await supabase.auth.signOut();
-      if (error) throw error;
+      
+      // Ignore session-related errors - user is already logged out
+      if (error) {
+        const errorMessage = error.message.toLowerCase();
+        if (errorMessage.includes('session not found') || 
+            errorMessage.includes('session missing') ||
+            errorMessage.includes('auth session missing')) {
+          // Session already gone, treat as successful logout
+          await supabase.auth.signOut({ scope: 'local' });
+          return { success: true, data: undefined };
+        }
+        throw error;
+      }
       return { success: true, data: undefined };
     } catch (error) {
+      const errorMessage = (error as Error).message.toLowerCase();
+      // Also catch session errors in the catch block
+      if (errorMessage.includes('session not found') || 
+          errorMessage.includes('session missing') ||
+          errorMessage.includes('auth session missing')) {
+        // Clear local session as fallback
+        await supabase.auth.signOut({ scope: 'local' });
+        return { success: true, data: undefined };
+      }
       return { success: false, error: error as Error };
     }
   }

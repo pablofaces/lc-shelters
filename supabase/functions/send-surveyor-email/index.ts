@@ -76,8 +76,8 @@ async function sendEmailAsync(record: any) {
     const tenant = project?.tenants
     const invitedByUser = userData?.[0]?.users
 
-    // Construct survey link
-    const surveyLink = `${Deno.env.get('PUBLIC_SITE_URL')}/survey/${record.invitation_token}`
+    // Construct survey link with URL-encoded token
+    const surveyLink = `${Deno.env.get('PUBLIC_SITE_URL')}/survey/${encodeURIComponent(record.invitation_token)}`
     
     // Calculate days until expiry
     const expiryDate = new Date(record.expires_at)
